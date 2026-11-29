@@ -159,6 +159,12 @@ The plugin keeps a request to the adapter open and receives the command at once.
 its original title and year (MovieSwipe uses Kinopoisk ids) and opens its card; without an exact match it shows its
 search for the title. The device must have Lampa open: a TV in standby or Lampa in the background does not answer.
 
+**From the MovieSwipe app.** The card of a title in the MovieSwipe app has the button **Open in Lampa** while a Lampa
+device is online; with several devices the app asks which one. Titles loaded from TMDB carry their TMDB id, so Lampa
+opens exactly that title. With Lampa sync of bookmarks switched on, the button **Lampa bookmark** adds the title to the
+Lampa bookmarks of all devices (or removes it); without a Lampa open, the bookmark waits as described under Lampa sync.
+Only pages of the MovieSwipe web server itself may send these requests.
+
 ### Lampa sync
 
 The same plugin keeps the Lampa data of all devices of the household the same, without a CUB account: watch progress
@@ -273,6 +279,10 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 - Verify URL in `server.url` state
 
 ## Changelog
+
+### 1.5.0
+- (sadam6752-tech) The MovieSwipe app opens the card of a title in Lampa on a TV or player and adds it to the Lampa bookmarks of all devices (new buttons in the card); TMDB titles are opened by their TMDB id
+- (sadam6752-tech) Development dependency @iobroker/testing raised to 6.3.4 (tests with js-controller 8)
 
 ### 1.4.0
 - (sadam6752-tech) Lampa sync of plugins (off by default): a plugin added on one device is offered to the others, arrives switched off and is switched on only when the user agrees on the device; never removed, blacklisted plugins and the MovieSwipe plugin stay out, keys are stripped from addresses; the admin lists the plugins of the copy with their device

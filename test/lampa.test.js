@@ -153,7 +153,7 @@ describe('Lampa plugin', () => {
 
   /** Runs the plugin in a fake Lampa and gives back what it opened and reported */
   function runPlugin(searchResults, command) {
-    const out = { opened: null, search: null, reports: [], polls: 0 };
+    const out = { opened: null, search: null, activity: null, reports: [], polls: 0 };
     const store = {};
     const results = [...searchResults];
     let pollDone = false;
@@ -185,7 +185,7 @@ describe('Lampa plugin', () => {
       Api: { search: (p, cb) => setImmediate(() => cb(results.shift() || {})) },
       Router: { call: (name, card) => (out.opened = { name, card }) },
       Search: { open: p => (out.search = p) },
-      Activity: { push() {} },
+      Activity: { push: p => (out.activity = p) },
     };
     const sandbox = { window: { appready: true }, Lampa, XMLHttpRequest: XHR, setTimeout, encodeURIComponent, JSON, Math, Date, String, parseInt };
     vm.runInNewContext(source.replace('__MOVIESWIPE_BASE__', 'http://x:3000'), sandbox);
@@ -236,6 +236,84 @@ describe('Lampa plugin', () => {
       { cmd: 'c2', action: 'open', title: 'Друзья', originalTitle: 'Friends', year: 1994, series: true },
     );
     assert.strictEqual(out.opened.card.id, 1668);
+  });
+});
+
+describe('Lampa plugin with a TMDB id (MovieSwipe web app)', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'lampa', 'movieswipe-lampa.js'), 'utf8');
+
+  function runPlugin(searchResults, command) {
+    const out = { opened: null, activity: null, reports: [] };
+    const results = [...searchResults];
+    let pollDone = false;
+    class XHR {
+      open(method, url) {
+        this.url = url;
+      }
+      send() {
+        if (this.url.includes('/lampa/poll')) {
+          if (pollDone) return;
+          pollDone = true;
+          this.status = 200;
+          this.responseText = JSON.stringify({ commands: [command] });
+        } else {
+          out.reports.push(Object.fromEntries(new URL(this.url).searchParams));
+          this.status = 200;
+          this.responseText = '{}';
+        }
+        setImmediate(() => this.onload());
+      }
+      abort() {}
+    }
+    const store = {};
+    const Lampa = {
+      Storage: { get: (k, d) => store[k] ?? d, set: (k, v) => (store[k] = v) },
+      Platform: { get: () => 'android' },
+      Listener: { follow() {} },
+      Noty: { show() {} },
+      Api: { search: (p, cb) => setImmediate(() => cb(results.shift() || {})) },
+      Router: { call: (name, card) => (out.opened = { name, card }) },
+      Search: { open() {} },
+      Activity: { push: p => (out.activity = p) },
+    };
+    const sandbox = { window: { appready: true }, Lampa, XMLHttpRequest: XHR, setTimeout, encodeURIComponent, JSON, Math, Date, String, parseInt };
+    vm.runInNewContext(source.replace('__MOVIESWIPE_BASE__', 'http://x:3000'), sandbox);
+    return new Promise(r => setTimeout(() => r(out), 300));
+  }
+
+  it('the exact TMDB id wins over a title match', async () => {
+    const out = await runPlugin(
+      [
+        {
+          movie: {
+            results: [
+              { id: 1, title: 'Дюна', original_title: 'Dune', release_date: '2021-09-15' },
+              { id: 438631, title: 'Дюна', original_title: 'Dune', release_date: '2021-09-15' },
+            ],
+          },
+        },
+      ],
+      { cmd: 'c3', action: 'open', title: 'Дюна', originalTitle: 'Dune', year: 2021, series: false, tmdbId: 438631 },
+    );
+    assert.strictEqual(out.opened.card.id, 438631);
+  });
+
+  it('opens the card by its id when the search does not find it', async () => {
+    const out = await runPlugin([{}, {}], {
+      cmd: 'c4',
+      action: 'open',
+      title: 'Друзья',
+      originalTitle: 'Friends',
+      year: 1994,
+      series: true,
+      tmdbId: 1668,
+    });
+    assert.strictEqual(out.opened, null);
+    assert.strictEqual(out.activity.component, 'full');
+    assert.strictEqual(out.activity.id, 1668);
+    assert.strictEqual(out.activity.method, 'tv');
+    assert.strictEqual(out.activity.card.original_name, 'Friends');
+    assert.strictEqual(out.reports[0].status, 'opened');
   });
 });
 

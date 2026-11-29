@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "news": {
+      "1.5.0": {
+        "en": "The MovieSwipe app opens the card of a title in Lampa on a TV or player and adds it to the Lampa bookmarks of all devices.",
+        "de": "Die MovieSwipe-App öffnet die Karte eines Titels in Lampa auf einem TV oder Player und fügt ihn zu den Lampa-Lesezeichen aller Geräte hinzu.",
+        "ru": "Приложение MovieSwipe открывает карточку фильма в Lampa на ТВ или плеере и добавляет его в закладки Lampa на всех устройствах.",
+        "pt": "A app MovieSwipe abre o cartão de um título no Lampa numa TV ou leitor e adiciona-o aos marcadores do Lampa de todos os dispositivos.",
+        "nl": "De MovieSwipe-app opent de kaart van een titel in Lampa op een tv of speler en voegt hem toe aan de Lampa-bladwijzers van alle apparaten.",
+        "fr": "L’application MovieSwipe ouvre la fiche d’un titre dans Lampa sur une TV ou un lecteur et l’ajoute aux favoris Lampa de tous les appareils.",
+        "it": "L’app MovieSwipe apre la scheda di un titolo in Lampa su una TV o un lettore e lo aggiunge ai segnalibri Lampa di tutti i dispositivi.",
+        "es": "La app MovieSwipe abre la ficha de un título en Lampa en una TV o reproductor y lo añade a los marcadores de Lampa de todos los dispositivos.",
+        "pl": "Aplikacja MovieSwipe otwiera kartę tytułu w Lampa na telewizorze lub odtwarzaczu i dodaje go do zakładek Lampa na wszystkich urządzeniach.",
+        "uk": "Застосунок MovieSwipe відкриває картку фільму в Lampa на ТВ або плеєрі й додає його до закладок Lampa на всіх пристроях.",
+        "zh-cn": "MovieSwipe 应用可在电视或播放器上的 Lampa 中打开影片卡片，并将其添加到所有设备的 Lampa 书签。"
+      },
       "1.4.0": {
         "en": "Lampa sync of plugins (off by default): a plugin added on one device is offered to the others, arrives switched off and is switched on only when you agree on the device.",
         "de": "Lampa-Synchronisation von Plugins (standardmäßig aus): Ein auf einem Gerät hinzugefügtes Plugin wird den anderen angeboten, kommt ausgeschaltet an und wird erst eingeschaltet, wenn Sie am Gerät zustimmen.",
@@ -80,19 +93,6 @@
         "nl": "Beveiliging: vereist multer 2.5.0 of nieuwer (oplossing voor CVE-2026-113872 bij het uploaden van bestanden in de Backup Manager). Een installatie met multer 2.4.0 krijgt met deze update de gecorrigeerde versie.",
         "uk": "Безпека: потрібен multer 2.5.0 або новіший (виправлення CVE-2026-113872 у завантаженні файлів Backup Manager). Встановлення з multer 2.4.0 отримає виправлену версію з цим оновленням.",
         "zh-cn": "安全：需要 multer 2.5.0 或更高版本（修复 Backup Manager 文件上传中的 CVE-2026-113872）。使用 multer 2.4.0 的安装会随本次更新获得修复后的版本。"
-      },
-      "1.1.5": {
-        "en": "New adapter logo.",
-        "de": "Neues Adapter-Logo.",
-        "ru": "Новый логотип адаптера.",
-        "fr": "Nouveau logo de l'adaptateur.",
-        "it": "Nuovo logo dell'adapter.",
-        "es": "Nuevo logotipo del adaptador.",
-        "pl": "Nowe logo adaptera.",
-        "pt": "Novo logotipo do adaptador.",
-        "nl": "Nieuw adapterlogo.",
-        "uk": "Новий логотип адаптера.",
-        "zh-cn": "新的适配器图标。"
       }
     },
     "titleLang": {

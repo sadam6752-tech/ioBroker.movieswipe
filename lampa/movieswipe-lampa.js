@@ -101,6 +101,8 @@
         var bestScore = 0;
         for (var i = 0; i < list.length; i++) {
             var it = list[i].item;
+            // the exact TMDB title (the MovieSwipe web app knows it for its TMDB titles)
+            if (c.tmdbId && String(it.id) === String(c.tmdbId) && (list[i].type === 'tv') === !!c.series) return it;
             var titles = [norm(it.original_title), norm(it.original_name), norm(it.title), norm(it.name)];
             var titleMatch = false;
             for (var a = 0; a < titles.length; a++) {
@@ -144,10 +146,43 @@
         return c.title + (c.year ? ' (' + c.year + ')' : '');
     }
 
+    /** Opens the TMDB card by its id when the search did not return it */
+    function openById(c) {
+        var card = { id: c.tmdbId, source: 'tmdb' };
+        var year = c.year ? String(c.year) : '';
+        if (c.series) {
+            card.name = c.title;
+            card.original_name = c.originalTitle || c.title;
+            card.first_air_date = year;
+        } else {
+            card.title = c.title;
+            card.original_title = c.originalTitle || c.title;
+            card.release_date = year;
+        }
+        Lampa.Activity.push({
+            url: '',
+            component: 'full',
+            id: c.tmdbId,
+            method: c.series ? 'tv' : 'movie',
+            card: card,
+            source: 'tmdb'
+        });
+    }
+
     function open(c) {
         var queries = [c.originalTitle, c.title];
         var step = function (n) {
             if (n >= queries.length) {
+                if (c.tmdbId) {
+                    try {
+                        Lampa.Noty.show('MovieSwipe: ' + label(c));
+                        openById(c);
+                        report(c.cmd, 'opened', c.title);
+                    } catch (e) {
+                        report(c.cmd, 'error', c.title, e && e.message);
+                    }
+                    return;
+                }
                 try {
                     Lampa.Noty.show('MovieSwipe: точного совпадения нет, ищу «' + c.title + '»');
                     Lampa.Search.open({ input: c.title || c.originalTitle });

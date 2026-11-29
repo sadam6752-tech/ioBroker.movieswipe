@@ -504,6 +504,97 @@ describe('agent commands for Lampa bookmarks', () => {
   });
 });
 
+describe('MovieSwipe web app: open in Lampa and bookmark', () => {
+  const gentlemen = { id: 522627, title: 'Джентльмены', original_title: 'The Gentlemen', release_date: '2019-12-03' };
+  const pollRes = () => ({ body: undefined, headersSent: false, status() { return this; }, json(b) { this.body = b; this.headersSent = true; }, on() {} });
+
+  function routesOf(bridge) {
+    const routes = {};
+    bridge.routes({
+      use() {},
+      get(p, fn) {
+        routes[`GET ${p}`] = fn;
+      },
+      post(p, mw, fn) {
+        routes[`POST ${p}`] = fn;
+      },
+    });
+    return routes;
+  }
+
+  it('refuses other origins and a request without a title', async () => {
+    const bridge = new LampaBridge(fakeAdapter());
+    const routes = routesOf(bridge);
+    const call = async (origin, body) => {
+      const res = { code: 200, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; } };
+      const headers = { origin, host: 'x:3000' };
+      await routes['POST /lampa/open']({ protocol: 'http', get: h => headers[h], body }, res);
+      return res;
+    };
+    assert.strictEqual((await call('http://evil.example', { movie: { title: 'Дюна' } })).code, 403);
+    assert.strictEqual((await call('http://x:3000', {})).code, 400);
+    assert.strictEqual((await call(undefined, { movie: { title: 'Дюна' } })).code, 409); // no device online
+    bridge.stop();
+  });
+
+  it('info lists the devices; open sends the TMDB id to the chosen device', async () => {
+    const bridge = new LampaBridge(fakeAdapter(), { holdMs: 1000, resultMs: 1000 });
+    const movie = { id: 'tmdb-438631', title: 'Дюна', originalTitle: 'Dune', year: 2021, type: 'movie', tmdbId: 438631 };
+    assert.deepStrictEqual((await bridge.pwaInfo({ movie })).body, { devices: [], bookmarks: false, lists: [], pending: false });
+    const tv = pollRes();
+    const pc = pollRes();
+    bridge.poll({ id: 'tv', name: 'TV' }, tv);
+    bridge.poll({ id: 'pc', name: 'PC' }, pc);
+    assert.deepStrictEqual((await bridge.pwaInfo({ movie })).body.devices.map(d => d.name), ['TV', 'PC']);
+    const several = await bridge.pwaOpen({ movie });
+    assert.strictEqual(several.code, 409);
+    assert.deepStrictEqual(several.body.devices, ['TV', 'PC']);
+    const answer = bridge.pwaOpen({ movie, device: 'TV' });
+    const cmd = tv.body.commands[0];
+    assert.strictEqual(cmd.tmdbId, 438631);
+    assert.strictEqual(cmd.originalTitle, 'Dune');
+    assert.strictEqual(pc.body, undefined);
+    bridge.result({ cmd: cmd.cmd, status: 'opened', title: 'Дюна' });
+    const r = await answer;
+    assert.strictEqual(r.code, 200);
+    assert.strictEqual(r.body.status, 'opened');
+    assert.strictEqual(r.body.device, 'TV');
+    bridge.stop();
+  });
+
+  it('bookmarks a title by its TMDB id, shows it in info and removes it', async () => {
+    const bridge = new LampaBridge(fakeAdapter());
+    assert.strictEqual((await bridge.pwaBookmark({ movie: { title: 'x' } })).code, 409);
+    const sync = newSync();
+    bridge.sync = sync;
+    req(sync, 'a', { changes: { cards: [{ k: '522627', v: gentlemen, ts: NOW }] } });
+    // another spelling of the title: the TMDB id finds the card
+    const movie = { id: 'tmdb-522627', title: 'The Gentlemen (2019)', originalTitle: '', year: 2020, type: 'movie', tmdbId: 522627 };
+    assert.strictEqual((await bridge.pwaBookmark({ movie, list: 'history' })).code, 400);
+    const added = await bridge.pwaBookmark({ movie });
+    assert.deepStrictEqual(added.body, { status: 'added', title: 'Джентльмены', list: 'book' });
+    assert.deepStrictEqual((await bridge.pwaInfo({ movie })).body.lists, ['book']);
+    const removed = await bridge.pwaBookmark({ movie, remove: true });
+    assert.strictEqual(removed.body.status, 'removed');
+    assert.deepStrictEqual((await bridge.pwaInfo({ movie })).body.lists, []);
+    bridge.stop();
+  });
+
+  it('an unknown title is queued with its TMDB id; info says it is pending', async () => {
+    const bridge = new LampaBridge(fakeAdapter());
+    const sync = newSync();
+    bridge.sync = sync;
+    const movie = { title: 'Дюна', originalTitle: 'Dune', year: 2021, type: 'movie', tmdbId: 438631 };
+    const r = await bridge.pwaBookmark({ movie });
+    assert.strictEqual(r.body.status, 'queued');
+    const info = (await bridge.pwaInfo({ movie })).body;
+    assert.strictEqual(info.bookmarks, true);
+    assert.strictEqual(info.pending, true);
+    assert.strictEqual(sync.requestsFor('tv', NOW)[0].tmdbId, 438631);
+    bridge.stop();
+  });
+});
+
 describe('Lampa sync file storage', () => {
   const { MOUNT, FILE } = require('../lib/lampa-sync');
   const io = require('../io-package.json');
