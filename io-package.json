@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "news": {
+      "1.5.1": {
+        "en": "The MovieSwipe app has its icon again when saved to the home screen (iOS and Android).",
+        "de": "Die MovieSwipe-App hat wieder ihr Symbol, wenn sie zum Home-Bildschirm hinzugefügt wird (iOS und Android).",
+        "ru": "У приложения MovieSwipe снова есть иконка при добавлении на рабочий стол (iOS и Android).",
+        "pt": "A app MovieSwipe volta a ter o seu ícone quando adicionada ao ecrã inicial (iOS e Android).",
+        "nl": "De MovieSwipe-app heeft weer zijn pictogram wanneer hij aan het startscherm wordt toegevoegd (iOS en Android).",
+        "fr": "L’application MovieSwipe retrouve son icône lorsqu’elle est ajoutée à l’écran d’accueil (iOS et Android).",
+        "it": "L’app MovieSwipe ha di nuovo la sua icona quando viene aggiunta alla schermata Home (iOS e Android).",
+        "es": "La app MovieSwipe vuelve a tener su icono al añadirla a la pantalla de inicio (iOS y Android).",
+        "pl": "Aplikacja MovieSwipe znów ma swoją ikonę po dodaniu do ekranu głównego (iOS i Android).",
+        "uk": "Застосунок MovieSwipe знову має іконку під час додавання на головний екран (iOS та Android).",
+        "zh-cn": "MovieSwipe 应用添加到主屏幕时重新显示其图标（iOS 和 Android）。"
+      },
       "1.5.0": {
         "en": "The MovieSwipe app opens the card of a title in Lampa on a TV or player and adds it to the Lampa bookmarks of all devices.",
         "de": "Die MovieSwipe-App öffnet die Karte eines Titels in Lampa auf einem TV oder Player und fügt ihn zu den Lampa-Lesezeichen aller Geräte hinzu.",
@@ -80,19 +93,6 @@
         "pl": "Agenci AI, tacy jak ioBroker.pi-agent, mogą teraz korzystać z bazy filmów: adapter odpowiada na \"help\" i oferuje polecenia do wyszukiwania filmów i seriali, proponowania, co obejrzeć, według typu, gatunku, nastroju, oceny i czasu trwania, oraz oznaczania tytułów jako obejrzanych lub pominiętych. Wspólna historia pamięta propozycje, aby ten sam tytuł nie był proponowany ponownie, a agent może powiedzieć, co proponował wczoraj. Wyszukiwanie działa w wątku roboczym uruchamianym tylko na żądanie.",
         "uk": "ШІ-агенти, наприклад ioBroker.pi-agent, тепер можуть користуватися базою фільмів: адаптер відповідає на \"help\" і пропонує команди для пошуку фільмів і серіалів, поради, що подивитися, за типом, жанром, настроєм, рейтингом і тривалістю, а також позначення фільмів як переглянутих або пропущених. Спільна історія запам'ятовує запропоноване, щоб той самий фільм не пропонувався знову, і агент може сказати, що він пропонував учора. Пошук працює в окремому потоці, який запускається лише на запит.",
         "zh-cn": "ioBroker.pi-agent 等 AI 代理现在可以使用电影数据库：适配器响应 \"help\"，并提供命令来搜索电影和剧集、按类型、流派、心情、评分和时长推荐观看内容，以及将影片标记为已看或跳过。共享的历史记录会记住推荐过的内容，避免重复推荐同一部影片，代理也能说出昨天推荐了什么。搜索在仅按需启动的工作线程中运行。"
-      },
-      "1.1.6": {
-        "en": "Security: requires multer 2.5.0 or newer (fix for CVE-2026-113872 in the file upload of the Backup Manager). An installation with multer 2.4.0 gets the fixed version with this update.",
-        "de": "Sicherheit: benötigt multer 2.5.0 oder neuer (Behebung von CVE-2026-113872 beim Datei-Upload des Backup-Managers). Eine Installation mit multer 2.4.0 erhält mit diesem Update die korrigierte Version.",
-        "ru": "Безопасность: требуется multer 2.5.0 или новее (исправление CVE-2026-113872 в загрузке файлов Backup Manager). Установка с multer 2.4.0 получит исправленную версию с этим обновлением.",
-        "fr": "Sécurité : nécessite multer 2.5.0 ou plus récent (correction de CVE-2026-113872 dans le téléversement de fichiers du Backup Manager). Une installation avec multer 2.4.0 reçoit la version corrigée avec cette mise à jour.",
-        "it": "Sicurezza: richiede multer 2.5.0 o successivo (correzione di CVE-2026-113872 nel caricamento file del Backup Manager). Un'installazione con multer 2.4.0 riceve la versione corretta con questo aggiornamento.",
-        "es": "Seguridad: requiere multer 2.5.0 o posterior (corrección de CVE-2026-113872 en la subida de archivos del Backup Manager). Una instalación con multer 2.4.0 recibe la versión corregida con esta actualización.",
-        "pl": "Bezpieczeństwo: wymagany multer 2.5.0 lub nowszy (poprawka CVE-2026-113872 w przesyłaniu plików Backup Managera). Instalacja z multer 2.4.0 otrzyma poprawioną wersję wraz z tą aktualizacją.",
-        "pt": "Segurança: requer multer 2.5.0 ou mais recente (correção de CVE-2026-113872 no envio de ficheiros do Backup Manager). Uma instalação com multer 2.4.0 recebe a versão corrigida com esta atualização.",
-        "nl": "Beveiliging: vereist multer 2.5.0 of nieuwer (oplossing voor CVE-2026-113872 bij het uploaden van bestanden in de Backup Manager). Een installatie met multer 2.4.0 krijgt met deze update de gecorrigeerde versie.",
-        "uk": "Безпека: потрібен multer 2.5.0 або новіший (виправлення CVE-2026-113872 у завантаженні файлів Backup Manager). Встановлення з multer 2.4.0 отримає виправлену версію з цим оновленням.",
-        "zh-cn": "安全：需要 multer 2.5.0 或更高版本（修复 Backup Manager 文件上传中的 CVE-2026-113872）。使用 multer 2.4.0 的安装会随本次更新获得修复后的版本。"
       }
     },
     "titleLang": {

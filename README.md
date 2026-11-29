@@ -280,6 +280,9 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ## Changelog
 
+### 1.5.1
+- (sadam6752-tech) The MovieSwipe app has its icon again when saved to the home screen: real icons from the adapter logo (the old ones were placeholders), an opaque 180 px icon for iOS embedded in the page, a maskable icon for Android, the favicon and the title "MovieSwipe"
+
 ### 1.5.0
 - (sadam6752-tech) The MovieSwipe app opens the card of a title in Lampa on a TV or player and adds it to the Lampa bookmarks of all devices (new buttons in the card); TMDB titles are opened by their TMDB id
 - (sadam6752-tech) Development dependency @iobroker/testing raised to 6.3.4 (tests with js-controller 8)
