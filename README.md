@@ -66,11 +66,25 @@ This adapter integrates the MovieSwipe Progressive Web Application (PWA) into io
 |---------|-------------|---------|
 | **Bind IP address** | Interface/IP the web server listens on. Empty = first LAN IPv4 address, `0.0.0.0` = all interfaces | empty (LAN IP) |
 | **Port** | Web server port for PWA | 3000 |
+| **Use HTTPS** | The web app also answers over HTTPS on its own port (see below) | off |
+| **HTTPS port** | Port of the web app over HTTPS; must differ from the HTTP port | 3443 |
 | **Backup access token** | Optional token required by `/backup.html` and `/api/db/*` (download/upload of the database). Empty = unprotected, so set it if the server is reachable from untrusted networks | empty |
 | **API Keys** | Kinopoisk API keys (one or more) | [] |
 | **Min Rating** | Minimum movie rating (0-10) | 5.0 |
 | **Min Votes** | Minimum number of votes | 500 |
 | **Year Range** | Start and end year for movies | 2020-2026 |
+
+### HTTPS
+
+iOS keeps a web app on the home screen with its offline data only when it comes from a secure origin. With **Use
+HTTPS** the web server opens a second port (default 3443) that answers over HTTPS with a certificate of the
+certificate collection of ioBroker (**Admin → Settings → Certificates**, the same pair the web adapter uses): choose
+the public certificate, the private key and, if there is one, the chain. The address is in `server.httpsUrl`.
+
+The HTTP port stays open: the Lampa plugin on TVs and players loads from it, and those devices do not accept a
+self-signed certificate. With a self-signed certificate the phone asks once to trust it; after that, add the app to the
+home screen from the HTTPS address. When the certificate cannot be loaded (none chosen, missing in the collection, the
+port is taken), the HTTPS port stays closed and the log says why; HTTP keeps working.
 
 ### Advanced Settings
 
@@ -244,6 +258,7 @@ two groups alone on that device and syncs only the rest. The settings of Lampa a
 | State | Type | Description |
 |-------|------|-------------|
 | `server.url` | string | Application URL |
+| `server.httpsUrl` | string | Application URL over HTTPS (empty when HTTPS is off or unavailable) |
 | `server.port` | number | Server port |
 | `server.running` | boolean | Server running status |
 
@@ -279,6 +294,9 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 - Verify URL in `server.url` state
 
 ## Changelog
+
+### 1.6.0
+- (sadam6752-tech) HTTPS for the web app: with "Use HTTPS" a second port (default 3443) serves it with a certificate of the ioBroker certificate collection; the HTTP port stays for the Lampa plugin
 
 ### 1.5.1
 - (sadam6752-tech) The MovieSwipe app has its icon again when saved to the home screen: real icons from the adapter logo (the old ones were placeholders), an opaque 180 px icon for iOS embedded in the page, a maskable icon for Android, the favicon and the title "MovieSwipe"

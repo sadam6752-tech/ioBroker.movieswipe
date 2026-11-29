@@ -69,5 +69,13 @@
   "Plugins": "Plugins",
   "help_lampaSyncPlugins": "Un plugin ajouté sur un appareil est proposé aux autres : il arrive désactivé et l’appareil demande s’il faut l’activer. La synchronisation ne supprime ni n’active jamais de plugins.",
   "Plugin in the copy": "Plugin dans la copie",
-  "Remove from the copy": "Retirer de la copie"
+  "Remove from the copy": "Retirer de la copie",
+  "Use HTTPS": "Utiliser HTTPS",
+  "help_https": "L’application web répond aussi en HTTPS sur son propre port, avec un certificat de la collection de certificats d’ioBroker (nécessaire pour l’écran d’accueil de l’iPhone ou de l’iPad). Le port HTTP reste pour le plugin Lampa.",
+  "HTTPS port": "Port HTTPS",
+  "help_httpsPort": "Port de l’application web en HTTPS ; il doit différer du port HTTP",
+  "Public certificate": "Certificat public",
+  "Private key": "Clé privée",
+  "Chained certificate": "Chaîne de certificats",
+  "Application URL over HTTPS": "Adresse de l’application en HTTPS"
 }

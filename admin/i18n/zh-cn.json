@@ -69,5 +69,13 @@
   "Plugins": "插件",
   "help_lampaSyncPlugins": "在一台设备上添加的插件会提供给其他设备：插件以关闭状态到达，设备会询问是否启用。同步从不删除或启用插件。",
   "Plugin in the copy": "副本中的插件",
-  "Remove from the copy": "从副本中移除"
+  "Remove from the copy": "从副本中移除",
+  "Use HTTPS": "使用 HTTPS",
+  "help_https": "网页应用还会在自己的端口上通过 HTTPS 应答，使用 ioBroker 证书集合中的证书（在 iPhone 或 iPad 主屏幕上使用时需要）。HTTP 端口保留给 Lampa 插件。",
+  "HTTPS port": "HTTPS 端口",
+  "help_httpsPort": "通过 HTTPS 访问网页应用的端口；必须与 HTTP 端口不同",
+  "Public certificate": "公共证书",
+  "Private key": "私钥",
+  "Chained certificate": "证书链",
+  "Application URL over HTTPS": "HTTPS 应用地址"
 }

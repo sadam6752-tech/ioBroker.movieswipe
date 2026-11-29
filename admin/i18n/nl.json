@@ -69,5 +69,13 @@
   "Plugins": "Plug-ins",
   "help_lampaSyncPlugins": "Een plug-in die op één apparaat is toegevoegd, wordt de andere aangeboden: hij komt uitgeschakeld aan en het apparaat vraagt of hij moet worden ingeschakeld. De synchronisatie verwijdert of activeert nooit plug-ins.",
   "Plugin in the copy": "Plug-in in de kopie",
-  "Remove from the copy": "Uit de kopie verwijderen"
+  "Remove from the copy": "Uit de kopie verwijderen",
+  "Use HTTPS": "HTTPS gebruiken",
+  "help_https": "De web-app antwoordt ook via HTTPS op een eigen poort, met een certificaat uit de certificaatverzameling van ioBroker (nodig voor het beginscherm van iPhone of iPad). De HTTP-poort blijft voor de Lampa-plug-in.",
+  "HTTPS port": "HTTPS-poort",
+  "help_httpsPort": "Poort van de web-app via HTTPS; moet verschillen van de HTTP-poort",
+  "Public certificate": "Openbaar certificaat",
+  "Private key": "Privésleutel",
+  "Chained certificate": "Certificaatketen",
+  "Application URL over HTTPS": "Adres van de applicatie via HTTPS"
 }

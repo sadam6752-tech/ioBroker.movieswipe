@@ -69,5 +69,13 @@
   "Plugins": "Wtyczki",
   "help_lampaSyncPlugins": "Wtyczka dodana na jednym urządzeniu jest proponowana pozostałym: przychodzi wyłączona, a urządzenie pyta, czy ją włączyć. Synchronizacja nigdy nie usuwa ani nie włącza wtyczek.",
   "Plugin in the copy": "Wtyczka w kopii",
-  "Remove from the copy": "Usuń z kopii"
+  "Remove from the copy": "Usuń z kopii",
+  "Use HTTPS": "Używaj HTTPS",
+  "help_https": "Aplikacja internetowa odpowiada też przez HTTPS na własnym porcie, z certyfikatem ze zbioru certyfikatów ioBroker (potrzebne na ekranie głównym iPhone’a lub iPada). Port HTTP zostaje dla wtyczki Lampa.",
+  "HTTPS port": "Port HTTPS",
+  "help_httpsPort": "Port aplikacji przez HTTPS; musi się różnić od portu HTTP",
+  "Public certificate": "Certyfikat publiczny",
+  "Private key": "Klucz prywatny",
+  "Chained certificate": "Łańcuch certyfikatów",
+  "Application URL over HTTPS": "Adres aplikacji przez HTTPS"
 }

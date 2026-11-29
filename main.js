@@ -12,6 +12,7 @@ const { MovieSearch } = require('./lib/movie-search');
 const { AgentHistory } = require('./lib/agent-history');
 const { NAMES: AGENT_COMMANDS, runCommand } = require('./lib/agent-commands');
 const { LampaBridge } = require('./lib/lampa-bridge');
+const { decideTls } = require('./lib/tls');
 const { LampaSync, MOUNT: LAMPA_SYNC_MOUNT, GROUPS: LAMPA_GROUPS, OPT_IN_GROUPS } = require('./lib/lampa-sync');
 
 /** Commands of the admin page for the Lampa sync */
@@ -128,6 +129,7 @@ class MovieSwipe extends utils.Adapter {
       await this.setStateAsync('info.connection', true, true);
 
       this.log.info(`Web server started at http://${resolvedIp}:${port} (bind: ${bind})`);
+      await this.startHttps(resolvedIp);
     } catch (error) {
       this.log.error(`Failed to start web server: ${error.message}`);
       this.lampa = null;
@@ -161,6 +163,31 @@ class MovieSwipe extends utils.Adapter {
     
     // Обновить количество фильмов в базе
     this.updateMovieCount();
+  }
+
+  /**
+   * Opens the HTTPS port of the web app when it is switched on. Without a usable certificate it stays closed (HTTP
+   * keeps running: the Lampa plugin on TVs needs it) and the log says why.
+   *
+   * @param {string} ip address the web server listens on
+   */
+  async startHttps(ip) {
+    const decision = await decideTls(this.config, (publicName, privateName, chainedName) =>
+      this.getCertificatesAsync(publicName, privateName, chainedName),
+    );
+    let url = '';
+    if (decision.mode === 'unavailable') {
+      this.log.error(`HTTPS is not available: ${decision.reason}`);
+    } else if (decision.mode === 'https' && this.webServer) {
+      try {
+        await this.webServer.startHttps(decision);
+        url = `https://${ip}:${decision.port}`;
+        this.log.info(`Web app over HTTPS at ${url}`);
+      } catch (error) {
+        this.log.error(`HTTPS is not available: ${error.message}`);
+      }
+    }
+    await this.setStateAsync('server.httpsUrl', url, true);
   }
 
   /**

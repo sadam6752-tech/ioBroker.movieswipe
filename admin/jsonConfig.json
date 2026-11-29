@@ -45,6 +45,65 @@
           "lg": 4,
           "xl": 4
         },
+        "https": {
+          "type": "checkbox",
+          "label": "Use HTTPS",
+          "help": "help_https",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "httpsPort": {
+          "type": "number",
+          "label": "HTTPS port",
+          "min": 1024,
+          "max": 65535,
+          "default": 3443,
+          "help": "help_httpsPort",
+          "hidden": "!data.https",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "certPublic": {
+          "type": "certificate",
+          "certType": "public",
+          "label": "Public certificate",
+          "hidden": "!data.https",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "certPrivate": {
+          "type": "certificate",
+          "certType": "private",
+          "label": "Private key",
+          "hidden": "!data.https",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "certChained": {
+          "type": "certificate",
+          "certType": "chained",
+          "label": "Chained certificate",
+          "hidden": "!data.https",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
         "_apiKeys": {
           "type": "header",
           "text": "API Configuration",
@@ -429,6 +488,18 @@
           "md": 12,
           "lg": 12,
           "xl": 12
+        },
+        "_serverHttpsUrl": {
+          "type": "staticLink",
+          "href": "https://localhost:${data.httpsPort}",
+          "text": "https://localhost:${data.httpsPort}",
+          "label": "Application URL over HTTPS",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12,
+          "hidden": "!data.https"
         },
         "_serverNote": {
           "type": "staticText",

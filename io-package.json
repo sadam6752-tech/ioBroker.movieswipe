@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.5.1",
+    "version": "1.6.0",
     "news": {
+      "1.6.0": {
+        "en": "HTTPS for the MovieSwipe app: with \"Use HTTPS\" a second port (default 3443) serves it with a certificate of ioBroker; HTTP stays for the Lampa plugin.",
+        "de": "HTTPS für die MovieSwipe-App: Mit \"HTTPS verwenden\" liefert ein zweiter Port (Standard 3443) sie mit einem Zertifikat von ioBroker aus; HTTP bleibt für das Lampa-Plugin.",
+        "ru": "HTTPS для приложения MovieSwipe: с «Использовать HTTPS» второй порт (по умолчанию 3443) отдаёт его с сертификатом ioBroker; HTTP остаётся для плагина Lampa.",
+        "pt": "HTTPS para a app MovieSwipe: com \"Usar HTTPS\" uma segunda porta (padrão 3443) serve-a com um certificado do ioBroker; o HTTP mantém-se para o plugin Lampa.",
+        "nl": "HTTPS voor de MovieSwipe-app: met \"HTTPS gebruiken\" levert een tweede poort (standaard 3443) haar met een certificaat van ioBroker; HTTP blijft voor de Lampa-plug-in.",
+        "fr": "HTTPS pour l’application MovieSwipe : avec « Utiliser HTTPS », un second port (3443 par défaut) la sert avec un certificat d’ioBroker ; HTTP reste pour le plugin Lampa.",
+        "it": "HTTPS per l’app MovieSwipe: con \"Usa HTTPS\" una seconda porta (predefinita 3443) la serve con un certificato di ioBroker; HTTP resta per il plugin Lampa.",
+        "es": "HTTPS para la app MovieSwipe: con \"Usar HTTPS\" un segundo puerto (por defecto 3443) la sirve con un certificado de ioBroker; HTTP se mantiene para el plugin de Lampa.",
+        "pl": "HTTPS dla aplikacji MovieSwipe: z opcją \"Używaj HTTPS\" drugi port (domyślnie 3443) serwuje ją z certyfikatem ioBroker; HTTP zostaje dla wtyczki Lampa.",
+        "uk": "HTTPS для застосунку MovieSwipe: з «Використовувати HTTPS» другий порт (типово 3443) віддає його із сертифікатом ioBroker; HTTP лишається для плагіна Lampa.",
+        "zh-cn": "MovieSwipe 应用支持 HTTPS：启用“使用 HTTPS”后，第二个端口（默认 3443）使用 ioBroker 证书提供应用；HTTP 保留给 Lampa 插件。"
+      },
       "1.5.1": {
         "en": "The MovieSwipe app has its icon again when saved to the home screen (iOS and Android).",
         "de": "Die MovieSwipe-App hat wieder ihr Symbol, wenn sie zum Home-Bildschirm hinzugefügt wird (iOS und Android).",
@@ -80,19 +93,6 @@
         "pl": "Propozycje dla agentów AI zawierają teraz plakat każdego tytułu, a pomoc wyjaśnia agentowi, jak wysłać go do Telegrama jako zdjęcie z podpisem.",
         "uk": "Поради для ШІ-агентів тепер містять постер кожного фільму, а довідка пояснює агенту, як надіслати його в Telegram фотографією з підписом.",
         "zh-cn": "为 AI 代理提供的推荐现在包含每部影片的海报，帮助说明会告诉代理如何将其作为带说明文字的照片发送到 Telegram。"
-      },
-      "1.2.0": {
-        "en": "AI agents such as ioBroker.pi-agent can now use the movie database: the adapter answers \"help\" and offers commands to search movies and series, suggest what to watch by type, genre, mood, rating and duration, and mark titles as watched or skipped. A shared history remembers what was suggested, so the same title is not offered again, and the agent can tell what it suggested yesterday. The search runs in a worker thread that is only started on demand.",
-        "de": "KI-Agenten wie ioBroker.pi-agent können jetzt die Filmdatenbank nutzen: Der Adapter beantwortet \"help\" und bietet Befehle, um Filme und Serien zu suchen, nach Art, Genre, Stimmung, Bewertung und Dauer etwas zum Anschauen vorzuschlagen und Titel als gesehen oder übersprungen zu markieren. Ein gemeinsamer Verlauf merkt sich die Vorschläge, damit derselbe Titel nicht erneut angeboten wird, und der Agent kann sagen, was er gestern vorgeschlagen hat. Die Suche läuft in einem Worker-Thread, der nur bei Bedarf startet.",
-        "ru": "ИИ-агенты, например ioBroker.pi-agent, теперь могут пользоваться базой фильмов: адаптер отвечает на \"help\" и предлагает команды для поиска фильмов и сериалов, совета, что посмотреть, по типу, жанру, настроению, рейтингу и длительности, и отметки фильмов как просмотренных или пропущенных. Общая история запоминает предложенное, чтобы один и тот же фильм не предлагался снова, и агент может сказать, что он предлагал вчера. Поиск работает в отдельном потоке, который запускается только по запросу.",
-        "pt": "Agentes de IA como o ioBroker.pi-agent podem agora usar a base de dados de filmes: o adaptador responde a \"help\" e oferece comandos para pesquisar filmes e séries, sugerir o que ver por tipo, género, estado de espírito, classificação e duração, e marcar títulos como vistos ou ignorados. Um histórico partilhado lembra o que foi sugerido, para que o mesmo título não seja oferecido de novo, e o agente pode dizer o que sugeriu ontem. A pesquisa corre numa thread de trabalho que só é iniciada quando necessário.",
-        "nl": "AI-agents zoals ioBroker.pi-agent kunnen nu de filmdatabase gebruiken: de adapter beantwoordt \"help\" en biedt commando's om films en series te zoeken, op type, genre, stemming, beoordeling en duur iets om te kijken voor te stellen, en titels als gezien of overgeslagen te markeren. Een gedeelde geschiedenis onthoudt wat werd voorgesteld, zodat dezelfde titel niet opnieuw wordt aangeboden, en de agent kan vertellen wat hij gisteren voorstelde. Het zoeken draait in een worker-thread die alleen op verzoek start.",
-        "fr": "Les agents IA comme ioBroker.pi-agent peuvent désormais utiliser la base de films : l'adaptateur répond à « help » et propose des commandes pour rechercher des films et des séries, suggérer quoi regarder par type, genre, humeur, note et durée, et marquer des titres comme vus ou ignorés. Un historique partagé retient ce qui a été suggéré, afin que le même titre ne soit pas proposé à nouveau, et l'agent peut dire ce qu'il a suggéré hier. La recherche s'exécute dans un thread de travail démarré uniquement à la demande.",
-        "it": "Gli agenti IA come ioBroker.pi-agent possono ora usare il database dei film: l'adattatore risponde a \"help\" e offre comandi per cercare film e serie, suggerire cosa guardare per tipo, genere, umore, valutazione e durata, e segnare i titoli come visti o saltati. Una cronologia condivisa ricorda cosa è stato suggerito, così lo stesso titolo non viene riproposto, e l'agente può dire cosa ha suggerito ieri. La ricerca gira in un thread di lavoro avviato solo su richiesta.",
-        "es": "Los agentes de IA como ioBroker.pi-agent ya pueden usar la base de datos de películas: el adaptador responde a \"help\" y ofrece comandos para buscar películas y series, sugerir qué ver por tipo, género, estado de ánimo, valoración y duración, y marcar títulos como vistos u omitidos. Un historial compartido recuerda lo sugerido, para que el mismo título no se ofrezca de nuevo, y el agente puede decir qué sugirió ayer. La búsqueda se ejecuta en un hilo de trabajo que solo se inicia cuando hace falta.",
-        "pl": "Agenci AI, tacy jak ioBroker.pi-agent, mogą teraz korzystać z bazy filmów: adapter odpowiada na \"help\" i oferuje polecenia do wyszukiwania filmów i seriali, proponowania, co obejrzeć, według typu, gatunku, nastroju, oceny i czasu trwania, oraz oznaczania tytułów jako obejrzanych lub pominiętych. Wspólna historia pamięta propozycje, aby ten sam tytuł nie był proponowany ponownie, a agent może powiedzieć, co proponował wczoraj. Wyszukiwanie działa w wątku roboczym uruchamianym tylko na żądanie.",
-        "uk": "ШІ-агенти, наприклад ioBroker.pi-agent, тепер можуть користуватися базою фільмів: адаптер відповідає на \"help\" і пропонує команди для пошуку фільмів і серіалів, поради, що подивитися, за типом, жанром, настроєм, рейтингом і тривалістю, а також позначення фільмів як переглянутих або пропущених. Спільна історія запам'ятовує запропоноване, щоб той самий фільм не пропонувався знову, і агент може сказати, що він пропонував учора. Пошук працює в окремому потоці, який запускається лише на запит.",
-        "zh-cn": "ioBroker.pi-agent 等 AI 代理现在可以使用电影数据库：适配器响应 \"help\"，并提供命令来搜索电影和剧集、按类型、流派、心情、评分和时长推荐观看内容，以及将影片标记为已看或跳过。共享的历史记录会记住推荐过的内容，避免重复推荐同一部影片，代理也能说出昨天推荐了什么。搜索在仅按需启动的工作线程中运行。"
       }
     },
     "titleLang": {
@@ -192,6 +192,11 @@
     "dbToken": "",
     "port": 3000,
     "bind": "",
+    "https": false,
+    "httpsPort": 3443,
+    "certPublic": "",
+    "certPrivate": "",
+    "certChained": "",
     "apiKeys": [],
     "autoSync": false,
     "syncScheduled": false,
@@ -433,6 +438,19 @@
       "common": {
         "role": "text.url",
         "name": "Application URL",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "server.httpsUrl",
+      "type": "state",
+      "common": {
+        "role": "text.url",
+        "name": "Application URL over HTTPS",
         "type": "string",
         "read": true,
         "write": false,
