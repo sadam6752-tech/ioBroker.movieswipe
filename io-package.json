@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.7.1",
+    "version": "1.8.0",
     "news": {
+      "1.8.0": {
+        "en": "With a TMDB API key, the MovieSwipe app shows titles and descriptions in the language of the app; without one, cards show the original title.",
+        "de": "Mit einem TMDB-API-Schlüssel zeigt die MovieSwipe-App Titel und Beschreibungen in der Sprache der App; ohne Schlüssel zeigen die Karten den Originaltitel.",
+        "ru": "С ключом API TMDB приложение MovieSwipe показывает названия и описания на языке приложения; без ключа карточки показывают оригинальное название.",
+        "pt": "Com uma chave API do TMDB, a app MovieSwipe mostra títulos e descrições no idioma da app; sem ela, os cartões mostram o título original.",
+        "nl": "Met een TMDB-API-sleutel toont de MovieSwipe-app titels en beschrijvingen in de taal van de app; zonder sleutel tonen de kaarten de originele titel.",
+        "fr": "Avec une clé API TMDB, l’application MovieSwipe affiche les titres et descriptions dans la langue de l’application ; sans clé, les cartes affichent le titre original.",
+        "it": "Con una chiave API TMDB, l’app MovieSwipe mostra titoli e descrizioni nella lingua dell’app; senza chiave, le schede mostrano il titolo originale.",
+        "es": "Con una clave API de TMDB, la app MovieSwipe muestra títulos y descripciones en el idioma de la app; sin ella, las fichas muestran el título original.",
+        "pl": "Z kluczem API TMDB aplikacja MovieSwipe pokazuje tytuły i opisy w języku aplikacji; bez klucza karty pokazują tytuł oryginalny.",
+        "uk": "З ключем API TMDB застосунок MovieSwipe показує назви й описи мовою застосунку; без ключа картки показують оригінальну назву.",
+        "zh-cn": "配置 TMDB API 密钥后，MovieSwipe 应用以应用语言显示标题和简介；未配置时，卡片显示原始标题。"
+      },
       "1.7.1": {
         "en": "Code documentation: the lint of ioBroker runs without warnings. No change in behaviour.",
         "de": "Code-Dokumentation: Der Lint von ioBroker läuft ohne Warnungen. Keine Änderung im Verhalten.",
@@ -80,19 +93,6 @@
         "pl": "Aplikacja MovieSwipe otwiera kartę tytułu w Lampa na telewizorze lub odtwarzaczu i dodaje go do zakładek Lampa na wszystkich urządzeniach.",
         "uk": "Застосунок MovieSwipe відкриває картку фільму в Lampa на ТВ або плеєрі й додає його до закладок Lampa на всіх пристроях.",
         "zh-cn": "MovieSwipe 应用可在电视或播放器上的 Lampa 中打开影片卡片，并将其添加到所有设备的 Lampa 书签。"
-      },
-      "1.4.0": {
-        "en": "Lampa sync of plugins (off by default): a plugin added on one device is offered to the others, arrives switched off and is switched on only when you agree on the device.",
-        "de": "Lampa-Synchronisation von Plugins (standardmäßig aus): Ein auf einem Gerät hinzugefügtes Plugin wird den anderen angeboten, kommt ausgeschaltet an und wird erst eingeschaltet, wenn Sie am Gerät zustimmen.",
-        "ru": "Синхронизация плагинов Lampa (по умолчанию выключена): плагин, добавленный на одном устройстве, предлагается остальным, приходит выключенным и включается только с вашего согласия на устройстве.",
-        "pt": "Sincronização de plugins do Lampa (desligada por padrão): um plugin adicionado num dispositivo é oferecido aos outros, chega desligado e só é ligado quando concorda no dispositivo.",
-        "nl": "Lampa-synchronisatie van plug-ins (standaard uit): een plug-in die op één apparaat is toegevoegd, wordt de andere aangeboden, komt uitgeschakeld aan en wordt pas ingeschakeld als u op het apparaat akkoord gaat.",
-        "fr": "Synchronisation des plugins Lampa (désactivée par défaut) : un plugin ajouté sur un appareil est proposé aux autres, arrive désactivé et n’est activé que si vous acceptez sur l’appareil.",
-        "it": "Sincronizzazione dei plugin di Lampa (disattivata per impostazione predefinita): un plugin aggiunto su un dispositivo viene offerto agli altri, arriva disattivato e viene attivato solo se acconsenti sul dispositivo.",
-        "es": "Sincronización de plugins de Lampa (desactivada por defecto): un plugin añadido en un dispositivo se ofrece a los demás, llega desactivado y solo se activa si lo aceptas en el dispositivo.",
-        "pl": "Synchronizacja wtyczek Lampa (domyślnie wyłączona): wtyczka dodana na jednym urządzeniu jest proponowana pozostałym, przychodzi wyłączona i włącza się dopiero po Twojej zgodzie na urządzeniu.",
-        "uk": "Синхронізація плагінів Lampa (типово вимкнена): плагін, доданий на одному пристрої, пропонується іншим, приходить вимкненим і вмикається лише з вашої згоди на пристрої.",
-        "zh-cn": "Lampa 插件同步（默认关闭）：在一台设备上添加的插件会提供给其他设备，以关闭状态到达，只有在设备上同意后才会启用。"
       }
     },
     "titleLang": {

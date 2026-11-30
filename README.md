@@ -159,6 +159,10 @@ The search runs in a worker thread that loads the database on the first request 
 requests, so the adapter does not keep the large database in memory. The first answer after a pause takes a few
 seconds.
 
+### Languages
+
+The MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default). The movie database comes from Kinopoisk through PoiskKino and is Russian: titles, descriptions and names. In another language the cards show the original title; with a free TMDB API key (settings of the app, data source IMDB/TMDB) the card of a movie shows title and description from TMDB in the language of the app. AI agents get the Russian text and answer in the language of the user.
+
 ### Lampa on the TV
 
 The agent can open the card of a suggested title in [Lampa](https://github.com/yumata/lampa-source) on an Android TV,
@@ -295,6 +299,9 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ## Changelog
 
+### 1.8.0
+- (sadam6752-tech) Titles and descriptions in the language of the user: with a TMDB API key in the settings of the MovieSwipe app, the card of a movie shows its title and description from TMDB in the app language (cached in the browser); without a key the cards show the original title and a hint. The movie database itself stays Russian (Kinopoisk)
+
 ### 1.7.1
 - (sadam6752-tech) Code documentation: lint with @iobroker/eslint-config runs without a single warning (types and parameters of every function described)
 
@@ -310,9 +317,6 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ### 1.6.0
 - (sadam6752-tech) HTTPS for the web app: with "Use HTTPS" a second port (default 3443) serves it with a certificate of the ioBroker certificate collection; the HTTP port stays for the Lampa plugin
-
-### 1.5.1
-- (sadam6752-tech) The MovieSwipe app has its icon again when saved to the home screen: real icons from the adapter logo (the old ones were placeholders), an opaque 180 px icon for iOS embedded in the page, a maskable icon for Android, the favicon and the title "MovieSwipe"
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
