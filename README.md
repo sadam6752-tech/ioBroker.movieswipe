@@ -1,6 +1,6 @@
-# ioBroker.movieswipe
-
 ![Logo](admin/movieswipe.png)
+
+# ioBroker.movieswipe
 
 ![Stable](https://iobroker.live/badges/movieswipe-stable.svg)
 [![NPM version](https://img.shields.io/npm/v/iobroker.movieswipe.svg)](https://www.npmjs.com/package/iobroker.movieswipe)
@@ -295,6 +295,13 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ## Changelog
 
+### 1.6.1
+- (sadam6752-tech) The backup token and the Lampa sync key are stored encrypted; values saved by earlier versions are encrypted once at the first start (the instance restarts once)
+- (sadam6752-tech) Sync: the API key reaches the sync script through stdin instead of the environment, the script runs with the Node.js of ioBroker, its messages are English, and with "Preserve sync progress" switched off it now syncs from the beginning instead of only deleting the progress
+- (sadam6752-tech) Errors of the automatic sync are logged instead of ending as unhandled rejections
+- (sadam6752-tech) The adapter registers its HTTP and HTTPS ports in the used resources list of js-controller 8
+- (sadam6752-tech) Object names in eleven languages, roles info.ip and info.port, lint with @iobroker/eslint-config, security updates of dependencies (body-parser, qs, follow-redirects)
+
 ### 1.6.0
 - (sadam6752-tech) HTTPS for the web app: with "Use HTTPS" a second port (default 3443) serves it with a certificate of the ioBroker certificate collection; the HTTP port stays for the Lampa plugin
 
@@ -308,24 +315,7 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 ### 1.4.0
 - (sadam6752-tech) Lampa sync of plugins (off by default): a plugin added on one device is offered to the others, arrives switched off and is switched on only when the user agrees on the device; never removed, blacklisted plugins and the MovieSwipe plugin stay out, keys are stripped from addresses; the admin lists the plugins of the copy with their device
 
-### 1.3.0
-- (sadam6752-tech) Lampa sync: the MovieSwipe plugin keeps watch progress, bookmarks, watched marks and search history the same on all Lampa devices, with one sync key, groups chosen in the adapter and on each device, a device table and a reset in the new tab "Lampa sync"
-- (sadam6752-tech) AI agents can manage the Lampa bookmarks of all devices: new commands `addBookmark`, `removeBookmark`, `bookmarks` and `markWatched`
-- (sadam6752-tech) `openInLampa` searches TMDB by the original title first again (it got only the Russian title)
-
-### 1.2.2
-- (sadam6752-tech) AI agents can open the card of a title in the Lampa app on a TV or player: the adapter serves a Lampa plugin (`/lampa.js`) and answers the new commands `openInLampa` and `lampaDevices`
-
-### 1.2.1
-- (sadam6752-tech) `suggest` returns the poster URL of each title, and the help tells the agent how to send it to Telegram as a photo with a caption (the poster URLs have no file extension, so the telegram adapter needs `type: "photo"`)
-
-### 1.2.0
-- (sadam6752-tech) Answers `help` for AI agents (`common.supportedMessages.help`, js-controller PR #3638) with the commands `suggest`, `search`, `getMovie`, `markMovie`, `history` and `genres`: an agent such as ioBroker.pi-agent can search the movie database and recommend what to watch, and remembers what it suggested and what the household watched or skipped
-- (sadam6752-tech) The search runs in a worker thread that is started on demand and ends after ten minutes without requests
-- (sadam6752-tech) `@iobroker/testing` range raised to 6.3.2
-
-### 1.1.6
-- (sadam6752-tech) Require multer 2.5.0 or newer (security fix CVE-2026-113872 in the upload of the Backup Manager); an existing installation with multer 2.4.0 gets the fixed version with this update
+Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## Credits
 

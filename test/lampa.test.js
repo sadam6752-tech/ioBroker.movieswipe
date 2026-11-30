@@ -149,7 +149,7 @@ describe('Lampa bridge', () => {
 });
 
 describe('Lampa plugin', () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'lampa', 'movieswipe-lampa.js'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'www', 'lampa-plugin', 'movieswipe-lampa.js'), 'utf8');
 
   /** Runs the plugin in a fake Lampa and gives back what it opened and reported */
   function runPlugin(searchResults, command) {
@@ -240,7 +240,7 @@ describe('Lampa plugin', () => {
 });
 
 describe('Lampa plugin with a TMDB id (MovieSwipe web app)', () => {
-  const source = fs.readFileSync(path.join(__dirname, '..', 'lampa', 'movieswipe-lampa.js'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'www', 'lampa-plugin', 'movieswipe-lampa.js'), 'utf8');
 
   function runPlugin(searchResults, command) {
     const out = { opened: null, activity: null, reports: [] };

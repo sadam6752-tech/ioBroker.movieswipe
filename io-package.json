@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "news": {
+      "1.6.1": {
+        "en": "The backup token and the Lampa sync key are stored encrypted (the instance restarts once after the update). Sync messages in English, a fix for \"Preserve sync progress\" switched off, security updates of dependencies.",
+        "de": "Backup-Token und Lampa-Synchronisationsschlüssel werden verschlüsselt gespeichert (die Instanz startet nach dem Update einmal neu). Synchronisationsmeldungen auf Englisch, Korrektur für ausgeschaltetes \"Preserve sync progress\", Sicherheitsupdates der Abhängigkeiten.",
+        "ru": "Токен бэкапа и ключ синхронизации Lampa хранятся зашифрованными (после обновления экземпляр один раз перезапустится). Сообщения синхронизации на английском, исправлена работа с выключенным «Preserve sync progress», обновления безопасности зависимостей.",
+        "pt": "O token da cópia de segurança e a chave de sincronização do Lampa são guardados cifrados (a instância reinicia uma vez após a atualização). Mensagens de sincronização em inglês, correção para \"Preserve sync progress\" desligado, atualizações de segurança das dependências.",
+        "nl": "Het back-uptoken en de Lampa-synchronisatiesleutel worden versleuteld opgeslagen (de instantie herstart na de update één keer). Synchronisatiemeldingen in het Engels, correctie voor uitgeschakelde \"Preserve sync progress\", beveiligingsupdates van afhankelijkheden.",
+        "fr": "Le jeton de sauvegarde et la clé de synchronisation Lampa sont stockés chiffrés (l’instance redémarre une fois après la mise à jour). Messages de synchronisation en anglais, correction pour « Preserve sync progress » désactivé, mises à jour de sécurité des dépendances.",
+        "it": "Il token di backup e la chiave di sincronizzazione Lampa sono salvati cifrati (l’istanza si riavvia una volta dopo l’aggiornamento). Messaggi di sincronizzazione in inglese, correzione per \"Preserve sync progress\" disattivato, aggiornamenti di sicurezza delle dipendenze.",
+        "es": "El token de copia de seguridad y la clave de sincronización de Lampa se guardan cifrados (la instancia se reinicia una vez tras la actualización). Mensajes de sincronización en inglés, corrección para \"Preserve sync progress\" desactivado, actualizaciones de seguridad de dependencias.",
+        "pl": "Token kopii zapasowej i klucz synchronizacji Lampa są przechowywane w postaci zaszyfrowanej (instancja uruchomi się ponownie raz po aktualizacji). Komunikaty synchronizacji po angielsku, poprawka dla wyłączonego \"Preserve sync progress\", aktualizacje bezpieczeństwa zależności.",
+        "uk": "Токен резервної копії та ключ синхронізації Lampa зберігаються зашифрованими (після оновлення екземпляр один раз перезапуститься). Повідомлення синхронізації англійською, виправлено роботу з вимкненим «Preserve sync progress», оновлення безпеки залежностей.",
+        "zh-cn": "备份令牌和 Lampa 同步密钥以加密方式存储（更新后实例会重启一次）。同步消息改为英文，修复关闭“Preserve sync progress”时的问题，并更新依赖的安全补丁。"
+      },
       "1.6.0": {
         "en": "HTTPS for the MovieSwipe app: with \"Use HTTPS\" a second port (default 3443) serves it with a certificate of ioBroker; HTTP stays for the Lampa plugin.",
         "de": "HTTPS für die MovieSwipe-App: Mit \"HTTPS verwenden\" liefert ein zweiter Port (Standard 3443) sie mit einem Zertifikat von ioBroker aus; HTTP bleibt für das Lampa-Plugin.",
@@ -80,19 +93,6 @@
         "pl": "Agenci AI mogą otworzyć kartę tytułu w aplikacji Lampa na telewizorze lub odtwarzaczu: adapter udostępnia wtyczkę Lampa (/lampa.js) i ma nowe polecenia openInLampa i lampaDevices.",
         "uk": "ШІ-агенти можуть відкрити картку фільму в застосунку Lampa на телевізорі чи плеєрі: адаптер роздає плагін для Lampa (/lampa.js) і отримав нові команди openInLampa та lampaDevices.",
         "zh-cn": "AI 代理可以在电视或播放器上的 Lampa 应用中打开影片的卡片：适配器提供 Lampa 插件（/lampa.js），并新增命令 openInLampa 和 lampaDevices。"
-      },
-      "1.2.1": {
-        "en": "Suggestions for AI agents now include the poster of each title, and the help tells the agent how to send it to Telegram as a photo with a caption.",
-        "de": "Vorschläge für KI-Agenten enthalten jetzt das Poster jedes Titels, und die Hilfe erklärt dem Agenten, wie er es als Foto mit Bildunterschrift an Telegram sendet.",
-        "ru": "Советы для ИИ-агентов теперь содержат постер каждого фильма, а справка объясняет агенту, как отправить его в Telegram фотографией с подписью.",
-        "pt": "As sugestões para agentes de IA incluem agora o cartaz de cada título, e a ajuda explica ao agente como enviá-lo para o Telegram como foto com legenda.",
-        "nl": "Suggesties voor AI-agents bevatten nu de poster van elke titel, en de hulp legt de agent uit hoe hij die als foto met onderschrift naar Telegram stuurt.",
-        "fr": "Les suggestions pour les agents IA contiennent désormais l'affiche de chaque titre, et l'aide explique à l'agent comment l'envoyer sur Telegram en photo avec une légende.",
-        "it": "I suggerimenti per gli agenti IA includono ora la locandina di ogni titolo, e l'aiuto spiega all'agente come inviarla su Telegram come foto con didascalia.",
-        "es": "Las sugerencias para agentes de IA incluyen ahora el póster de cada título, y la ayuda explica al agente cómo enviarlo a Telegram como foto con pie de foto.",
-        "pl": "Propozycje dla agentów AI zawierają teraz plakat każdego tytułu, a pomoc wyjaśnia agentowi, jak wysłać go do Telegrama jako zdjęcie z podpisem.",
-        "uk": "Поради для ШІ-агентів тепер містять постер кожного фільму, а довідка пояснює агенту, як надіслати його в Telegram фотографією з підписом.",
-        "zh-cn": "为 AI 代理提供的推荐现在包含每部影片的海报，帮助说明会告诉代理如何将其作为带说明文字的照片发送到 Telegram。"
       }
     },
     "titleLang": {
@@ -163,6 +163,7 @@
     "mode": "daemon",
     "type": "multimedia",
     "compact": true,
+    "messagebox": true,
     "supportedMessages": {
       "help": true
     },
@@ -181,8 +182,13 @@
         "admin": ">=7.6.20"
       }
     ],
-    "tier": 3
+    "tier": 3,
+    "declareUsedResources": true
   },
+  "encryptedNative": [
+    "dbToken",
+    "lampaSyncKey"
+  ],
   "protectedNative": [
     "apiKeys",
     "dbToken",
@@ -221,7 +227,19 @@
       "_id": "info",
       "type": "channel",
       "common": {
-        "name": "Information"
+        "name": {
+          "en": "Information",
+          "de": "Informationen",
+          "ru": "Информация",
+          "pt": "Informação",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
+        }
       },
       "native": {}
     },
@@ -230,7 +248,19 @@
       "type": "state",
       "common": {
         "role": "indicator.connected",
-        "name": "Connection status",
+        "name": {
+          "en": "Connection status",
+          "de": "Verbindungsstatus",
+          "ru": "Состояние подключения",
+          "pt": "Estado da ligação",
+          "nl": "Verbindingsstatus",
+          "fr": "État de la connexion",
+          "it": "Stato della connessione",
+          "es": "Estado de la conexión",
+          "pl": "Stan połączenia",
+          "uk": "Стан підключення",
+          "zh-cn": "连接状态"
+        },
         "type": "boolean",
         "read": true,
         "write": false,
@@ -242,7 +272,19 @@
       "_id": "sync",
       "type": "channel",
       "common": {
-        "name": "Synchronization"
+        "name": {
+          "en": "Synchronization",
+          "de": "Synchronisation",
+          "ru": "Синхронизация",
+          "pt": "Sincronização",
+          "nl": "Synchronisatie",
+          "fr": "Synchronisation des films",
+          "it": "Sincronizzazione",
+          "es": "Sincronización",
+          "pl": "Synchronizacja",
+          "uk": "Синхронізація",
+          "zh-cn": "同步"
+        }
       },
       "native": {}
     },
@@ -251,7 +293,19 @@
       "type": "state",
       "common": {
         "role": "button.start",
-        "name": "Start synchronization",
+        "name": {
+          "en": "Start synchronization",
+          "de": "Synchronisation starten",
+          "ru": "Запустить синхронизацию",
+          "pt": "Iniciar sincronização",
+          "nl": "Synchronisatie starten",
+          "fr": "Démarrer la synchronisation",
+          "it": "Avvia sincronizzazione",
+          "es": "Iniciar sincronización",
+          "pl": "Rozpocznij synchronizację",
+          "uk": "Запустити синхронізацію",
+          "zh-cn": "开始同步"
+        },
         "type": "boolean",
         "read": false,
         "write": true,
@@ -264,7 +318,19 @@
       "type": "state",
       "common": {
         "role": "button.stop",
-        "name": "Stop synchronization",
+        "name": {
+          "en": "Stop synchronization",
+          "de": "Synchronisation stoppen",
+          "ru": "Остановить синхронизацию",
+          "pt": "Parar sincronização",
+          "nl": "Synchronisatie stoppen",
+          "fr": "Arrêter la synchronisation",
+          "it": "Ferma sincronizzazione",
+          "es": "Detener sincronización",
+          "pl": "Zatrzymaj synchronizację",
+          "uk": "Зупинити синхронізацію",
+          "zh-cn": "停止同步"
+        },
         "type": "boolean",
         "read": false,
         "write": true,
@@ -277,7 +343,19 @@
       "type": "state",
       "common": {
         "role": "text",
-        "name": "Synchronization status",
+        "name": {
+          "en": "Synchronization status",
+          "de": "Synchronisationsstatus",
+          "ru": "Состояние синхронизации",
+          "pt": "Estado da sincronização",
+          "nl": "Synchronisatiestatus",
+          "fr": "État de la synchronisation",
+          "it": "Stato della sincronizzazione",
+          "es": "Estado de la sincronización",
+          "pl": "Stan synchronizacji",
+          "uk": "Стан синхронізації",
+          "zh-cn": "同步状态"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -296,7 +374,19 @@
       "type": "state",
       "common": {
         "role": "value",
-        "name": "Synchronization progress",
+        "name": {
+          "en": "Synchronization progress",
+          "de": "Synchronisationsfortschritt",
+          "ru": "Ход синхронизации",
+          "pt": "Progresso da sincronização",
+          "nl": "Voortgang van de synchronisatie",
+          "fr": "Progression de la synchronisation",
+          "it": "Avanzamento della sincronizzazione",
+          "es": "Progreso de la sincronización",
+          "pl": "Postęp synchronizacji",
+          "uk": "Хід синхронізації",
+          "zh-cn": "同步进度"
+        },
         "type": "number",
         "read": true,
         "write": false,
@@ -312,7 +402,19 @@
       "type": "state",
       "common": {
         "role": "text",
-        "name": "Current step",
+        "name": {
+          "en": "Current step",
+          "de": "Aktueller Schritt",
+          "ru": "Текущий шаг",
+          "pt": "Passo atual",
+          "nl": "Huidige stap",
+          "fr": "Étape actuelle",
+          "it": "Passo attuale",
+          "es": "Paso actual",
+          "pl": "Bieżący krok",
+          "uk": "Поточний крок",
+          "zh-cn": "当前步骤"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -325,7 +427,19 @@
       "type": "state",
       "common": {
         "role": "value",
-        "name": "Total movies in database",
+        "name": {
+          "en": "Total movies in database",
+          "de": "Filme in der Datenbank",
+          "ru": "Всего фильмов в базе",
+          "pt": "Total de filmes na base de dados",
+          "nl": "Films in de database",
+          "fr": "Films dans la base de données",
+          "it": "Film nel database",
+          "es": "Películas en la base de datos",
+          "pl": "Filmy w bazie danych",
+          "uk": "Фільмів у базі",
+          "zh-cn": "数据库中的电影总数"
+        },
         "type": "number",
         "read": true,
         "write": false,
@@ -338,7 +452,19 @@
       "type": "state",
       "common": {
         "role": "value",
-        "name": "New movies added",
+        "name": {
+          "en": "New movies added",
+          "de": "Neue Filme hinzugefügt",
+          "ru": "Добавлено новых фильмов",
+          "pt": "Novos filmes adicionados",
+          "nl": "Nieuwe films toegevoegd",
+          "fr": "Nouveaux films ajoutés",
+          "it": "Nuovi film aggiunti",
+          "es": "Películas nuevas añadidas",
+          "pl": "Dodane nowe filmy",
+          "uk": "Додано нових фільмів",
+          "zh-cn": "新增电影"
+        },
         "type": "number",
         "read": true,
         "write": false,
@@ -351,7 +477,19 @@
       "type": "state",
       "common": {
         "role": "value",
-        "name": "Movies found in current sync",
+        "name": {
+          "en": "Movies found in current sync",
+          "de": "In dieser Synchronisation gefundene Filme",
+          "ru": "Фильмов найдено в текущей синхронизации",
+          "pt": "Filmes encontrados nesta sincronização",
+          "nl": "Films gevonden in deze synchronisatie",
+          "fr": "Films trouvés pendant cette synchronisation",
+          "it": "Film trovati in questa sincronizzazione",
+          "es": "Películas encontradas en esta sincronización",
+          "pl": "Filmy znalezione w tej synchronizacji",
+          "uk": "Фільмів знайдено в поточній синхронізації",
+          "zh-cn": "本次同步找到的电影"
+        },
         "type": "number",
         "read": true,
         "write": false,
@@ -364,7 +502,19 @@
       "type": "state",
       "common": {
         "role": "value",
-        "name": "API requests used",
+        "name": {
+          "en": "API requests used",
+          "de": "Verbrauchte API-Anfragen",
+          "ru": "Использовано запросов API",
+          "pt": "Pedidos de API usados",
+          "nl": "Gebruikte API-verzoeken",
+          "fr": "Requêtes API utilisées",
+          "it": "Richieste API usate",
+          "es": "Solicitudes de API usadas",
+          "pl": "Wykorzystane zapytania API",
+          "uk": "Використано запитів API",
+          "zh-cn": "已用 API 请求"
+        },
         "type": "number",
         "read": true,
         "write": false,
@@ -377,7 +527,19 @@
       "type": "state",
       "common": {
         "role": "value",
-        "name": "API requests remaining",
+        "name": {
+          "en": "API requests remaining",
+          "de": "Verbleibende API-Anfragen",
+          "ru": "Осталось запросов API",
+          "pt": "Pedidos de API restantes",
+          "nl": "Resterende API-verzoeken",
+          "fr": "Requêtes API restantes",
+          "it": "Richieste API rimanenti",
+          "es": "Solicitudes de API restantes",
+          "pl": "Pozostałe zapytania API",
+          "uk": "Залишилось запитів API",
+          "zh-cn": "剩余 API 请求"
+        },
         "type": "number",
         "read": true,
         "write": false,
@@ -390,7 +552,19 @@
       "type": "state",
       "common": {
         "role": "date",
-        "name": "Last synchronization",
+        "name": {
+          "en": "Last synchronization",
+          "de": "Letzte Synchronisation",
+          "ru": "Последняя синхронизация",
+          "pt": "Última sincronização",
+          "nl": "Laatste synchronisatie",
+          "fr": "Dernière synchronisation",
+          "it": "Ultima sincronizzazione",
+          "es": "Última sincronización",
+          "pl": "Ostatnia synchronizacja",
+          "uk": "Остання синхронізація",
+          "zh-cn": "上次同步"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -403,7 +577,19 @@
       "type": "state",
       "common": {
         "role": "text",
-        "name": "Error message",
+        "name": {
+          "en": "Error message",
+          "de": "Fehlermeldung",
+          "ru": "Сообщение об ошибке",
+          "pt": "Mensagem de erro",
+          "nl": "Foutmelding",
+          "fr": "Message d'erreur",
+          "it": "Messaggio di errore",
+          "es": "Mensaje de error",
+          "pl": "Komunikat o błędzie",
+          "uk": "Повідомлення про помилку",
+          "zh-cn": "错误信息"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -416,7 +602,19 @@
       "type": "state",
       "common": {
         "role": "button",
-        "name": "Reload app cache",
+        "name": {
+          "en": "Reload app cache",
+          "de": "App-Cache neu laden",
+          "ru": "Перезагрузить кеш приложения",
+          "pt": "Recarregar a cache da app",
+          "nl": "App-cache opnieuw laden",
+          "fr": "Recharger le cache de l'application",
+          "it": "Ricarica la cache dell'app",
+          "es": "Recargar la caché de la app",
+          "pl": "Przeładuj pamięć podręczną aplikacji",
+          "uk": "Перезавантажити кеш застосунку",
+          "zh-cn": "重新加载应用缓存"
+        },
         "type": "boolean",
         "read": false,
         "write": true,
@@ -428,7 +626,19 @@
       "_id": "server",
       "type": "channel",
       "common": {
-        "name": "Web Server"
+        "name": {
+          "en": "Web Server",
+          "de": "Webserver",
+          "ru": "Веб-сервер",
+          "pt": "Servidor web",
+          "nl": "Webserver van de app",
+          "fr": "Serveur web",
+          "it": "Server web",
+          "es": "Servidor web de la app",
+          "pl": "Serwer WWW",
+          "uk": "Вебсервер",
+          "zh-cn": "网页服务器"
+        }
       },
       "native": {}
     },
@@ -437,7 +647,19 @@
       "type": "state",
       "common": {
         "role": "text.url",
-        "name": "Application URL",
+        "name": {
+          "en": "Application URL",
+          "de": "Adresse der Anwendung",
+          "ru": "Адрес приложения",
+          "pt": "Endereço da aplicação",
+          "nl": "Adres van de applicatie",
+          "fr": "Adresse de l'application",
+          "it": "Indirizzo dell'applicazione",
+          "es": "Dirección de la aplicación",
+          "pl": "Adres aplikacji",
+          "uk": "Адреса застосунку",
+          "zh-cn": "应用地址"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -450,7 +672,19 @@
       "type": "state",
       "common": {
         "role": "text.url",
-        "name": "Application URL over HTTPS",
+        "name": {
+          "en": "Application URL over HTTPS",
+          "de": "Adresse der Anwendung über HTTPS",
+          "ru": "Адрес приложения по HTTPS",
+          "pt": "Endereço da aplicação por HTTPS",
+          "nl": "Adres van de applicatie via HTTPS",
+          "fr": "Adresse de l'application en HTTPS",
+          "it": "Indirizzo dell'applicazione via HTTPS",
+          "es": "Dirección de la aplicación por HTTPS",
+          "pl": "Adres aplikacji przez HTTPS",
+          "uk": "Адреса застосунку через HTTPS",
+          "zh-cn": "HTTPS 应用地址"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -462,8 +696,20 @@
       "_id": "server.ip",
       "type": "state",
       "common": {
-        "role": "text",
-        "name": "Resolved server IP address",
+        "role": "info.ip",
+        "name": {
+          "en": "Resolved server IP address",
+          "de": "Ermittelte IP-Adresse des Servers",
+          "ru": "IP-адрес сервера",
+          "pt": "Endereço IP do servidor",
+          "nl": "IP-adres van de server",
+          "fr": "Adresse IP du serveur",
+          "it": "Indirizzo IP del server",
+          "es": "Dirección IP del servidor",
+          "pl": "Adres IP serwera",
+          "uk": "IP-адреса сервера",
+          "zh-cn": "服务器 IP 地址"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -475,8 +721,20 @@
       "_id": "server.port",
       "type": "state",
       "common": {
-        "role": "value",
-        "name": "Server port",
+        "role": "info.port",
+        "name": {
+          "en": "Server port",
+          "de": "Port des Servers",
+          "ru": "Порт сервера",
+          "pt": "Porta do servidor",
+          "nl": "Poort van de server",
+          "fr": "Port du serveur",
+          "it": "Porta del server",
+          "es": "Puerto del servidor",
+          "pl": "Port serwera",
+          "uk": "Порт сервера",
+          "zh-cn": "服务器端口"
+        },
         "type": "number",
         "read": true,
         "write": false,
@@ -489,7 +747,19 @@
       "type": "state",
       "common": {
         "role": "indicator.reachable",
-        "name": "Server running",
+        "name": {
+          "en": "Server running",
+          "de": "Server läuft",
+          "ru": "Сервер работает",
+          "pt": "Servidor em execução",
+          "nl": "Server actief",
+          "fr": "Serveur en marche",
+          "it": "Server in esecuzione",
+          "es": "Servidor en marcha",
+          "pl": "Serwer działa",
+          "uk": "Сервер працює",
+          "zh-cn": "服务器运行中"
+        },
         "type": "boolean",
         "read": true,
         "write": false,
@@ -501,7 +771,19 @@
       "_id": "lampa",
       "type": "channel",
       "common": {
-        "name": "Lampa"
+        "name": {
+          "en": "Lampa",
+          "de": "Lampa-App",
+          "ru": "Lampa",
+          "pt": "Aplicação Lampa",
+          "nl": "Lampa-app",
+          "fr": "Application Lampa",
+          "it": "App Lampa",
+          "es": "Aplicación Lampa",
+          "pl": "Aplikacja Lampa",
+          "uk": "Lampa",
+          "zh-cn": "Lampa 应用"
+        }
       },
       "native": {}
     },
@@ -510,7 +792,19 @@
       "type": "state",
       "common": {
         "role": "json",
-        "name": "Lampa devices that synced (JSON)",
+        "name": {
+          "en": "Lampa devices that synced (JSON)",
+          "de": "Synchronisierte Lampa-Geräte (JSON)",
+          "ru": "Синхронизированные устройства Lampa (JSON)",
+          "pt": "Dispositivos Lampa sincronizados (JSON)",
+          "nl": "Gesynchroniseerde Lampa-apparaten (JSON)",
+          "fr": "Appareils Lampa synchronisés (JSON)",
+          "it": "Dispositivi Lampa sincronizzati (JSON)",
+          "es": "Dispositivos Lampa sincronizados (JSON)",
+          "pl": "Zsynchronizowane urządzenia Lampa (JSON)",
+          "uk": "Синхронізовані пристрої Lampa (JSON)",
+          "zh-cn": "已同步的 Lampa 设备（JSON）"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -523,7 +817,19 @@
       "type": "state",
       "common": {
         "role": "date",
-        "name": "Last change of the Lampa sync copy",
+        "name": {
+          "en": "Last change of the Lampa sync copy",
+          "de": "Letzte Änderung der Lampa-Synchronisationskopie",
+          "ru": "Последнее изменение копии синхронизации Lampa",
+          "pt": "Última alteração da cópia de sincronização do Lampa",
+          "nl": "Laatste wijziging van de Lampa-synchronisatiekopie",
+          "fr": "Dernière modification de la copie de synchronisation Lampa",
+          "it": "Ultima modifica della copia di sincronizzazione Lampa",
+          "es": "Último cambio de la copia de sincronización de Lampa",
+          "pl": "Ostatnia zmiana kopii synchronizacji Lampa",
+          "uk": "Остання зміна копії синхронізації Lampa",
+          "zh-cn": "Lampa 同步副本的最后更改"
+        },
         "type": "string",
         "read": true,
         "write": false,
@@ -536,7 +842,19 @@
       "type": "state",
       "common": {
         "role": "text",
-        "name": "Reset the Lampa sync copy: name of the device whose data is taken, or all",
+        "name": {
+          "en": "Reset the Lampa sync copy: name of the device whose data is taken, or all",
+          "de": "Lampa-Synchronisationskopie zurücksetzen: Name des Geräts, dessen Daten übernommen werden, oder all",
+          "ru": "Сбросить копию синхронизации Lampa: имя устройства, чьи данные берутся, или all",
+          "pt": "Repor a cópia de sincronização do Lampa: nome do dispositivo cujos dados são usados, ou all",
+          "nl": "Lampa-synchronisatiekopie resetten: naam van het apparaat waarvan de gegevens worden genomen, of all",
+          "fr": "Réinitialiser la copie de synchronisation Lampa : nom de l'appareil dont les données sont reprises, ou all",
+          "it": "Reimposta la copia di sincronizzazione Lampa: nome del dispositivo i cui dati vengono presi, oppure all",
+          "es": "Restablecer la copia de sincronización de Lampa: nombre del dispositivo cuyos datos se toman, o all",
+          "pl": "Zresetuj kopię synchronizacji Lampa: nazwa urządzenia, którego dane są brane, lub all",
+          "uk": "Скинути копію синхронізації Lampa: назва пристрою, чиї дані беруться, або all",
+          "zh-cn": "重置 Lampa 同步副本：采用其数据的设备名称，或 all"
+        },
         "type": "string",
         "read": true,
         "write": true,

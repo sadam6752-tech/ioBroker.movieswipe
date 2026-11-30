@@ -227,7 +227,7 @@ describe('Lampa bridge with sync', () => {
 });
 
 const source = fs
-  .readFileSync(path.join(__dirname, '..', 'lampa', 'movieswipe-lampa.js'), 'utf8')
+  .readFileSync(path.join(__dirname, '..', 'www', 'lampa-plugin', 'movieswipe-lampa.js'), 'utf8')
   .replace('__MOVIESWIPE_BASE__', 'http://x:3000')
   .replace('syncState.period = setTimeout(tick, 3000);', 'syncState.period = null;');
 

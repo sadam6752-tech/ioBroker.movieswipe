@@ -1,32 +1,31 @@
+// ioBroker eslint template configuration file for js and ts files
+// Please note that esm or react based modules need additional modules loaded.
+import config from '@iobroker/eslint-config';
+
 export default [
+    ...config,
     {
-        ignores: ['node_modules/**', 'www/**', 'lampa/**', '.git/**', 'test/**', '.dev-server/**']
+        // specify files to exclude from linting here
+        ignores: [
+            '.dev-server/',
+            '.vscode/',
+            '*.test.js',
+            'test/**/*.js',
+            '*.config.mjs',
+            'build',
+            'admin/build',
+            'admin/words.js',
+            'admin/admin.d.ts',
+            '**/adapter-config.d.ts',
+            // the web app (built in its own project) and the Lampa plugin (ES5 for TV browsers)
+            'www/**',
+        ],
     },
     {
-        files: ['**/*.js'],
-        languageOptions: {
-            ecmaVersion: 2021,
-            sourceType: 'module',
-            globals: {
-                console: 'readonly',
-                process: 'readonly',
-                Buffer: 'readonly',
-                __dirname: 'readonly',
-                __filename: 'readonly',
-                global: 'readonly',
-                setImmediate: 'readonly',
-                clearImmediate: 'readonly',
-                setInterval: 'readonly',
-                clearInterval: 'readonly',
-                setTimeout: 'readonly',
-                clearTimeout: 'readonly'
-            }
-        },
+        // you may disable some 'jsdoc' warnings - but using jsdoc is highly recommended
+        // as this improves maintainability. jsdoc warnings will not block build process.
         rules: {
-            'no-console': 'off',
-            'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-            'no-var': 'warn',
-            'prefer-const': 'warn'
-        }
-    }
+            // 'jsdoc/require-jsdoc': 'off',
+        },
+    },
 ];

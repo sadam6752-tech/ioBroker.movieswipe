@@ -1,5 +1,24 @@
 # Older Changelog
 
+### 1.3.0
+- (sadam6752-tech) Lampa sync: the MovieSwipe plugin keeps watch progress, bookmarks, watched marks and search history the same on all Lampa devices, with one sync key, groups chosen in the adapter and on each device, a device table and a reset in the new tab "Lampa sync"
+- (sadam6752-tech) AI agents can manage the Lampa bookmarks of all devices: new commands `addBookmark`, `removeBookmark`, `bookmarks` and `markWatched`
+- (sadam6752-tech) `openInLampa` searches TMDB by the original title first again (it got only the Russian title)
+
+### 1.2.2
+- (sadam6752-tech) AI agents can open the card of a title in the Lampa app on a TV or player: the adapter serves a Lampa plugin (`/lampa.js`) and answers the new commands `openInLampa` and `lampaDevices`
+
+### 1.2.1
+- (sadam6752-tech) `suggest` returns the poster URL of each title, and the help tells the agent how to send it to Telegram as a photo with a caption (the poster URLs have no file extension, so the telegram adapter needs `type: "photo"`)
+
+### 1.2.0
+- (sadam6752-tech) Answers `help` for AI agents (`common.supportedMessages.help`, js-controller PR #3638) with the commands `suggest`, `search`, `getMovie`, `markMovie`, `history` and `genres`: an agent such as ioBroker.pi-agent can search the movie database and recommend what to watch, and remembers what it suggested and what the household watched or skipped
+- (sadam6752-tech) The search runs in a worker thread that is started on demand and ends after ten minutes without requests
+- (sadam6752-tech) `@iobroker/testing` range raised to 6.3.2
+
+### 1.1.6
+- (sadam6752-tech) Require multer 2.5.0 or newer (security fix CVE-2026-113872 in the upload of the Backup Manager); an existing installation with multer 2.4.0 gets the fixed version with this update
+
 ### 1.1.5
 - (sadam6752-tech) New adapter logo (`admin/movieswipe.png` and `admin/movieswipe.svg`)
 
