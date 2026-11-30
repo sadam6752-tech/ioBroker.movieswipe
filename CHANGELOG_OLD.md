@@ -1,5 +1,9 @@
 # Older Changelog
 
+### 1.5.0
+- (sadam6752-tech) The MovieSwipe app opens the card of a title in Lampa on a TV or player and adds it to the Lampa bookmarks of all devices (new buttons in the card); TMDB titles are opened by their TMDB id
+- (sadam6752-tech) Development dependency @iobroker/testing raised to 6.3.4 (tests with js-controller 8)
+
 ### 1.4.0
 - (sadam6752-tech) Lampa sync of plugins (off by default): a plugin added on one device is offered to the others, arrives switched off and is switched on only when the user agrees on the device; never removed, blacklisted plugins and the MovieSwipe plugin stay out, keys are stripped from addresses; the admin lists the plugins of the copy with their device
 

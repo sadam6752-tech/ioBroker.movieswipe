@@ -68,6 +68,9 @@ class MovieSwipe extends utils.Adapter {
 
     /**
      * Resolves the IP address of an interface name, or returns the value when it is an IP already
+     *
+     * @param {string} bind IP address or interface name
+     * @returns {string} IP address
      */
     resolveBindAddress(bind) {
         if (!bind || bind === '0.0.0.0' || bind === '::') {
@@ -329,7 +332,6 @@ class MovieSwipe extends utils.Adapter {
      * @param {ioBroker.Message} obj message
      */
     onLampaSyncCommand(obj) {
-        /** @type {any} */
         let answer;
         const sync = this.lampaSync;
         try {
@@ -342,7 +344,7 @@ class MovieSwipe extends utils.Adapter {
                     ? sync.plugins().map(p => ({ label: p.name ? `${p.name} (${p.url})` : p.url, value: p.url }))
                     : [];
             } else if (obj.command === 'lampaSyncRemovePlugin') {
-                const message = /** @type {any} */ (obj.message) || {};
+                const message = obj.message || {};
                 if (!sync) {
                     throw new Error('Lampa sync is off');
                 }
@@ -352,7 +354,7 @@ class MovieSwipe extends utils.Adapter {
                       }
                     : { error: 'This plugin is not in the copy' };
             } else if (obj.command === 'lampaSyncReset') {
-                const message = /** @type {any} */ (obj.message) || {};
+                const message = obj.message || {};
                 answer = { result: this.resetLampaSync(message.device) };
             } else {
                 answer = this.lampaSyncHtml();

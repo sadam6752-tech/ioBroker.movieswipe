@@ -23,7 +23,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { countryCodes } = require('../lib/countries');
 
-/** Atomic write: a temporary file and rename, so an interruption never damages the target */
+/**
+ * Atomic write: a temporary file and rename, so an interruption never damages the target
+ *
+ * @param {string} target file
+ * @param {string} data content
+ */
 function atomicWrite(target, data) {
     const tmp = `${target}.${process.pid}.tmp`;
     try {
@@ -142,6 +147,9 @@ const GENRE_TO_MOOD_MAP = {
 
 /**
  * Hash of an API key (to notice a change of the key)
+ *
+ * @param {string} apiKey API key
+ * @returns {string} short hash
  */
 function hashApiKey(apiKey) {
     const crypto = require('node:crypto');
@@ -150,6 +158,10 @@ function hashApiKey(apiKey) {
 
 /**
  * Request statistics of one key
+ *
+ * @param {Record<string, unknown>} progress sync progress
+ * @param {string} keyHash hash of the key
+ * @returns {{ requestsToday: number, lastRequestDate: string | null }} statistics
  */
 function getKeyStats(progress, keyHash) {
     if (!progress.keyStats) {
@@ -169,6 +181,9 @@ function getKeyStats(progress, keyHash) {
 
 /**
  * Loads the sync progress
+ *
+ * @param {string} apiKey API key
+ * @returns {Record<string, unknown>} progress
  */
 function loadProgress(apiKey) {
     try {
@@ -245,6 +260,8 @@ function loadProgress(apiKey) {
 
 /**
  * Saves the sync progress
+ *
+ * @param {Record<string, unknown>} progress progress
  */
 function saveProgress(progress) {
     try {
@@ -256,6 +273,10 @@ function saveProgress(progress) {
 
 /**
  * Checks the request limit of the current key
+ *
+ * @param {Record<string, unknown>} progress progress
+ * @param {string} keyHash hash of the key
+ * @returns {boolean} true while requests are left
  */
 function checkRateLimit(progress, keyHash) {
     const stats = getKeyStats(progress, keyHash);
@@ -264,6 +285,9 @@ function checkRateLimit(progress, keyHash) {
 
 /**
  * Maps the genres of PoiskKino to ours
+ *
+ * @param {{ name: string }[]} kpGenres genres of PoiskKino
+ * @returns {string[]} our genres
  */
 function mapGenres(kpGenres) {
     if (!kpGenres || !Array.isArray(kpGenres)) {
@@ -283,6 +307,9 @@ function mapGenres(kpGenres) {
 
 /**
  * Maps genres to moods
+ *
+ * @param {string[]} genres our genres
+ * @returns {string[]} moods
  */
 function mapGenresToMoods(genres) {
     const moods = new Set();
@@ -307,6 +334,9 @@ function normalizeCountries(kpCountries) {
 
 /**
  * Converts a PoiskKino movie to our format
+ *
+ * @param {Record<string, unknown>} kpMovie movie of PoiskKino
+ * @returns {Record<string, unknown>} movie of our database
  */
 function convertMovie(kpMovie) {
     const genres = mapGenres(kpMovie.genres);
@@ -363,6 +393,10 @@ function convertMovie(kpMovie) {
 
 /**
  * Loads movies from the PoiskKino API, retrying on network errors
+ *
+ * @param {string} apiKey API key
+ * @param {Record<string, unknown>} progress progress (cursor, years)
+ * @returns {Promise<{ movies: object[], next?: string }>} one page
  */
 async function fetchMovies(apiKey, progress) {
     const url = new URL(`${CONFIG.API_BASE_URL}/${CONFIG.API_VERSION}/movie`);
@@ -521,6 +555,10 @@ async function fetchMovies(apiKey, progress) {
 
 /**
  * Saves the movies into the JSON file
+ *
+ * @param {object[]} movies new movies
+ * @param {Record<string, unknown>} _progress progress (unused)
+ * @returns {number} number of new movies
  */
 function saveMovies(movies, _progress) {
     const outputFile = path.join(CONFIG.OUTPUT_DIR, 'movies-poiskkino.json');
@@ -558,6 +596,11 @@ function saveMovies(movies, _progress) {
 
 /**
  * The sync run
+ *
+ * @param {string} apiKey API key
+ * @param {number | null} maxRequests most requests of this run
+ * @param {{ start?: number, end?: number }} yearOverride year range
+ * @param {boolean} useEuServer use the EU mirror
  */
 async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer = false) {
     console.log('🎬 PoiskKino incremental sync');

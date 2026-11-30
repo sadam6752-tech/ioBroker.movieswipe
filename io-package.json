@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.7.0",
+    "version": "1.7.1",
     "news": {
+      "1.7.1": {
+        "en": "Code documentation: the lint of ioBroker runs without warnings. No change in behaviour.",
+        "de": "Code-Dokumentation: Der Lint von ioBroker läuft ohne Warnungen. Keine Änderung im Verhalten.",
+        "ru": "Документация кода: проверка lint от ioBroker проходит без предупреждений. Поведение не изменилось.",
+        "pt": "Documentação do código: o lint do ioBroker corre sem avisos. Sem alterações de comportamento.",
+        "nl": "Codedocumentatie: de lint van ioBroker draait zonder waarschuwingen. Geen wijziging in het gedrag.",
+        "fr": "Documentation du code : le lint d’ioBroker passe sans avertissement. Aucun changement de comportement.",
+        "it": "Documentazione del codice: il lint di ioBroker gira senza avvisi. Nessuna modifica del comportamento.",
+        "es": "Documentación del código: el lint de ioBroker se ejecuta sin advertencias. Sin cambios de comportamiento.",
+        "pl": "Dokumentacja kodu: lint ioBroker przechodzi bez ostrzeżeń. Bez zmian w działaniu.",
+        "uk": "Документація коду: перевірка lint від ioBroker проходить без попереджень. Поведінка не змінилася.",
+        "zh-cn": "代码文档：ioBroker 的 lint 检查无任何警告。功能行为没有变化。"
+      },
       "1.7.0": {
         "en": "The MovieSwipe app speaks the eleven languages of ioBroker, the Lampa plugin the languages of Lampa; countries are stored as language-neutral codes.",
         "de": "Die MovieSwipe-App spricht die elf Sprachen von ioBroker, das Lampa-Plugin die Sprachen von Lampa; Länder werden als sprachneutrale Codes gespeichert.",
@@ -80,19 +93,6 @@
         "pl": "Synchronizacja wtyczek Lampa (domyślnie wyłączona): wtyczka dodana na jednym urządzeniu jest proponowana pozostałym, przychodzi wyłączona i włącza się dopiero po Twojej zgodzie na urządzeniu.",
         "uk": "Синхронізація плагінів Lampa (типово вимкнена): плагін, доданий на одному пристрої, пропонується іншим, приходить вимкненим і вмикається лише з вашої згоди на пристрої.",
         "zh-cn": "Lampa 插件同步（默认关闭）：在一台设备上添加的插件会提供给其他设备，以关闭状态到达，只有在设备上同意后才会启用。"
-      },
-      "1.3.0": {
-        "en": "Lampa sync: the MovieSwipe plugin keeps watch progress, bookmarks, watched marks and search history the same on all Lampa devices (new tab \"Lampa sync\"). AI agents can manage the Lampa bookmarks with the new commands addBookmark, removeBookmark, bookmarks and markWatched.",
-        "de": "Lampa-Synchronisation: Das MovieSwipe-Plugin hält Wiedergabefortschritt, Lesezeichen, Gesehen-Markierungen und Suchverlauf auf allen Lampa-Geräten gleich (neuer Reiter „Lampa-Synchronisation“). KI-Agenten können die Lampa-Lesezeichen mit den neuen Befehlen addBookmark, removeBookmark, bookmarks und markWatched verwalten.",
-        "ru": "Синхронизация Lampa: плагин MovieSwipe держит одинаковыми прогресс просмотра, закладки, отметки просмотренного и историю поиска на всех устройствах с Lampa (новая вкладка «Синхронизация Lampa»). ИИ-агенты могут управлять закладками Lampa новыми командами addBookmark, removeBookmark, bookmarks и markWatched.",
-        "pt": "Sincronização Lampa: o plugin MovieSwipe mantém o progresso, os favoritos, as marcas de visto e o histórico de pesquisa iguais em todos os dispositivos Lampa (novo separador \"Sincronização Lampa\"). Os agentes de IA podem gerir os favoritos do Lampa com os novos comandos addBookmark, removeBookmark, bookmarks e markWatched.",
-        "nl": "Lampa-synchronisatie: de MovieSwipe-plug-in houdt kijkvoortgang, bladwijzers, bekeken-markeringen en zoekgeschiedenis gelijk op alle Lampa-apparaten (nieuw tabblad \"Lampa-synchronisatie\"). AI-agents kunnen de Lampa-bladwijzers beheren met de nieuwe opdrachten addBookmark, removeBookmark, bookmarks en markWatched.",
-        "fr": "Synchronisation Lampa : le plugin MovieSwipe garde la progression, les favoris, les marques de visionnage et l'historique de recherche identiques sur tous les appareils Lampa (nouvel onglet « Synchronisation Lampa »). Les agents IA peuvent gérer les favoris Lampa avec les nouvelles commandes addBookmark, removeBookmark, bookmarks et markWatched.",
-        "it": "Sincronizzazione Lampa: il plugin MovieSwipe mantiene uguali avanzamento, preferiti, segni di visto e cronologia delle ricerche su tutti i dispositivi Lampa (nuova scheda \"Sincronizzazione Lampa\"). Gli agenti IA possono gestire i preferiti di Lampa con i nuovi comandi addBookmark, removeBookmark, bookmarks e markWatched.",
-        "es": "Sincronización de Lampa: el plugin MovieSwipe mantiene iguales el progreso, los favoritos, las marcas de visto y el historial de búsqueda en todos los dispositivos Lampa (nueva pestaña \"Sincronización de Lampa\"). Los agentes de IA pueden gestionar los favoritos de Lampa con los nuevos comandos addBookmark, removeBookmark, bookmarks y markWatched.",
-        "pl": "Synchronizacja Lampa: wtyczka MovieSwipe utrzymuje jednakowy postęp oglądania, zakładki, oznaczenia obejrzanych i historię wyszukiwania na wszystkich urządzeniach Lampa (nowa karta „Synchronizacja Lampa”). Agenci AI mogą zarządzać zakładkami Lampa nowymi poleceniami addBookmark, removeBookmark, bookmarks i markWatched.",
-        "uk": "Синхронізація Lampa: плагін MovieSwipe тримає однаковими прогрес перегляду, закладки, позначки переглянутого та історію пошуку на всіх пристроях з Lampa (нова вкладка «Синхронізація Lampa»). ШІ-агенти можуть керувати закладками Lampa новими командами addBookmark, removeBookmark, bookmarks і markWatched.",
-        "zh-cn": "Lampa 同步：MovieSwipe 插件在所有 Lampa 设备上保持观看进度、书签、已看标记和搜索历史一致（新标签页“Lampa 同步”）。AI 代理可以使用新命令 addBookmark、removeBookmark、bookmarks 和 markWatched 管理 Lampa 书签。"
       }
     },
     "titleLang": {

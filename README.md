@@ -295,6 +295,9 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ## Changelog
 
+### 1.7.1
+- (sadam6752-tech) Code documentation: lint with @iobroker/eslint-config runs without a single warning (types and parameters of every function described)
+
 ### 1.7.0
 - (sadam6752-tech) Everything is translated: the MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default), the Lampa plugin the languages of Lampa, countries are stored as language-neutral codes (older databases are read as before), and the code and the messages of the sync are English
 
@@ -310,10 +313,6 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ### 1.5.1
 - (sadam6752-tech) The MovieSwipe app has its icon again when saved to the home screen: real icons from the adapter logo (the old ones were placeholders), an opaque 180 px icon for iOS embedded in the page, a maskable icon for Android, the favicon and the title "MovieSwipe"
-
-### 1.5.0
-- (sadam6752-tech) The MovieSwipe app opens the card of a title in Lampa on a TV or player and adds it to the Lampa bookmarks of all devices (new buttons in the card); TMDB titles are opened by their TMDB id
-- (sadam6752-tech) Development dependency @iobroker/testing raised to 6.3.4 (tests with js-controller 8)
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
