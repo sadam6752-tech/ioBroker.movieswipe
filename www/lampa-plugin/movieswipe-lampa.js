@@ -184,7 +184,7 @@
                     return;
                 }
                 try {
-                    Lampa.Noty.show('MovieSwipe: точного совпадения нет, ищу «' + c.title + '»');
+                    Lampa.Noty.show(tr('noMatch', { title: c.title }));
                     Lampa.Search.open({ input: c.title || c.originalTitle });
                     report(c.cmd, 'search', c.title);
                 } catch (e) {
@@ -249,12 +249,58 @@
     ];
     var LISTS = ['online_view', 'torrents_view', 'search_history'];
     var FAV_TYPES = ['like', 'wath', 'book', 'history', 'look', 'viewed', 'scheduled', 'continued', 'thrown'];
-    var MODE_NAMES = {
-        both: 'Отправлять и принимать',
-        send: 'Только отправлять',
-        receive: 'Только принимать',
-        off: 'Не синхронизировать'
+    /* ---------- Texts in the languages of Lampa (another language falls back to English) ---------- */
+
+    var TEXTS = {
+        noMatch: { ru: "MovieSwipe: точного совпадения нет, ищу «{title}»", en: "MovieSwipe: no exact match, searching for “{title}”", uk: "MovieSwipe: точного збігу немає, шукаю «{title}»", be: "MovieSwipe: дакладнага супадзення няма, шукаю «{title}»", zh: "MovieSwipe：没有完全匹配，正在搜索“{title}”", pt: "MovieSwipe: sem correspondência exata, a procurar “{title}”", bg: "MovieSwipe: няма точно съвпадение, търся „{title}“", cs: "MovieSwipe: žádná přesná shoda, hledám „{title}“", he: "MovieSwipe: אין התאמה מדויקת, מחפש \"{title}\"" },
+        modeBoth: { ru: "Отправлять и принимать", en: "Send and receive", uk: "Надсилати й отримувати", be: "Адпраўляць і атрымліваць", zh: "发送和接收", pt: "Enviar e receber", bg: "Изпращане и получаване", cs: "Odesílat a přijímat", he: "שליחה וקבלה" },
+        modeSend: { ru: "Только отправлять", en: "Only send", uk: "Лише надсилати", be: "Толькі адпраўляць", zh: "仅发送", pt: "Só enviar", bg: "Само изпращане", cs: "Pouze odesílat", he: "שליחה בלבד" },
+        modeReceive: { ru: "Только принимать", en: "Only receive", uk: "Лише отримувати", be: "Толькі атрымліваць", zh: "仅接收", pt: "Só receber", bg: "Само получаване", cs: "Pouze přijímat", he: "קבלה בלבד" },
+        modeOff: { ru: "Не синхронизировать", en: "Do not sync", uk: "Не синхронізувати", be: "Не сінхранізаваць", zh: "不同步", pt: "Não sincronizar", bg: "Без синхронизиране", cs: "Nesynchronizovat", he: "ללא סנכרון" },
+        restart: { ru: "MovieSwipe: плагин включён, перезапустите Lampa", en: "MovieSwipe: plugin switched on, restart Lampa", uk: "MovieSwipe: плагін увімкнено, перезапустіть Lampa", be: "MovieSwipe: плагін уключаны, перазапусціце Lampa", zh: "MovieSwipe：插件已启用，请重启 Lampa", pt: "MovieSwipe: plugin ligado, reinicie o Lampa", bg: "MovieSwipe: плъгинът е включен, рестартирайте Lampa", cs: "MovieSwipe: plugin zapnut, restartujte Lampa", he: "MovieSwipe: התוסף הופעל, יש להפעיל מחדש את Lampa" },
+        newPlugin: { ru: "Новый плагин от {device}: {name} — включить?", en: "New plugin from {device}: {name} — switch it on?", uk: "Новий плагін від {device}: {name} — увімкнути?", be: "Новы плагін ад {device}: {name} — уключыць?", zh: "来自 {device} 的新插件：{name} — 要启用吗？", pt: "Novo plugin de {device}: {name} — ligar?", bg: "Нов плъгин от {device}: {name} — да се включи ли?", cs: "Nový plugin z {device}: {name} — zapnout?", he: "תוסף חדש מ-{device}: {name} — להפעיל?" },
+        otherDevice: { ru: "другого устройства", en: "another device", uk: "іншого пристрою", be: "іншай прылады", zh: "另一台设备", pt: "outro dispositivo", bg: "друго устройство", cs: "jiného zařízení", he: "מכשיר אחר" },
+        enable: { ru: "Включить", en: "Switch on", uk: "Увімкнути", be: "Уключыць", zh: "启用", pt: "Ligar", bg: "Включване", cs: "Zapnout", he: "הפעלה" },
+        notNow: { ru: "Не сейчас", en: "Not now", uk: "Не зараз", be: "Не цяпер", zh: "以后再说", pt: "Agora não", bg: "Не сега", cs: "Teď ne", he: "לא עכשיו" },
+        later: { ru: "Его можно включить позже в Настройки → Расширения", en: "You can switch it on later under Settings → Extensions", uk: "Його можна ввімкнути пізніше в Налаштування → Розширення", be: "Яго можна ўключыць пазней у Налады → Пашырэнні", zh: "稍后可在 设置 → 扩展 中启用", pt: "Pode ligá-lo mais tarde em Definições → Extensões", bg: "Можете да го включите по-късно в Настройки → Разширения", cs: "Zapnout ho můžete později v Nastavení → Rozšíření", he: "אפשר להפעיל אותו מאוחר יותר בהגדרות → הרחבות" },
+        newPluginNoty: { ru: "MovieSwipe: новый плагин {name} — включить в Настройки → Расширения", en: "MovieSwipe: new plugin {name} — switch it on under Settings → Extensions", uk: "MovieSwipe: новий плагін {name} — увімкніть у Налаштування → Розширення", be: "MovieSwipe: новы плагін {name} — уключыце ў Налады → Пашырэнні", zh: "MovieSwipe：新插件 {name} — 请在 设置 → 扩展 中启用", pt: "MovieSwipe: novo plugin {name} — ligue-o em Definições → Extensões", bg: "MovieSwipe: нов плъгин {name} — включете го в Настройки → Разширения", cs: "MovieSwipe: nový plugin {name} — zapněte ho v Nastavení → Rozšíření", he: "MovieSwipe: תוסף חדש {name} — אפשר להפעיל בהגדרות → הרחבות" },
+        cub: { ru: "MovieSwipe: вход в CUB — закладки и тайм-коды синхронизирует CUB, не MovieSwipe", en: "MovieSwipe: signed in to CUB — CUB syncs bookmarks and time codes, not MovieSwipe", uk: "MovieSwipe: вхід у CUB — закладки й тайм-коди синхронізує CUB, а не MovieSwipe", be: "MovieSwipe: уваход у CUB — закладкі і тайм-коды сінхранізуе CUB, не MovieSwipe", zh: "MovieSwipe：已登录 CUB — 书签和播放进度由 CUB 同步，而不是 MovieSwipe", pt: "MovieSwipe: sessão iniciada no CUB — o CUB sincroniza marcadores e tempos, não o MovieSwipe", bg: "MovieSwipe: вход в CUB — CUB синхронизира отметките и времената, не MovieSwipe", cs: "MovieSwipe: přihlášeno do CUB — záložky a časové značky synchronizuje CUB, ne MovieSwipe", he: "MovieSwipe: מחובר ל-CUB — CUB מסנכרן סימניות וזמני צפייה, לא MovieSwipe" },
+        updated: { ru: "MovieSwipe: данные синхронизации обновлены", en: "MovieSwipe: sync data updated", uk: "MovieSwipe: дані синхронізації оновлено", be: "MovieSwipe: даныя сінхранізацыі абноўлены", zh: "MovieSwipe：同步数据已更新", pt: "MovieSwipe: dados de sincronização atualizados", bg: "MovieSwipe: данните за синхронизация са обновени", cs: "MovieSwipe: data synchronizace aktualizována", he: "MovieSwipe: נתוני הסנכרון עודכנו" },
+        deviceName: { ru: "Имя устройства", en: "Device name", uk: "Назва пристрою", be: "Імя прылады", zh: "设备名称", pt: "Nome do dispositivo", bg: "Име на устройството", cs: "Název zařízení", he: "שם המכשיר" },
+        deviceNameDesc: { ru: "Как это устройство называют MovieSwipe и ИИ-агент, например «ТВ гостиная» или «Dune»", en: "What MovieSwipe and the AI agent call this device, for example “Living room TV” or “Dune”", uk: "Як цей пристрій називають MovieSwipe і ШІ-агент, наприклад «ТБ вітальня» або «Dune»", be: "Як гэтую прыладу называюць MovieSwipe і ШІ-агент, напрыклад «ТВ гасцёўня» або «Dune»", zh: "MovieSwipe 和 AI 助手对此设备的称呼，例如“客厅电视”或“Dune”", pt: "Como o MovieSwipe e o agente de IA chamam este dispositivo, por exemplo “TV da sala” ou “Dune”", bg: "Как MovieSwipe и AI агентът наричат това устройство, например „ТВ хол“ или „Dune“", cs: "Jak toto zařízení nazývá MovieSwipe a AI agent, například „TV obývák“ nebo „Dune“", he: "איך MovieSwipe וסוכן ה-AI קוראים למכשיר הזה, למשל \"טלוויזיה בסלון\" או \"Dune\"" },
+        syncKey: { ru: "Ключ синхронизации", en: "Sync key", uk: "Ключ синхронізації", be: "Ключ сінхранізацыі", zh: "同步密钥", pt: "Chave de sincronização", bg: "Ключ за синхронизация", cs: "Synchronizační klíč", he: "מפתח סנכרון" },
+        syncKeyDesc: { ru: "Ключ из настроек адаптера MovieSwipe (вкладка «Lampa sync»), один для всех устройств", en: "The key from the settings of the MovieSwipe adapter (tab “Lampa sync”), the same for all devices", uk: "Ключ із налаштувань адаптера MovieSwipe (вкладка «Lampa sync»), один для всіх пристроїв", be: "Ключ з налад адаптара MovieSwipe (укладка «Lampa sync»), адзін для ўсіх прылад", zh: "MovieSwipe 适配器设置中的密钥（“Lampa sync”选项卡），所有设备通用", pt: "A chave das definições do adaptador MovieSwipe (separador “Lampa sync”), igual para todos os dispositivos", bg: "Ключът от настройките на адаптера MovieSwipe (раздел „Lampa sync“), еднакъв за всички устройства", cs: "Klíč z nastavení adaptéru MovieSwipe (karta „Lampa sync“), stejný pro všechna zařízení", he: "המפתח מהגדרות מתאם MovieSwipe (לשונית \"Lampa sync\"), זהה לכל המכשירים" },
+        timeline: { ru: "Прогресс просмотра", en: "Watch progress", uk: "Прогрес перегляду", be: "Прагрэс прагляду", zh: "观看进度", pt: "Progresso de visualização", bg: "Напредък на гледането", cs: "Průběh sledování", he: "התקדמות צפייה" },
+        timelineDesc: { ru: "Тайм-коды: где остановились в фильме или серии", en: "Time codes: where you stopped in a movie or an episode", uk: "Тайм-коди: де зупинилися у фільмі чи серії", be: "Тайм-коды: дзе спыніліся ў фільме ці серыі", zh: "播放进度：电影或剧集停在何处", pt: "Tempos: onde parou num filme ou episódio", bg: "Времена: докъде сте стигнали във филм или епизод", cs: "Časové značky: kde jste skončili ve filmu nebo epizodě", he: "זמני צפייה: היכן עצרתם בסרט או בפרק" },
+        favorite: { ru: "Закладки и история", en: "Bookmarks and history", uk: "Закладки й історія", be: "Закладкі і гісторыя", zh: "书签和历史", pt: "Marcadores e histórico", bg: "Отметки и история", cs: "Záložky a historie", he: "סימניות והיסטוריה" },
+        favoriteDesc: { ru: "Нравится, позже, закладки, история и отметки", en: "Likes, later, bookmarks, history and marks", uk: "Подобається, пізніше, закладки, історія й позначки", be: "Падабаецца, пазней, закладкі, гісторыя і адзнакі", zh: "喜欢、稍后观看、书签、历史和标记", pt: "Gostos, mais tarde, marcadores, histórico e marcas", bg: "Харесани, по-късно, отметки, история и маркировки", cs: "Oblíbené, později, záložky, historie a značky", he: "אהבתי, מאוחר יותר, סימניות, היסטוריה וסימונים" },
+        viewed: { ru: "Просмотренное", en: "Watched", uk: "Переглянуте", be: "Прагледжанае", zh: "已观看", pt: "Visto", bg: "Гледани", cs: "Zhlédnuté", he: "נצפו" },
+        viewedDesc: { ru: "Отметки просмотренного онлайн и в торрентах", en: "Watched marks of online sources and torrents", uk: "Позначки переглянутого онлайн і в торентах", be: "Адзнакі прагледжанага анлайн і ў торэнтах", zh: "在线源和种子的已观看标记", pt: "Marcas de visto das fontes online e torrents", bg: "Маркировки за гледано онлайн и в торенти", cs: "Značky zhlédnutí online zdrojů a torrentů", he: "סימוני צפייה של מקורות מקוונים וטורנטים" },
+        search: { ru: "История поиска", en: "Search history", uk: "Історія пошуку", be: "Гісторыя пошуку", zh: "搜索历史", pt: "Histórico de pesquisa", bg: "История на търсенето", cs: "Historie hledání", he: "היסטוריית חיפוש" },
+        searchDesc: { ru: "Что искали в Lampa", en: "What was searched in Lampa", uk: "Що шукали в Lampa", be: "Што шукалі ў Lampa", zh: "在 Lampa 中搜索过的内容", pt: "O que foi pesquisado no Lampa", bg: "Какво е търсено в Lampa", cs: "Co se hledalo v Lampa", he: "מה חיפשו ב-Lampa" },
+        plugins: { ru: "Плагины", en: "Plugins", uk: "Плагіни", be: "Плагіны", zh: "插件", pt: "Plugins", bg: "Плъгини", cs: "Pluginy", he: "תוספים" },
+        pluginsDesc: { ru: "Новые плагины других устройств приходят выключенными, Lampa спрашивает, включить ли", en: "New plugins of other devices arrive switched off, Lampa asks whether to switch them on", uk: "Нові плагіни інших пристроїв приходять вимкненими, Lampa питає, чи ввімкнути", be: "Новыя плагіны іншых прылад прыходзяць выключанымі, Lampa пытаецца, ці ўключыць", zh: "其他设备的新插件以关闭状态到达，Lampa 会询问是否启用", pt: "Novos plugins de outros dispositivos chegam desligados, o Lampa pergunta se os deve ligar", bg: "Новите плъгини от други устройства пристигат изключени, Lampa пита дали да се включат", cs: "Nové pluginy z jiných zařízení přicházejí vypnuté, Lampa se zeptá, zda je zapnout", he: "תוספים חדשים ממכשירים אחרים מגיעים כבויים, ו-Lampa שואלת אם להפעיל אותם" }
     };
+
+    /** A text in the language of Lampa; {name} placeholders are filled from vars */
+    function tr(key, vars) {
+        var lang = "en";
+        try {
+            lang = String(Lampa.Storage.get("language", "en") || "en");
+        } catch (e) {
+            // English
+        }
+        var all = TEXTS[key] || {};
+        var text = all[lang] || all.en || key;
+        for (var name in vars || {}) {
+            if (Object.prototype.hasOwnProperty.call(vars, name)) text = text.split("{" + name + "}").join(vars[name]);
+        }
+        return text;
+    }
+
+    function modeNames() {
+        return { both: tr("modeBoth"), send: tr("modeSend"), receive: tr("modeReceive"), off: tr("modeOff") };
+    }
     var syncState = {
         busy: false,
         again: false,
@@ -342,11 +388,11 @@
                         Lampa.Plugins.push(item);
                     } else {
                         Lampa.Storage.set('plugins', list, true);
-                        Lampa.Noty.show('MovieSwipe: плагин включён, перезапустите Lampa');
+                        Lampa.Noty.show(tr('restart'));
                     }
                 } catch (e) {
                     try {
-                        Lampa.Noty.show('MovieSwipe: плагин включён, перезапустите Lampa');
+                        Lampa.Noty.show(tr('restart'));
                     } catch (e2) {
                         // no notice
                     }
@@ -391,10 +437,10 @@
         syncState.offering = true;
         try {
             Lampa.Select.show({
-                title: 'Новый плагин от ' + (offer.from || 'другого устройства') + ': ' + label + ' — включить?',
+                title: tr('newPlugin', { device: offer.from || tr('otherDevice'), name: label }),
                 items: [
-                    { title: 'Включить', subtitle: offer.url, enable: true },
-                    { title: 'Не сейчас', subtitle: 'Его можно включить позже в Настройки → Расширения' }
+                    { title: tr('enable'), subtitle: offer.url, enable: true },
+                    { title: tr('notNow'), subtitle: tr('later') }
                 ],
                 onSelect: function (a) {
                     if (a.enable) enablePlugin(offer.url);
@@ -405,7 +451,7 @@
         } catch (e) {
             syncState.offering = false;
             try {
-                Lampa.Noty.show('MovieSwipe: новый плагин ' + label + ' — включить в Настройки → Расширения');
+                Lampa.Noty.show(tr('newPluginNoty', { name: label }));
             } catch (e2) {
                 // no notice
             }
@@ -487,7 +533,7 @@
 
     function groupMode(group) {
         var m = str('movieswipe_sync_' + group, 'both');
-        return MODE_NAMES[m] ? m : 'both';
+        return m === 'both' || m === 'send' || m === 'receive' || m === 'off' ? m : 'both';
     }
 
     function allowed(cat, dir) {
@@ -497,7 +543,7 @@
             if (!syncState.cubWarned) {
                 syncState.cubWarned = true;
                 try {
-                    Lampa.Noty.show('MovieSwipe: вход в CUB — закладки и тайм-коды синхронизирует CUB, не MovieSwipe');
+                    Lampa.Noty.show(tr('cub'));
                 } catch (e) {
                     // no notice
                 }
@@ -843,7 +889,7 @@
                 setLocal('movieswipe_sync_init', String(res.epoch));
                 if (replace) {
                     try {
-                        Lampa.Noty.show('MovieSwipe: данные синхронизации обновлены');
+                        Lampa.Noty.show(tr('updated'));
                     } catch (e) {
                         // no notice
                     }
@@ -942,8 +988,8 @@
             component: 'movieswipe',
             param: { name: 'movieswipe_device', type: 'input', values: '', default: '' },
             field: {
-                name: 'Имя устройства',
-                description: 'Как это устройство называют MovieSwipe и ИИ-агент, например «ТВ гостиная» или «Dune»'
+                name: tr('deviceName'),
+                description: tr('deviceNameDesc')
             },
             onChange: function () {
                 // the next poll sends the new name
@@ -954,24 +1000,24 @@
             component: 'movieswipe',
             param: { name: 'movieswipe_sync_key', type: 'input', values: '', default: '' },
             field: {
-                name: 'Ключ синхронизации',
-                description: 'Ключ из настроек адаптера MovieSwipe (вкладка «Синхронизация Lampa»), один для всех устройств'
+                name: tr('syncKey'),
+                description: tr('syncKeyDesc')
             },
             onChange: function () {
                 runSync();
             }
         });
         var groups = [
-            ['timeline', 'Прогресс просмотра', 'Тайм-коды: где остановились в фильме или серии'],
-            ['favorite', 'Закладки и история', 'Нравится, позже, закладки, история и отметки'],
-            ['viewed', 'Просмотренное', 'Отметки просмотренного онлайн и в торрентах'],
-            ['search', 'История поиска', 'Что искали в Lampa'],
-            ['plugins', 'Плагины', 'Новые плагины других устройств приходят выключенными, Lampa спрашивает, включить ли']
+            ['timeline', tr('timeline'), tr('timelineDesc')],
+            ['favorite', tr('favorite'), tr('favoriteDesc')],
+            ['viewed', tr('viewed'), tr('viewedDesc')],
+            ['search', tr('search'), tr('searchDesc')],
+            ['plugins', tr('plugins'), tr('pluginsDesc')]
         ];
         for (var i = 0; i < groups.length; i++) {
             Lampa.SettingsApi.addParam({
                 component: 'movieswipe',
-                param: { name: 'movieswipe_sync_' + groups[i][0], type: 'select', values: MODE_NAMES, default: 'both' },
+                param: { name: 'movieswipe_sync_' + groups[i][0], type: 'select', values: modeNames(), default: 'both' },
                 field: { name: groups[i][1], description: groups[i][2] },
                 onChange: function () {
                     runSync();

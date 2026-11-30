@@ -1,5 +1,8 @@
 # Older Changelog
 
+### 1.4.0
+- (sadam6752-tech) Lampa sync of plugins (off by default): a plugin added on one device is offered to the others, arrives switched off and is switched on only when the user agrees on the device; never removed, blacklisted plugins and the MovieSwipe plugin stay out, keys are stripped from addresses; the admin lists the plugins of the copy with their device
+
 ### 1.3.0
 - (sadam6752-tech) Lampa sync: the MovieSwipe plugin keeps watch progress, bookmarks, watched marks and search history the same on all Lampa devices, with one sync key, groups chosen in the adapter and on each device, a device table and a reset in the new tab "Lampa sync"
 - (sadam6752-tech) AI agents can manage the Lampa bookmarks of all devices: new commands `addBookmark`, `removeBookmark`, `bookmarks` and `markWatched`

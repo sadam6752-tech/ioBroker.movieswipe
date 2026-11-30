@@ -54,6 +54,9 @@ describe('movie search', () => {
     assert.deepStrictEqual(ids({ type: 'movie', maxDuration: 92, minDuration: 60 }), ['kp-5', 'kp-2']);
     assert.deepStrictEqual(ids({ yearFrom: 2019, yearTo: 2019 }), ['kp-1']);
     assert.deepStrictEqual(ids({ country: 'россия' }), ['kp-2']);
+    // countries are codes; old databases hold the Russian names, any spelling finds them
+    assert.deepStrictEqual(ids({ country: 'RU' }), ['kp-2']);
+    assert.deepStrictEqual(ids({ country: 'Russia' }), ['kp-2']);
   });
 
   it('search pages with limit and offset', () => {

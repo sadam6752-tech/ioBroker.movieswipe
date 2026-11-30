@@ -291,7 +291,7 @@ function device(sync, name, data = {}, opts = {}) {
     Lampa.Select = {
       show: o => {
         shown.push(o.title);
-        // the user picks the first item ("Включить") when opts.plugins says so
+        // the user picks the first item ("Switch on") when opts.plugins says so
         setImmediate(() => o.onSelect(opts.plugins === 'enable' ? o.items[0] : o.items[1]));
       },
     };
@@ -721,7 +721,7 @@ describe('Lampa plugin sync of plugins', () => {
     const pcA = b.store.plugins.find(p => p.url === 'http://p.example/a.js');
     assert.deepStrictEqual([pcA.status, pcA.name], [1, 'A']);
     assert.deepStrictEqual(b.pushed, ['http://p.example/a.js']);
-    assert.match(b.shown[0], /Новый плагин от TV: A/);
+    assert.match(b.shown[0], /New plugin from TV: A/);
     assert.strictEqual(b.store.plugins.filter(p => p.url.includes('shared.js')).length, 1);
     assert.strictEqual(b.store.plugins.find(p => p.url.includes('shared.js')).status, 1);
 

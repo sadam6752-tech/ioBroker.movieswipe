@@ -1,28 +1,29 @@
 #!/usr/bin/env node
 
 /**
- * ПоискКино Incremental Sync Script - MINIMAL VERSION
+ * PoiskKino incremental sync script
  *
- * Загружает фильмы из ПоискКино API с умными фильтрами и встроенной оптимизацией:
- * - Популярные фильмы (с высоким количеством голосов)
- * - Рейтинг > 6.0
- * - С постерами
- * - Последние 5 лет (расширяется по мере заполнения)
+ * Loads movies from the PoiskKino API with these filters:
+ * - popular movies (many votes)
+ * - rating above the minimum
+ * - with a poster
+ * - the last 5 years first (extended step by step)
  *
- * ОПТИМИЗАЦИЯ (встроена в скрипт):
- * - Не добавляет ненужные поля (isFavorite, watchStatus, timestamps, language, source)
- * - Результирующая база на 11% меньше
- * - Все критичные данные сохранены
- * - БЕЗ API запросов в приложении
+ * Size:
+ * - no fields the app does not need (isFavorite, watchStatus, timestamps, language, source)
+ * - the database is about 11 % smaller
+ * - every field the app uses is kept
+ * - the app itself makes no API requests
  *
- * Лимит: 200 запросов/день на бесплатном тарифе
- * Прогресс сохраняется в .sync-progress.json
+ * Limit: 200 requests per day on the free plan
+ * The progress is kept in .sync-progress.json
  */
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { countryCodes } = require('../lib/countries');
 
-/** Атомарная запись: временный файл + rename, чтобы обрыв не портил целевой файл */
+/** Atomic write: a temporary file and rename, so an interruption never damages the target */
 function atomicWrite(target, data) {
     const tmp = `${target}.${process.pid}.tmp`;
     try {
@@ -32,7 +33,7 @@ function atomicWrite(target, data) {
         try {
             fs.unlinkSync(tmp);
         } catch {
-            /* временного файла нет */
+            /* no temporary file */
         }
         throw error;
     }
@@ -44,22 +45,22 @@ const DATA_DIR = (() => {
     return (i !== -1 && process.argv[i + 1]) || process.env.MOVIESWIPE_DATA_DIR || '';
 })();
 
-// Конфигурация
+// Configuration
 const CONFIG = {
     API_BASE_URL: 'https://api.poiskkino.dev',
     EU_API_BASE_URL: 'https://eu-api.poiskkino.dev',
     API_VERSION: 'v1.5',
-    // Каталог данных задаёт адаптер (MOVIESWIPE_DATA_DIR); без него — старое поведение для ручного запуска
+    // The adapter passes the data directory (--data-dir); a manual run keeps the files next to the script
     PROGRESS_FILE: DATA_DIR ? path.join(DATA_DIR, '.sync-progress.json') : path.join(__dirname, '.sync-progress.json'),
     OUTPUT_DIR: DATA_DIR || path.join(__dirname, '../www/data'),
-    MOVIES_PER_REQUEST: 250, // Максимум для API
+    MOVIES_PER_REQUEST: 250, // the most the API returns
     MAX_REQUESTS_PER_DAY: 200,
     MIN_RATING: 5.0,
-    MIN_VOTES: 1000, // Минимум голосов для популярности
-    INITIAL_YEARS: 5, // Начинаем с последних 5 лет
+    MIN_VOTES: 1000, // minimum of votes (popularity)
+    INITIAL_YEARS: 5, // start with the last 5 years
 };
 
-// Маппинг жанров ПоискКино -> наши жанры
+// PoiskKino names its genres in Russian: genre name -> our genre key
 const GENRE_MAP = {
     боевик: 'action',
     приключения: 'adventure',
@@ -93,17 +94,17 @@ const GENRE_MAP = {
     вестерн: 'western',
 };
 
-// Маппинг типов ПоискКино -> наши типы контента
+// PoiskKino types -> our content types
 const TYPE_MAP = {
     movie: 'movie',
     'tv-series': 'tv-series',
     cartoon: 'cartoon',
     anime: 'anime',
     'animated-series': 'animated-series',
-    // 'tv-show' удален - не используется в PWA
+    // 'tv-show' is left out: the web app does not use it
 };
 
-// Маппинг жанров -> настроения
+// genres -> moods
 const GENRE_TO_MOOD_MAP = {
     action: ['adrenaline', 'energize'],
     adventure: ['adrenaline', 'fantasy'],
@@ -140,7 +141,7 @@ const GENRE_TO_MOOD_MAP = {
 };
 
 /**
- * Создать хеш API ключа (для отслеживания смены ключа)
+ * Hash of an API key (to notice a change of the key)
  */
 function hashApiKey(apiKey) {
     const crypto = require('node:crypto');
@@ -148,7 +149,7 @@ function hashApiKey(apiKey) {
 }
 
 /**
- * Получить статистику запросов для конкретного ключа
+ * Request statistics of one key
  */
 function getKeyStats(progress, keyHash) {
     if (!progress.keyStats) {
@@ -167,7 +168,7 @@ function getKeyStats(progress, keyHash) {
 }
 
 /**
- * Загрузить прогресс синхронизации
+ * Loads the sync progress
  */
 function loadProgress(apiKey) {
     try {
@@ -177,7 +178,7 @@ function loadProgress(apiKey) {
 
             const currentKeyHash = hashApiKey(apiKey);
 
-            // Мигрируем старый формат (requestsToday/lastRequestDate) в keyStats
+            // old format (requestsToday/lastRequestDate) -> keyStats
             if (!progress.keyStats) {
                 progress.keyStats = {};
                 if (progress.apiKeyHash && progress.requestsToday > 0) {
@@ -188,7 +189,7 @@ function loadProgress(apiKey) {
                 }
             }
 
-            // Проверяем, изменился ли API ключ
+            // did the API key change?
             if (!progress.apiKeyHash || progress.apiKeyHash !== currentKeyHash) {
                 if (progress.apiKeyHash && progress.apiKeyHash !== currentKeyHash) {
                     const prevStats = getKeyStats(progress, progress.apiKeyHash);
@@ -202,7 +203,7 @@ function loadProgress(apiKey) {
                 progress.completed = false;
                 progress.apiKeyHash = currentKeyHash;
 
-                // totalMovies читаем из файла базы
+                // totalMovies from the database file
                 try {
                     const dbFile = path.join(__dirname, '../www/data/movies-poiskkino.json');
                     if (fs.existsSync(dbFile)) {
@@ -227,7 +228,7 @@ function loadProgress(apiKey) {
         console.error('Could not load the progress:', error.message);
     }
 
-    // Дефолтный прогресс
+    // default progress
     const currentYear = new Date().getFullYear();
     return {
         lastCursor: null,
@@ -243,7 +244,7 @@ function loadProgress(apiKey) {
 }
 
 /**
- * Сохранить прогресс синхронизации
+ * Saves the sync progress
  */
 function saveProgress(progress) {
     try {
@@ -254,7 +255,7 @@ function saveProgress(progress) {
 }
 
 /**
- * Проверить лимит запросов для текущего ключа
+ * Checks the request limit of the current key
  */
 function checkRateLimit(progress, keyHash) {
     const stats = getKeyStats(progress, keyHash);
@@ -262,7 +263,7 @@ function checkRateLimit(progress, keyHash) {
 }
 
 /**
- * Маппинг жанров из ПоискКино в наши
+ * Maps the genres of PoiskKino to ours
  */
 function mapGenres(kpGenres) {
     if (!kpGenres || !Array.isArray(kpGenres)) {
@@ -281,7 +282,7 @@ function mapGenres(kpGenres) {
 }
 
 /**
- * Маппинг жанров в настроения
+ * Maps genres to moods
  */
 function mapGenresToMoods(genres) {
     const moods = new Set();
@@ -295,62 +296,25 @@ function mapGenresToMoods(genres) {
 }
 
 /**
- * Нормализация стран
+ * Countries as language-neutral codes (lib/countries.js); PoiskKino names them in Russian
+ *
+ * @param {{ name?: string }[]} kpCountries countries of the movie
+ * @returns {string[]} codes
  */
-const COUNTRY_MAPPING = {
-    США: 'США',
-    US: 'США',
-    USA: 'США',
-    'United States': 'США',
-    Россия: 'Россия',
-    Russia: 'Россия',
-    СССР: 'Россия',
-    'Soviet Union': 'Россия',
-    Франция: 'Франция',
-    France: 'Франция',
-    Великобритания: 'Великобритания',
-    UK: 'Великобритания',
-    'United Kingdom': 'Великобритания',
-    Германия: 'Германия',
-    Germany: 'Германия',
-    Италия: 'Италия',
-    Italy: 'Италия',
-    Испания: 'Испания',
-    Spain: 'Испания',
-    Япония: 'Япония',
-    Japan: 'Япония',
-    'Южная Корея': 'Южная Корея',
-    'South Korea': 'Южная Корея',
-    Корея: 'Южная Корея',
-    Korea: 'Южная Корея',
-    'Республика Корея': 'Южная Корея',
-    Индия: 'Индия',
-    India: 'Индия',
-};
-
 function normalizeCountries(kpCountries) {
-    if (!kpCountries || !Array.isArray(kpCountries)) {
-        return ['Другие'];
-    }
-
-    const normalized = kpCountries
-        .map(c => c.name)
-        .filter(Boolean)
-        .map(name => COUNTRY_MAPPING[name] || 'Другие')
-        .filter((c, index, self) => self.indexOf(c) === index); // убираем дубликаты
-
-    return normalized.length > 0 ? normalized : ['Другие'];
+    return countryCodes((Array.isArray(kpCountries) ? kpCountries : []).map(c => c && c.name).filter(Boolean));
 }
 
 /**
- * Конвертировать фильм из ПоискКино в наш формат
+ * Converts a PoiskKino movie to our format
  */
 function convertMovie(kpMovie) {
     const genres = mapGenres(kpMovie.genres);
     const moods = mapGenresToMoods(genres);
 
-    // Извлекаем режиссера и актеров
-    const director = kpMovie.persons?.find(p => p.enProfession === 'director')?.name || 'Неизвестно';
+    // director and actors
+    // an empty field: the web app shows its own text in the language of the user
+    const director = kpMovie.persons?.find(p => p.enProfession === 'director')?.name || '';
 
     const cast =
         kpMovie.persons
@@ -358,11 +322,11 @@ function convertMovie(kpMovie) {
             .slice(0, 5)
             .map(p => p.name) || [];
 
-    // Нормализуем страны
+    // countries
     const countries = normalizeCountries(kpMovie.countries);
 
-    // Определяем тип контента
-    let contentType = 'movie'; // по умолчанию
+    // content type
+    let contentType = 'movie'; // default
     if (kpMovie.type && TYPE_MAP[kpMovie.type]) {
         contentType = TYPE_MAP[kpMovie.type];
     } else if (genres.includes('anime')) {
@@ -373,10 +337,10 @@ function convertMovie(kpMovie) {
 
     return {
         id: `kp-${kpMovie.id}`,
-        title: kpMovie.name || kpMovie.alternativeName || 'Без названия',
+        title: kpMovie.name || kpMovie.alternativeName || kpMovie.enName || '',
         originalTitle: kpMovie.enName || kpMovie.alternativeName || '',
         year: kpMovie.year || 0,
-        description: kpMovie.description || kpMovie.shortDescription || 'Описание отсутствует',
+        description: kpMovie.description || kpMovie.shortDescription || '',
         genres,
         moods,
         countries,
@@ -387,32 +351,32 @@ function convertMovie(kpMovie) {
         cast,
         poster: kpMovie.poster?.url || '',
         backdrop: kpMovie.backdrop?.url || kpMovie.poster?.url || '',
-        // Оптимизированная версия - не добавляем ненужные поля:
-        // - language: всегда 'ru' (можно захардкодить в коде)
-        // - isFavorite: хранится в localStorage
-        // - watchStatus: хранится в user profile
-        // - source: всегда 'kinopoisk' (можно захардкодить в коде)
-        // - createdAt: не нужна для статических данных
-        // - updatedAt: не нужна для статических данных
+        // fields left out on purpose:
+        // - language: always 'ru'
+        // - isFavorite: kept in the browser
+        // - watchStatus: kept in the user profile
+        // - source: always 'kinopoisk'
+        // - createdAt: not needed
+        // - updatedAt: not needed
     };
 }
 
 /**
- * Загрузить фильмы из ПоискКино API с retry при сетевых ошибках
+ * Loads movies from the PoiskKino API, retrying on network errors
  */
 async function fetchMovies(apiKey, progress) {
     const url = new URL(`${CONFIG.API_BASE_URL}/${CONFIG.API_VERSION}/movie`);
 
-    // Параметры запроса
+    // request parameters
     const params = {
-        // Фильтры
+        // filters
         'rating.kp': `${CONFIG.MIN_RATING}-10`,
         'votes.kp': `${CONFIG.MIN_VOTES}-10000000`,
         year: `${progress.yearRange.start}-${progress.yearRange.end}`,
-        // Убрали фильтр 'type': 'movie' чтобы загружать все типы контента
+        // no 'type' filter: every content type is loaded
         notNullFields: ['poster.url', 'name'],
 
-        // Поля для ответа
+        // fields of the answer
         selectFields: [
             'id',
             'name',
@@ -432,18 +396,18 @@ async function fetchMovies(apiKey, progress) {
             'isSeries',
         ],
 
-        // Пагинация
+        // paging
         limit: CONFIG.MOVIES_PER_REQUEST,
         sortField: 'votes.kp',
-        sortType: '-1', // Сортировка по популярности (убывание)
+        sortType: '-1', // most popular first
     };
 
-    // Добавляем курсор если есть
+    // the cursor, if there is one
     if (progress.lastCursor) {
         params.next = progress.lastCursor;
     }
 
-    // Формируем query string
+    // query string
     Object.entries(params).forEach(([key, value]) => {
         if (Array.isArray(value)) {
             value.forEach(v => url.searchParams.append(key, v));
@@ -454,14 +418,14 @@ async function fetchMovies(apiKey, progress) {
 
     console.log(`\nRequest: ${url.pathname}${url.search.substring(0, 100)}...`);
 
-    // Retry при сетевых ошибках
+    // retries on network errors
     const MAX_RETRIES = 3;
-    const RETRY_DELAYS = [5000, 15000, 30000]; // 5с, 15с, 30с
+    const RETRY_DELAYS = [5000, 15000, 30000]; // 5 s, 15 s, 30 s
 
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
         try {
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 30000); // 30с timeout
+            const timeout = setTimeout(() => controller.abort(), 30000); // 30 s timeout
 
             let response;
             try {
@@ -502,6 +466,7 @@ async function fetchMovies(apiKey, progress) {
                 error.message.includes('403') || error.message.includes('429') || error.message.includes('Forbidden');
 
             const isPageLimit =
+                // PoiskKino answers in Russian: 'страниц' = pages, 'демо' = demo, 'тариф' = plan
                 error.message.includes('страниц') ||
                 error.message.includes('демо') ||
                 error.message.includes('тариф') ||
@@ -510,17 +475,17 @@ async function fetchMovies(apiKey, progress) {
             const isBadCursor =
                 error.message.includes('400') || error.message.includes('курсор') || error.message.includes('cursor');
 
-            // Лимит страниц демо-тарифа — особый флаг, обрабатывается в sync()
+            // page limit of the demo plan: a flag that sync() handles
             if (isPageLimit) {
                 throw Object.assign(error, { isPageLimit: true });
             }
 
-            // Невалидный курсор — сбросить и продолжить
+            // invalid cursor: reset it and go on
             if (isBadCursor) {
                 console.log('⚠️  Invalid pagination cursor, resetting it and going on...');
                 progress.lastCursor = null;
                 saveProgress(progress);
-                // Повторить запрос без курсора
+                // the request again without the cursor
                 const retryResult = await fetch(url.toString().replace(/[&?]next=[^&]+/, ''), {
                     headers: { 'X-API-KEY': apiKey, Accept: 'application/json' },
                 });
@@ -535,7 +500,7 @@ async function fetchMovies(apiKey, progress) {
                 }
             }
 
-            // Rate limit — не ретраим, пробрасываем сразу
+            // rate limit: no retry, pass it on
             if (isRateLimit) {
                 throw error;
             }
@@ -548,14 +513,14 @@ async function fetchMovies(apiKey, progress) {
                 continue;
             }
 
-            // Исчерпали попытки или не сетевая ошибка
+            // no attempts left, or not a network error
             throw error;
         }
     }
 }
 
 /**
- * Сохранить фильмы в JSON файл
+ * Saves the movies into the JSON file
  */
 function saveMovies(movies, _progress) {
     const outputFile = path.join(CONFIG.OUTPUT_DIR, 'movies-poiskkino.json');
@@ -567,23 +532,23 @@ function saveMovies(movies, _progress) {
             const json = JSON.parse(data);
             existingMovies = json.movies || [];
         } catch (error) {
-            // Не перезаписываем повреждённую базу только новыми фильмами — это потеря данных
+            // never replace a damaged database with the new movies alone: that would lose data
             throw new Error(`The existing database is damaged (${error.message}), nothing was written`);
         }
     }
 
-    // Добавляем новые фильмы (избегаем дубликатов)
+    // add the new movies (no duplicates)
     const existingIds = new Set(existingMovies.map(m => m.id));
     const newMovies = movies.filter(m => !existingIds.has(m.id));
 
     const allMovies = [...existingMovies, ...newMovies];
 
-    // Создаем директорию если не существует
+    // create the directory when missing
     if (!fs.existsSync(CONFIG.OUTPUT_DIR)) {
         fs.mkdirSync(CONFIG.OUTPUT_DIR, { recursive: true });
     }
 
-    // Сохраняем
+    // save
     atomicWrite(outputFile, JSON.stringify({ movies: allMovies }, null, 2));
 
     console.log(`✓ Saved ${newMovies.length} new movies (total: ${allMovies.length})`);
@@ -592,23 +557,23 @@ function saveMovies(movies, _progress) {
 }
 
 /**
- * Главная функция синхронизации
+ * The sync run
  */
 async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer = false) {
     console.log('🎬 PoiskKino incremental sync');
     console.log('================================\n');
 
-    // Выбираем URL сервера
+    // server URL
     if (useEuServer) {
         CONFIG.API_BASE_URL = CONFIG.EU_API_BASE_URL;
         console.log(`🌍 Using the EU mirror: ${CONFIG.API_BASE_URL}`);
     }
 
-    // Загружаем прогресс с учетом API ключа
+    // progress of this API key
     const progress = loadProgress(apiKey);
     const keyHash = hashApiKey(apiKey);
 
-    // Применяем переопределение диапазона лет если указано
+    // the year range from the arguments, if given
     if (yearOverride.start !== undefined) {
         progress.yearRange.start = yearOverride.start;
     }
@@ -630,11 +595,11 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
         process.exit(0);
     }
 
-    // Проверяем лимит
+    // limit
     if (!checkRateLimit(progress, keyHash)) {
         console.log(`⚠️  Daily request limit (${CONFIG.MAX_REQUESTS_PER_DAY}) reached for key ${keyHash}`);
         console.log('Switching to the next API key...\n');
-        process.exit(0); // код 0 — адаптер переключит ключ
+        process.exit(0); // code 0: the adapter switches to the next key
     }
 
     const requestsLimit = maxRequests || CONFIG.MAX_REQUESTS_PER_DAY - keyStats.requestsToday;
@@ -645,7 +610,7 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
 
     try {
         while (requestCount < requestsLimit) {
-            // Загружаем порцию фильмов
+            // load a page of movies
             const result = await fetchMovies(apiKey, progress);
             requestCount++;
             keyStats.requestsToday++;
@@ -653,20 +618,20 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
 
             console.log(`Received ${result.movies.length} movies`);
 
-            // Конвертируем и сохраняем
+            // convert and save
             const convertedMovies = result.movies.map(convertMovie);
             const newCount = saveMovies(convertedMovies, progress);
 
             totalNewMovies += newCount;
             progress.totalMovies += newCount;
 
-            // Обновляем курсор
+            // cursor
             progress.lastCursor = result.nextCursor;
 
-            // Сохраняем прогресс
+            // progress
             saveProgress(progress);
 
-            // Проверяем есть ли еще данные
+            // more data?
             if (!result.hasNext || !result.nextCursor) {
                 console.log('\n✓ All movies of the year range are loaded');
                 progress.completed = true;
@@ -676,7 +641,7 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
                 break;
             }
 
-            // Задержка между запросами (2с — чтобы не превысить rate limit 5 req/s)
+            // 2 s between requests (rate limit 5 requests per second)
             await new Promise(resolve => setTimeout(resolve, 2000));
         }
 
@@ -702,14 +667,15 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
     } catch (error) {
         const errorMessage = error.message || '';
 
-        // Проверяем является ли это ошибкой лимита
+        // a limit error? (PoiskKino answers in Russian)
         const isRateLimit =
             errorMessage.includes('403') ||
+            // 'суточный лимит' = daily limit, 'лимит по запросам' = request limit
             errorMessage.includes('суточный лимит') ||
             errorMessage.includes('лимит по запросам') ||
             errorMessage.includes('Forbidden');
 
-        // Проверяем является ли это сетевой ошибкой
+        // a network error?
         const isNetworkError =
             error.name === 'AbortError' ||
             errorMessage.includes('fetch failed') ||
@@ -722,31 +688,31 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
         if (error.isPageLimit) {
             console.log('\n⚠️  Page limit of the demo plan reached (10 pages × 250 = 2500 movies per run)');
             console.log('Resetting the cursor and changing the parameters for the next run...\n');
-            // Сбросить курсор и немного изменить фильтры чтобы получить другую выборку
+            // reset the cursor and change the filters a little for another selection
             progress.lastCursor = null;
-            // Увеличиваем минимальное количество голосов чтобы получить другой набор
+            // more votes needed: another set of movies
             if (CONFIG.MIN_VOTES < 50000) {
                 CONFIG.MIN_VOTES = Math.round(CONFIG.MIN_VOTES * 1.5);
                 console.log(`New minimum of votes: ${CONFIG.MIN_VOTES}`);
             } else {
-                // Расширяем период назад
+                // extend the years backwards
                 if (progress.yearRange.start > 1900) {
                     progress.yearRange.start -= 5;
                     console.log(`Extending the years: ${progress.yearRange.start}-${progress.yearRange.end}`);
                 }
             }
             saveProgress(progress);
-            process.exit(0); // Выход с кодом 0 — адаптер переключится на следующий ключ
+            process.exit(0); // code 0: the adapter switches to the next key
         } else if (isRateLimit) {
             console.log('\n⚠️  Daily API limit reached');
             console.log('Progress saved. The sync goes on tomorrow or with another API key.\n');
             saveProgress(progress);
-            process.exit(0); // Выход с кодом 0 (успех)
+            process.exit(0); // code 0 (success)
         } else if (isNetworkError) {
             console.error('\n⚠️  Network error after all attempts:', error.message);
             console.error('Progress saved. The sync goes on at the next run.\n');
             saveProgress(progress);
-            process.exit(0); // Код 0 — не ошибка адаптера, просто временный сбой сети
+            process.exit(0); // code 0: a temporary network failure, not an adapter error
         } else {
             console.error('\n❌ Sync error:', error.message);
             console.error('Progress saved. Run the script again to go on.\n');
@@ -835,7 +801,7 @@ Examples:
             process.stdin.on('end', () => resolve(text.trim()));
         });
 
-    // Применяем параметры из аргументов командной строки в CONFIG
+    // command line arguments -> CONFIG
     const getArg = name => {
         const i = args.indexOf(name);
         return i !== -1 && args[i + 1] ? args[i + 1] : null;

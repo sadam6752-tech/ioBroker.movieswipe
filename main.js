@@ -67,18 +67,18 @@ class MovieSwipe extends utils.Adapter {
     }
 
     /**
-     * Резолвить IP адрес из имени интерфейса или вернуть как есть если уже IP
+     * Resolves the IP address of an interface name, or returns the value when it is an IP already
      */
     resolveBindAddress(bind) {
         if (!bind || bind === '0.0.0.0' || bind === '::') {
-            // Слушаем на всех — вернуть первый не-loopback IPv4 (для отображения)
+            // listening on all interfaces: show the first IPv4 address that is not loopback
             return findLanAddress() || '127.0.0.1';
         }
-        // Проверить — это уже IP адрес?
+        // an IP address already?
         if (/^\d+\.\d+\.\d+\.\d+$/.test(bind) || bind.includes(':')) {
             return bind;
         }
-        // Это имя интерфейса — найти его IP
+        // an interface name: find its IP
         const interfaces = os.networkInterfaces();
         const iface = interfaces[bind];
         if (iface) {
@@ -103,11 +103,11 @@ class MovieSwipe extends utils.Adapter {
             return;
         }
 
-        // Установить connection в false при старте
+        // not connected until the web server runs
         await this.setStateAsync('info.connection', false, true);
 
-        // Подготовить базу данных: рабочая копия в каталоге данных экземпляра,
-        // долговременная — в файловом хранилище ioBroker
+        // Prepare the database: the working copy in the data directory of the instance,
+        // the lasting copy in the ioBroker file storage
         try {
             const dataDir = utils.getAbsoluteInstanceDataDir(this);
             this.dbStore = new DbStore(
@@ -127,7 +127,7 @@ class MovieSwipe extends utils.Adapter {
             return;
         }
 
-        // Инициализировать веб-сервер
+        // Start the web server
         try {
             const port = this.config.port || 3000;
             const bind = this.config.bind || '';
@@ -151,7 +151,7 @@ class MovieSwipe extends utils.Adapter {
             }
             await registerTcpPort(this, port, webServer.bind);
 
-            // Обновить states сервера
+            // States of the server
             await this.setStateAsync('server.port', port, true);
             await this.setStateAsync('server.ip', resolvedIp, true);
             await this.setStateAsync('server.url', `http://${resolvedIp}:${port}`, true);
@@ -167,26 +167,26 @@ class MovieSwipe extends utils.Adapter {
             this.log.error(`Failed to start web server: ${error.message}`);
             this.lampa = null;
             await this.setStateAsync('server.running', false, true);
-            // Продолжить работу адаптера даже если веб-сервер не запустился
+            // the adapter keeps running without the web server
         }
 
         if (this.unloading) {
             return;
         }
 
-        // Инициализировать sync manager
+        // Sync manager
         try {
             this.syncManager = new SyncManager(this, this.dbStore);
         } catch (error) {
             this.log.error(`Failed to initialize sync manager: ${error.message}`);
         }
 
-        // Подписаться на изменения состояний
+        // Commands
         this.subscribeStates('sync.start');
         this.subscribeStates('sync.stop');
         this.subscribeStates('lampa.syncReset');
 
-        // Запустить автосинхронизацию если включена
+        // Automatic sync when it is switched on
         if (this.config.autoSync && this.syncManager) {
             try {
                 this.log.info('Auto sync is enabled, starting scheduler...');
@@ -198,7 +198,7 @@ class MovieSwipe extends utils.Adapter {
 
         this.log.debug('MovieSwipe adapter ready');
 
-        // Обновить количество фильмов в базе
+        // Number of movies in the database
         this.updateMovieCount();
     }
 
@@ -411,7 +411,7 @@ class MovieSwipe extends utils.Adapter {
     }
 
     /**
-     * Обновить количество фильмов в базе данных
+     * Updates the number of movies in the database
      */
     async updateMovieCount() {
         try {
@@ -460,7 +460,7 @@ class MovieSwipe extends utils.Adapter {
 
                 this.log.info('Starting synchronization...');
 
-                // Проверить наличие API ключей
+                // API keys configured?
                 const apiKeys = this.config.apiKeys || [];
                 const validKeys = apiKeys.filter(item => {
                     if (!item) {
@@ -479,10 +479,10 @@ class MovieSwipe extends utils.Adapter {
                     return;
                 }
 
-                // Запустить синхронизацию с преобразованными ключами
+                // Start the sync with the converted keys
                 const configWithKeys = { ...this.config, apiKeys: validKeys };
 
-                // Найти доступный API ключ (с учетом кулдауна)
+                // Find a key that is not on cooldown
                 const syncIntervalHours = this.config.syncInterval || 24;
                 const availableKey = this.syncManager.findAvailableApiKey(validKeys, syncIntervalHours);
 
@@ -496,7 +496,7 @@ class MovieSwipe extends utils.Adapter {
                 this.log.info(`Using API key ${availableKey.index + 1}/${validKeys.length}`);
                 await this.syncManager.start(configWithKeys, availableKey.index);
 
-                // Сбросить триггер
+                // Release the button
                 await this.setStateAsync('sync.start', false, true);
             } else if (stateName === 'stop' && state.val === true) {
                 if (!this.syncManager) {
@@ -508,7 +508,7 @@ class MovieSwipe extends utils.Adapter {
 
                 await this.syncManager.stop();
 
-                // Сбросить триггер
+                // Release the button
                 await this.setStateAsync('sync.stop', false, true);
             }
         } catch (error) {

@@ -58,7 +58,7 @@
       return t ? { 'X-Db-Token': t } : {};
     }
 
-    // Загрузить информацию о базе
+    // information about the database
     function loadInfo() {
       fetch('/api/db/info', { headers: authHeaders() })
       .then(r => r.json())
@@ -105,7 +105,7 @@
         .then(d => {
           if (d.success) {
             showStatus(`✓ Restored successfully! ${d.movies.toLocaleString()} movies loaded. Refresh the app (F5) to see changes.`, true);
-            // Обновить инфо
+            // refresh the information
             setTimeout(() => location.reload(), 2000);
           } else {
             showStatus(`✗ Error: ${d.error}`, false);
