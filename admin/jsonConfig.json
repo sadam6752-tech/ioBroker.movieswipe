@@ -104,10 +104,538 @@
           "lg": 4,
           "xl": 4
         },
+        "_dataSource": {
+          "type": "header",
+          "text": "Movie database",
+          "size": 3
+        },
+        "dataSource": {
+          "type": "select",
+          "label": "Data source",
+          "help": "help_dataSource",
+          "options": [
+            {
+              "label": "PoiskKino (Kinopoisk, Russian)",
+              "value": "poiskkino"
+            },
+            {
+              "label": "TMDB (The Movie Database, eleven languages)",
+              "value": "tmdb"
+            }
+          ],
+          "default": "poiskkino",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "tmdbApiKey": {
+          "type": "password",
+          "label": "TMDB API key",
+          "help": "help_tmdbApiKey2",
+          "repeat": false,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "tmdbLanguage": {
+          "type": "select",
+          "label": "Language of the database",
+          "help": "help_tmdbLanguage",
+          "options": [
+            {
+              "label": "Language of ioBroker",
+              "value": ""
+            },
+            {
+              "label": {
+                "en": "English",
+                "de": "English",
+                "ru": "English",
+                "pt": "English",
+                "nl": "English",
+                "fr": "English",
+                "it": "English",
+                "es": "English",
+                "pl": "English",
+                "uk": "English",
+                "zh-cn": "English"
+              },
+              "value": "en"
+            },
+            {
+              "label": {
+                "en": "Deutsch",
+                "de": "Deutsch",
+                "ru": "Deutsch",
+                "pt": "Deutsch",
+                "nl": "Deutsch",
+                "fr": "Deutsch",
+                "it": "Deutsch",
+                "es": "Deutsch",
+                "pl": "Deutsch",
+                "uk": "Deutsch",
+                "zh-cn": "Deutsch"
+              },
+              "value": "de"
+            },
+            {
+              "label": {
+                "en": "Русский",
+                "de": "Русский",
+                "ru": "Русский",
+                "pt": "Русский",
+                "nl": "Русский",
+                "fr": "Русский",
+                "it": "Русский",
+                "es": "Русский",
+                "pl": "Русский",
+                "uk": "Русский",
+                "zh-cn": "Русский"
+              },
+              "value": "ru"
+            },
+            {
+              "label": {
+                "en": "Português",
+                "de": "Português",
+                "ru": "Português",
+                "pt": "Português",
+                "nl": "Português",
+                "fr": "Português",
+                "it": "Português",
+                "es": "Português",
+                "pl": "Português",
+                "uk": "Português",
+                "zh-cn": "Português"
+              },
+              "value": "pt"
+            },
+            {
+              "label": {
+                "en": "Nederlands",
+                "de": "Nederlands",
+                "ru": "Nederlands",
+                "pt": "Nederlands",
+                "nl": "Nederlands",
+                "fr": "Nederlands",
+                "it": "Nederlands",
+                "es": "Nederlands",
+                "pl": "Nederlands",
+                "uk": "Nederlands",
+                "zh-cn": "Nederlands"
+              },
+              "value": "nl"
+            },
+            {
+              "label": {
+                "en": "Français",
+                "de": "Français",
+                "ru": "Français",
+                "pt": "Français",
+                "nl": "Français",
+                "fr": "Français",
+                "it": "Français",
+                "es": "Français",
+                "pl": "Français",
+                "uk": "Français",
+                "zh-cn": "Français"
+              },
+              "value": "fr"
+            },
+            {
+              "label": {
+                "en": "Italiano",
+                "de": "Italiano",
+                "ru": "Italiano",
+                "pt": "Italiano",
+                "nl": "Italiano",
+                "fr": "Italiano",
+                "it": "Italiano",
+                "es": "Italiano",
+                "pl": "Italiano",
+                "uk": "Italiano",
+                "zh-cn": "Italiano"
+              },
+              "value": "it"
+            },
+            {
+              "label": {
+                "en": "Español",
+                "de": "Español",
+                "ru": "Español",
+                "pt": "Español",
+                "nl": "Español",
+                "fr": "Español",
+                "it": "Español",
+                "es": "Español",
+                "pl": "Español",
+                "uk": "Español",
+                "zh-cn": "Español"
+              },
+              "value": "es"
+            },
+            {
+              "label": {
+                "en": "Polski",
+                "de": "Polski",
+                "ru": "Polski",
+                "pt": "Polski",
+                "nl": "Polski",
+                "fr": "Polski",
+                "it": "Polski",
+                "es": "Polski",
+                "pl": "Polski",
+                "uk": "Polski",
+                "zh-cn": "Polski"
+              },
+              "value": "pl"
+            },
+            {
+              "label": {
+                "en": "Українська",
+                "de": "Українська",
+                "ru": "Українська",
+                "pt": "Українська",
+                "nl": "Українська",
+                "fr": "Українська",
+                "it": "Українська",
+                "es": "Українська",
+                "pl": "Українська",
+                "uk": "Українська",
+                "zh-cn": "Українська"
+              },
+              "value": "uk"
+            },
+            {
+              "label": {
+                "en": "简体中文",
+                "de": "简体中文",
+                "ru": "简体中文",
+                "pt": "简体中文",
+                "nl": "简体中文",
+                "fr": "简体中文",
+                "it": "简体中文",
+                "es": "简体中文",
+                "pl": "简体中文",
+                "uk": "简体中文",
+                "zh-cn": "简体中文"
+              },
+              "value": "zh-cn"
+            }
+          ],
+          "default": "",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "tmdbExtraLanguages": {
+          "type": "select",
+          "multiple": true,
+          "label": "Further languages",
+          "help": "help_tmdbExtraLanguages",
+          "options": [
+            {
+              "label": {
+                "en": "English",
+                "de": "English",
+                "ru": "English",
+                "pt": "English",
+                "nl": "English",
+                "fr": "English",
+                "it": "English",
+                "es": "English",
+                "pl": "English",
+                "uk": "English",
+                "zh-cn": "English"
+              },
+              "value": "en"
+            },
+            {
+              "label": {
+                "en": "Deutsch",
+                "de": "Deutsch",
+                "ru": "Deutsch",
+                "pt": "Deutsch",
+                "nl": "Deutsch",
+                "fr": "Deutsch",
+                "it": "Deutsch",
+                "es": "Deutsch",
+                "pl": "Deutsch",
+                "uk": "Deutsch",
+                "zh-cn": "Deutsch"
+              },
+              "value": "de"
+            },
+            {
+              "label": {
+                "en": "Русский",
+                "de": "Русский",
+                "ru": "Русский",
+                "pt": "Русский",
+                "nl": "Русский",
+                "fr": "Русский",
+                "it": "Русский",
+                "es": "Русский",
+                "pl": "Русский",
+                "uk": "Русский",
+                "zh-cn": "Русский"
+              },
+              "value": "ru"
+            },
+            {
+              "label": {
+                "en": "Português",
+                "de": "Português",
+                "ru": "Português",
+                "pt": "Português",
+                "nl": "Português",
+                "fr": "Português",
+                "it": "Português",
+                "es": "Português",
+                "pl": "Português",
+                "uk": "Português",
+                "zh-cn": "Português"
+              },
+              "value": "pt"
+            },
+            {
+              "label": {
+                "en": "Nederlands",
+                "de": "Nederlands",
+                "ru": "Nederlands",
+                "pt": "Nederlands",
+                "nl": "Nederlands",
+                "fr": "Nederlands",
+                "it": "Nederlands",
+                "es": "Nederlands",
+                "pl": "Nederlands",
+                "uk": "Nederlands",
+                "zh-cn": "Nederlands"
+              },
+              "value": "nl"
+            },
+            {
+              "label": {
+                "en": "Français",
+                "de": "Français",
+                "ru": "Français",
+                "pt": "Français",
+                "nl": "Français",
+                "fr": "Français",
+                "it": "Français",
+                "es": "Français",
+                "pl": "Français",
+                "uk": "Français",
+                "zh-cn": "Français"
+              },
+              "value": "fr"
+            },
+            {
+              "label": {
+                "en": "Italiano",
+                "de": "Italiano",
+                "ru": "Italiano",
+                "pt": "Italiano",
+                "nl": "Italiano",
+                "fr": "Italiano",
+                "it": "Italiano",
+                "es": "Italiano",
+                "pl": "Italiano",
+                "uk": "Italiano",
+                "zh-cn": "Italiano"
+              },
+              "value": "it"
+            },
+            {
+              "label": {
+                "en": "Español",
+                "de": "Español",
+                "ru": "Español",
+                "pt": "Español",
+                "nl": "Español",
+                "fr": "Español",
+                "it": "Español",
+                "es": "Español",
+                "pl": "Español",
+                "uk": "Español",
+                "zh-cn": "Español"
+              },
+              "value": "es"
+            },
+            {
+              "label": {
+                "en": "Polski",
+                "de": "Polski",
+                "ru": "Polski",
+                "pt": "Polski",
+                "nl": "Polski",
+                "fr": "Polski",
+                "it": "Polski",
+                "es": "Polski",
+                "pl": "Polski",
+                "uk": "Polski",
+                "zh-cn": "Polski"
+              },
+              "value": "pl"
+            },
+            {
+              "label": {
+                "en": "Українська",
+                "de": "Українська",
+                "ru": "Українська",
+                "pt": "Українська",
+                "nl": "Українська",
+                "fr": "Українська",
+                "it": "Українська",
+                "es": "Українська",
+                "pl": "Українська",
+                "uk": "Українська",
+                "zh-cn": "Українська"
+              },
+              "value": "uk"
+            },
+            {
+              "label": {
+                "en": "简体中文",
+                "de": "简体中文",
+                "ru": "简体中文",
+                "pt": "简体中文",
+                "nl": "简体中文",
+                "fr": "简体中文",
+                "it": "简体中文",
+                "es": "简体中文",
+                "pl": "简体中文",
+                "uk": "简体中文",
+                "zh-cn": "简体中文"
+              },
+              "value": "zh-cn"
+            }
+          ],
+          "default": [],
+          "hidden": "data.dataSource !== 'tmdb' || data.tmdbOnline === true",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "tmdbDeleteOnLanguageChange": {
+          "type": "checkbox",
+          "label": "Delete the database when the language changes",
+          "help": "help_tmdbDeleteOnLanguageChange",
+          "default": false,
+          "hidden": "data.dataSource !== 'tmdb' || data.tmdbOnline === true",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "tmdbOnline": {
+          "type": "checkbox",
+          "label": "Online mode (no own database)",
+          "help": "help_tmdbOnline",
+          "default": false,
+          "hidden": "!(data.dataSource === 'tmdb')",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "tmdbYearStart": {
+          "type": "number",
+          "label": "From year",
+          "min": 1900,
+          "max": 2100,
+          "default": 2006,
+          "hidden": "!(data.dataSource === 'tmdb')",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
+          "xl": 3
+        },
+        "tmdbYearEnd": {
+          "type": "number",
+          "label": "To year",
+          "help": "help_tmdbYearEnd",
+          "min": 0,
+          "max": 2100,
+          "default": 0,
+          "hidden": "!(data.dataSource === 'tmdb')",
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
+          "xl": 3
+        },
+        "tmdbMinVotes": {
+          "type": "number",
+          "label": "Min Votes",
+          "min": 0,
+          "max": 100000,
+          "default": 300,
+          "hidden": "!(data.dataSource === 'tmdb')",
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
+          "xl": 3
+        },
+        "tmdbMinRating": {
+          "type": "number",
+          "label": "Min Rating",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 6,
+          "hidden": "!(data.dataSource === 'tmdb')",
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
+          "xl": 3
+        },
+        "tmdbSeries": {
+          "type": "checkbox",
+          "label": "Load series too",
+          "default": true,
+          "hidden": "!(data.dataSource === 'tmdb')",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "_tmdbInfo": {
+          "type": "staticText",
+          "text": "tmdb_info",
+          "hidden": "!(data.dataSource === 'tmdb')",
+          "style": {
+            "fontSize": "12px",
+            "fontStyle": "italic",
+            "color": "#888"
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
         "_apiKeys": {
           "type": "header",
           "text": "API Configuration",
-          "size": 3
+          "size": 3,
+          "hidden": "data.dataSource === 'tmdb'"
         },
         "apiKeys": {
           "type": "table",
@@ -152,7 +680,8 @@
           "sm": 12,
           "md": 12,
           "lg": 12,
-          "xl": 12
+          "xl": 12,
+          "hidden": "data.dataSource === 'tmdb'"
         },
         "_info": {
           "type": "staticText",
@@ -166,7 +695,8 @@
           "sm": 12,
           "md": 12,
           "lg": 12,
-          "xl": 12
+          "xl": 12,
+          "hidden": "data.dataSource === 'tmdb'"
         },
         "useEuServer": {
           "type": "checkbox",
@@ -177,7 +707,8 @@
           "sm": 12,
           "md": 12,
           "lg": 12,
-          "xl": 12
+          "xl": 12,
+          "hidden": "data.dataSource === 'tmdb'"
         }
       }
     },
@@ -201,7 +732,8 @@
           "sm": 12,
           "md": 6,
           "lg": 6,
-          "xl": 6
+          "xl": 6,
+          "hidden": "data.dataSource === 'tmdb'"
         },
         "dailyRequestLimit": {
           "type": "number",
@@ -210,6 +742,49 @@
           "max": 10000,
           "default": 200,
           "help": "Total API requests allowed per day (default: 200 for free tier, higher for premium keys)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6,
+          "hidden": "data.dataSource === 'tmdb'"
+        },
+        "tmdbRequestsPerRun": {
+          "type": "number",
+          "label": "TMDB requests per run",
+          "help": "help_tmdbRequestsPerRun",
+          "min": 50,
+          "max": 5000,
+          "default": 2000,
+          "hidden": "!(data.dataSource === 'tmdb') || data.tmdbOnline === true",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "tmdbDailyLimit": {
+          "type": "number",
+          "label": "TMDB requests per day",
+          "help": "help_tmdbDailyLimit",
+          "min": 100,
+          "max": 20000,
+          "default": 10000,
+          "hidden": "!data.tmdbApiKey && data.dataSource !== 'tmdb'",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "poiskkinoLookups": {
+          "type": "number",
+          "label": "PoiskKino lookups per day",
+          "help": "help_poiskkinoLookups",
+          "min": 0,
+          "max": 50,
+          "default": 20,
+          "hidden": "data.dataSource !== 'tmdb'",
           "xs": 12,
           "sm": 12,
           "md": 6,

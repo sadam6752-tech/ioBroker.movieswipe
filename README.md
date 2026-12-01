@@ -159,9 +159,26 @@ The search runs in a worker thread that loads the database on the first request 
 requests, so the adapter does not keep the large database in memory. The first answer after a pause takes a few
 seconds.
 
+### Data sources
+
+In the settings (tab **General**, *Data source*) the movie database comes from one of two sources; each keeps its own database file:
+
+- **PoiskKino** (default): Kinopoisk data in Russian, with a seed database in the package; API keys and their daily limit of 200 requests as described below.
+- **TMDB**: titles and descriptions in the chosen language (or the language of ioBroker), director, cast and countries; a free API key (v3) of your account at themoviedb.org, non-commercial use. The first sync loads the database, later runs go on where the last one stopped; once everything is loaded, a run refreshes the last two years once a day.
+
+The TMDB sync can not exceed the limits of TMDB: it sends one request at a time, at most 4 per second (TMDB allows about 40), waits for `Retry-After` when TMDB answers 429 and ends the run after three of them, and stops at the budgets of the tab **Synchronization** (requests per run 50-5000, per day 100-20000, counted over all runs of the day). Values outside these ranges are clamped.
+
+Each language has a TMDB database of its own (`movies-tmdb-de-DE.json`, `movies-tmdb-ru-RU.json` …). A changed language loads a new database in that language; the database of the old language stays and is used again, without a new sync, when its language is chosen again. With **Delete the database when the language changes** the databases of the other languages are removed at the next start. The daily request budget counts the requests of all languages together.
+
+**Further languages** keep the same titles in more languages: after the main language, each further language loads the titles of the main database by their ids (one request per title, no lists). While a further language misses titles, the requests of a run are shared between the languages. The MovieSwipe app loads the database of its own language when there is one (otherwise the main one) and switches when its language changes; favourites and marks stay, the ids are the same. AI agents pass the language they are spoken to in (`language` of `suggest`, `search`, `getMovie`) and get titles and descriptions in it; a title search also finds a title written in another language of the database.
+
+**Online mode** (TMDB only, checkbox *Online mode*): no own database and no sync. AI agents ask TMDB on every request (search, suggest, details) and the app gets a list of popular titles of the filters, asked from TMDB. This is slower than with the own database and its cache: every answer waits for TMDB (about a second), the app has a smaller selection and shows director and cast only with a TMDB key in its own settings, and nothing works without internet. The same limits apply: one request at a time, at most 4 per second, the budget per day of the tab Synchronization (kept across restarts); answers are cached in memory (lists 6 hours, details 24 hours).
+
+**Second source for AI agents.** When an agent looks for a title by name and the database of the chosen source does not have it, the adapter looks in the other source; such answers carry `source`. With PoiskKino as source this needs a TMDB API key (optional field). With TMDB as source, TMDB online is asked first (an own TMDB database may not be complete yet), then PoiskKino with its first API key and a budget of its own (*PoiskKino lookups per day*, 0-50, default 20), because the sync shares the 200 requests per day of that key. Suggestions always come from the chosen source only. The online mode exists for TMDB only: with 200 requests per day per key, PoiskKino can not answer every request of an agent.
+
 ### Languages
 
-The MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default). The movie database comes from Kinopoisk through PoiskKino and is Russian: titles, descriptions and names. In another language the cards show the original title; with a free TMDB API key (settings of the app, data source IMDB/TMDB) the card of a movie shows title and description from TMDB in the language of the app. AI agents get the Russian text and answer in the language of the user.
+The MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default). With the source PoiskKino the movie database is Russian; with TMDB it is in the language of the database and of its further languages, and the app loads the one of its own language. When the app is in a language the database does not have, the cards show the original title; with the TMDB API key of the adapter settings the card of a movie shows title and description from TMDB in the language of the app (the adapter asks TMDB, `/api/localize`; the app needs no key of its own). A key saved in the app by an older version is still used while the adapter has none.
 
 ### Lampa on the TV
 
@@ -299,6 +316,15 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ## Changelog
 
+### 1.9.0
+- (sadam6752-tech) TMDB as a second data source, chosen in the settings: the movie database in the language of ioBroker or a chosen one, with a sync that keeps far below the TMDB rate limit and stops at a budget per run and per day; a run stopped by a budget says so in the log and in `sync.currentStep`
+- (sadam6752-tech) TMDB: a database per language (a language chosen again brings its database back; "Delete the database when the language changes" removes the others) and further languages: the same titles in more languages, the app shows the database of its language
+- (sadam6752-tech) TMDB online mode (checkbox): no own database, the app and AI agents ask TMDB on every request; slower than the cache of an own database
+- (sadam6752-tech) AI agents: argument `language` of suggest, search and getMovie (answers in the language they are asked in), a title search finds titles written in any language of the database, and a title not in the chosen source is looked up in the other one
+- (sadam6752-tech) The TMDB key is set in the adapter only: the app gets titles and descriptions in its language through the adapter (`/api/localize`); the data source block of the app shows the database of the adapter instead of the old IMDB/TMDB and Kinopoisk checkboxes (fixes "bulkAdd(): 7 of 1000 operations failed")
+- (sadam6752-tech) MovieSwipe app: card titles follow the language of the loaded catalog, the settings keep every field when the theme or language changes, the labels of the swipe buttons fit in every language, the buttons of the settings have their colours again
+- (sadam6752-tech) `sync.requestsUsed` / `sync.requestsRemaining` count the TMDB requests of today while the sync runs
+
 ### 1.8.1
 - (sadam6752-tech) TMDB in the MovieSwipe app: when TMDB has no description in the app language, the English one is shown instead of the Russian one; director and cast come from TMDB in Latin script; the note under the description says exactly what came from TMDB
 
@@ -310,13 +336,6 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ### 1.7.0
 - (sadam6752-tech) Everything is translated: the MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default), the Lampa plugin the languages of Lampa, countries are stored as language-neutral codes (older databases are read as before), and the code and the messages of the sync are English
-
-### 1.6.1
-- (sadam6752-tech) The backup token and the Lampa sync key are stored encrypted; values saved by earlier versions are encrypted once at the first start (the instance restarts once)
-- (sadam6752-tech) Sync: the API key reaches the sync script through stdin instead of the environment, the script runs with the Node.js of ioBroker, its messages are English, and with "Preserve sync progress" switched off it now syncs from the beginning instead of only deleting the progress
-- (sadam6752-tech) Errors of the automatic sync are logged instead of ending as unhandled rejections
-- (sadam6752-tech) The adapter registers its HTTP and HTTPS ports in the used resources list of js-controller 8
-- (sadam6752-tech) Object names in eleven languages, roles info.ip and info.port, lint with @iobroker/eslint-config, security updates of dependencies (body-parser, qs, follow-redirects)
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

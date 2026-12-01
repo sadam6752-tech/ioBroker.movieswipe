@@ -9,6 +9,12 @@ const SyncManager = require('./lib/sync-manager');
 const DbStore = require('./lib/db-store');
 const { findLanAddress } = require('./lib/net-utils');
 const { MovieSearch } = require('./lib/movie-search');
+const { TmdbOnline } = require('./lib/tmdb-online');
+const { tmdbLanguage } = require('./scripts/tmdb-sync.cjs');
+const { LanguageSearch, languageKey } = require('./lib/language-search');
+const { TmdbLocalize } = require('./lib/tmdb-localize');
+const { PoiskkinoOnline } = require('./lib/poiskkino-online');
+const { CombinedSearch } = require('./lib/combined-search');
 const { AgentHistory } = require('./lib/agent-history');
 const { NAMES: AGENT_COMMANDS, runCommand } = require('./lib/agent-commands');
 const { LampaBridge } = require('./lib/lampa-bridge');
@@ -54,6 +60,7 @@ class MovieSwipe extends utils.Adapter {
         this.syncManager = null;
         this.dbStore = null;
         this.movieSearch = null;
+        this.tmdbOnline = null;
         this.history = null;
         this.lampa = null;
         this.lampaSync = null;
@@ -106,6 +113,17 @@ class MovieSwipe extends utils.Adapter {
             return;
         }
 
+        // the language of ioBroker: the TMDB database is loaded in it unless one is chosen
+        try {
+            const sys = await this.getForeignObjectAsync('system.config');
+            this.systemLanguage = (sys && sys.common && sys.common.language) || 'en';
+        } catch {
+            this.systemLanguage = 'en';
+        }
+        if (this.config.dataSource === 'tmdb' && !String(this.config.tmdbApiKey || '').trim()) {
+            this.log.warn('Data source TMDB needs a TMDB API key (settings, tab General)');
+        }
+
         // not connected until the web server runs
         await this.setStateAsync('info.connection', false, true);
 
@@ -119,9 +137,44 @@ class MovieSwipe extends utils.Adapter {
                 path.join(__dirname, 'www/data/movies-poiskkino.json'),
                 path.join(utils.getAbsoluteDefaultDataDir(), this.namespace, 'movies-poiskkino.backup.json'),
                 path.join(__dirname, 'scripts/.sync-progress.json'),
+                this.config.dataSource,
+                tmdbLanguage(this.config.tmdbLanguage || this.systemLanguage),
+                this.config.tmdbOnline === true ? [] : this.extraLanguages().map(tmdbLanguage),
             );
             await this.dbStore.init();
-            this.movieSearch = new MovieSearch(this, this.dbStore.dbFile);
+            // TMDB online mode: no own database, every request asks TMDB (slower than the cache of an own database)
+            this.tmdbOnline =
+                this.config.dataSource === 'tmdb' && this.config.tmdbOnline === true
+                    ? new TmdbOnline(this, {
+                          apiKey: String(this.config.tmdbApiKey || '').trim(),
+                          language: this.config.tmdbLanguage || this.systemLanguage,
+                          dailyLimit: this.config.tmdbDailyLimit,
+                          filters: {
+                              minVotes: this.config.tmdbMinVotes,
+                              minRating: this.config.tmdbMinRating,
+                              yearStart: this.config.tmdbYearStart,
+                              yearEnd: this.config.tmdbYearEnd,
+                              series: this.config.tmdbSeries,
+                          },
+                          dataDir,
+                      })
+                    : null;
+            if (this.tmdbOnline) {
+                this.log.info('TMDB online mode: no own database, every request asks TMDB');
+            }
+            // the databases of the further languages: agents get titles and descriptions in the language they ask in
+            const extras = new Map(
+                this.dbStore.extraLanguages.map(l => [
+                    languageKey(l),
+                    new MovieSearch(this, this.dbStore.fileOf(l) || ''),
+                ]),
+            );
+            this.languageSearch = new LanguageSearch(
+                this.tmdbOnline || new MovieSearch(this, this.dbStore.dbFile),
+                this.config.dataSource === 'tmdb' ? languageKey(this.dbStore.language) : 'ru',
+                extras,
+            );
+            this.movieSearch = this.searchWithFallbacks(this.languageSearch, dataDir);
             this.history = new AgentHistory(this, dataDir);
             await this.history.init();
         } catch (error) {
@@ -190,7 +243,7 @@ class MovieSwipe extends utils.Adapter {
         this.subscribeStates('lampa.syncReset');
 
         // Automatic sync when it is switched on
-        if (this.config.autoSync && this.syncManager) {
+        if (this.config.autoSync && this.syncManager && !this.tmdbOnline) {
             try {
                 this.log.info('Auto sync is enabled, starting scheduler...');
                 this.syncManager.startAutoSync(this.config);
@@ -413,9 +466,79 @@ class MovieSwipe extends utils.Adapter {
     }
 
     /**
+     * The further languages of the TMDB database (settings), as language keys (de, ru …) without the main one
+     *
+     * @returns {string[]} language keys
+     */
+    extraLanguages() {
+        if (this.config.dataSource !== 'tmdb') {
+            return [];
+        }
+        const main = languageKey(this.config.tmdbLanguage || this.systemLanguage);
+        const list = Array.isArray(this.config.tmdbExtraLanguages) ? this.config.tmdbExtraLanguages : [];
+        return [...new Set(list.map(languageKey).filter(l => l && l !== main))];
+    }
+
+    /**
+     * The search of the agents: the chosen source, then the other one for titles it does not have
+     *
+     * @param {{ run: (op: string, args?: Record<string, unknown>, exclude?: string[]) => Promise<unknown>, stop: () => void }} primary search of the chosen source
+     * @param {string} dataDir data directory (budget files)
+     * @returns {CombinedSearch} search
+     */
+    searchWithFallbacks(primary, dataDir) {
+        const tmdbSource = this.config.dataSource === 'tmdb';
+        const tmdbKey = String(this.config.tmdbApiKey || '').trim();
+        const fallbacks = [];
+        // one TMDB client for every lookup (one budget file): the online mode, or the lookups of this method
+        this.tmdbLookup =
+            this.tmdbOnline ||
+            (tmdbKey
+                ? new TmdbOnline(this, {
+                      apiKey: tmdbKey,
+                      language: this.config.tmdbLanguage || this.systemLanguage,
+                      dailyLimit: this.config.tmdbDailyLimit,
+                      filters: {},
+                      dataDir,
+                  })
+                : null);
+        // cards of the app in its language, with the key of the adapter (the app needs no key of its own)
+        this.localizer = this.tmdbLookup
+            ? new TmdbLocalize(this.tmdbLookup, tmdbSource ? this.dbStore.language : 'ru-RU')
+            : null;
+        // TMDB online: with the PoiskKino source, and for a TMDB database that is not complete yet
+        if (this.tmdbLookup && !this.tmdbOnline) {
+            fallbacks.push({ name: 'TMDB', ids: /^tmdb-/, search: this.tmdbLookup });
+        }
+        // PoiskKino: for the TMDB source, with a small budget of its own (its keys are for the sync)
+        const lookups = Number(this.config.poiskkinoLookups ?? 20);
+        const kpKey = (this.config.apiKeys || [])
+            .map(k => (typeof k === 'string' ? k : k && k.key) || '')
+            .map(k => String(k).trim())
+            .find(Boolean);
+        if (tmdbSource && kpKey && lookups > 0) {
+            fallbacks.push({
+                name: 'PoiskKino',
+                ids: /^kp-/,
+                search: new PoiskkinoOnline(this, {
+                    apiKey: kpKey,
+                    euServer: this.config.useEuServer === true,
+                    dailyLimit: lookups,
+                    dataDir,
+                }),
+            });
+        }
+        return new CombinedSearch(primary, fallbacks, tmdbSource ? /^tmdb-/ : /^kp-/);
+    }
+
+    /**
      * Updates the number of movies in the database
      */
     async updateMovieCount() {
+        if (this.tmdbOnline) {
+            await this.setStateAsync('sync.totalMovies', 0, true);
+            return;
+        }
         try {
             const dbPath = this.dbStore.dbFile;
 
@@ -461,6 +584,27 @@ class MovieSwipe extends utils.Adapter {
                 }
 
                 this.log.info('Starting synchronization...');
+
+                if (this.tmdbOnline) {
+                    // nothing to load: the online mode has no own database
+                    this.log.info('TMDB online mode: there is no database to sync');
+                    await this.setStateAsync('sync.status', 'idle', true);
+                    await this.setStateAsync('sync.currentStep', 'Online mode: no database', true);
+                    await this.setStateAsync('sync.start', false, true);
+                    return;
+                }
+
+                if (this.config.dataSource === 'tmdb') {
+                    try {
+                        await this.syncManager.start(this.config);
+                    } catch (error) {
+                        this.log.error(error.message);
+                        await this.setStateAsync('sync.status', 'error', true);
+                        await this.setStateAsync('sync.error', error.message, true);
+                    }
+                    await this.setStateAsync('sync.start', false, true);
+                    return;
+                }
 
                 // API keys configured?
                 const apiKeys = this.config.apiKeys || [];
@@ -553,6 +697,7 @@ class MovieSwipe extends utils.Adapter {
                 history: this.history,
                 lampa: this.lampa,
                 lampaSync: this.lampaSync,
+                languages: this.languageSearch ? this.languageSearch.languages : [],
             });
             this.log.debug(`Agent command ${obj.command}: ${JSON.stringify(answer).slice(0, 200)}`);
         } catch (error) {

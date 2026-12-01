@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.8.1",
+    "version": "1.9.0",
     "news": {
+      "1.9.0": {
+        "en": "TMDB as second data source with safe request limits, online mode and a database per language; further languages for the app and AI agents (argument language); the TMDB key is set in the adapter only, the app translates cards through it; app fixes",
+        "de": "TMDB als zweite Datenquelle mit sicheren Anfragelimits, Online-Modus und einer Datenbank pro Sprache; weitere Sprachen für die App und KI-Agenten (Argument language); der TMDB-Schlüssel wird nur im Adapter eingetragen, die App übersetzt Karten darüber; Korrekturen der App",
+        "ru": "TMDB как второй источник с безопасными лимитами запросов, онлайн-режим и своя база для каждого языка; дополнительные языки для приложения и ИИ-агентов (аргумент language); ключ TMDB задаётся только в адаптере, приложение переводит карточки через него; исправления приложения",
+        "pt": "TMDB como segunda fonte de dados com limites de pedidos seguros, modo online e uma base por idioma; idiomas adicionais para a app e agentes de IA (argumento language); a chave TMDB fica só no adaptador, a app traduz os cartões através dele; correções da app",
+        "nl": "TMDB als tweede gegevensbron met veilige verzoeklimieten, onlinemodus en een database per taal; extra talen voor de app en AI-agenten (argument language); de TMDB-sleutel staat alleen in de adapter, de app vertaalt kaarten via de adapter; correcties in de app",
+        "fr": "TMDB comme seconde source de données avec des limites de requêtes sûres, mode en ligne et une base par langue ; langues supplémentaires pour l’application et les agents IA (argument language) ; la clé TMDB se règle uniquement dans l’adaptateur, l’application traduit les fiches par lui ; corrections de l’application",
+        "it": "TMDB come seconda fonte dati con limiti di richieste sicuri, modalità online e un database per lingua; lingue aggiuntive per l’app e gli agenti IA (argomento language); la chiave TMDB si imposta solo nell’adattatore, l’app traduce le schede tramite esso; correzioni dell’app",
+        "es": "TMDB como segunda fuente de datos con límites de solicitudes seguros, modo en línea y una base por idioma; idiomas adicionales para la app y los agentes de IA (argumento language); la clave TMDB se configura solo en el adaptador, la app traduce las fichas a través de él; correcciones de la app",
+        "pl": "TMDB jako drugie źródło danych z bezpiecznymi limitami zapytań, tryb online i baza dla każdego języka; dodatkowe języki dla aplikacji i agentów AI (argument language); klucz TMDB ustawia się tylko w adapterze, aplikacja tłumaczy karty przez niego; poprawki aplikacji",
+        "uk": "TMDB як друге джерело з безпечними лімітами запитів, онлайн-режим і окрема база для кожної мови; додаткові мови для застосунку й ШІ-агентів (аргумент language); ключ TMDB задається лише в адаптері, застосунок перекладає картки через нього; виправлення застосунку",
+        "zh-cn": "TMDB 作为第二个数据源，具有安全的请求限制、在线模式和每种语言的独立数据库；应用和 AI 助手的附加语言（参数 language）；TMDB 密钥只在适配器中设置，应用通过它翻译卡片；应用修复"
+      },
       "1.8.1": {
         "en": "TMDB in the MovieSwipe app: English description when there is none in the app language, director and cast in Latin script, an exact source note.",
         "de": "TMDB in der MovieSwipe-App: englische Beschreibung, wenn es keine in der App-Sprache gibt, Regie und Besetzung in lateinischer Schrift, genauer Quellenhinweis.",
@@ -80,19 +93,6 @@
         "pl": "HTTPS dla aplikacji MovieSwipe: z opcją \"Używaj HTTPS\" drugi port (domyślnie 3443) serwuje ją z certyfikatem ioBroker; HTTP zostaje dla wtyczki Lampa.",
         "uk": "HTTPS для застосунку MovieSwipe: з «Використовувати HTTPS» другий порт (типово 3443) віддає його із сертифікатом ioBroker; HTTP лишається для плагіна Lampa.",
         "zh-cn": "MovieSwipe 应用支持 HTTPS：启用“使用 HTTPS”后，第二个端口（默认 3443）使用 ioBroker 证书提供应用；HTTP 保留给 Lampa 插件。"
-      },
-      "1.5.1": {
-        "en": "The MovieSwipe app has its icon again when saved to the home screen (iOS and Android).",
-        "de": "Die MovieSwipe-App hat wieder ihr Symbol, wenn sie zum Home-Bildschirm hinzugefügt wird (iOS und Android).",
-        "ru": "У приложения MovieSwipe снова есть иконка при добавлении на рабочий стол (iOS и Android).",
-        "pt": "A app MovieSwipe volta a ter o seu ícone quando adicionada ao ecrã inicial (iOS e Android).",
-        "nl": "De MovieSwipe-app heeft weer zijn pictogram wanneer hij aan het startscherm wordt toegevoegd (iOS en Android).",
-        "fr": "L’application MovieSwipe retrouve son icône lorsqu’elle est ajoutée à l’écran d’accueil (iOS et Android).",
-        "it": "L’app MovieSwipe ha di nuovo la sua icona quando viene aggiunta alla schermata Home (iOS e Android).",
-        "es": "La app MovieSwipe vuelve a tener su icono al añadirla a la pantalla de inicio (iOS y Android).",
-        "pl": "Aplikacja MovieSwipe znów ma swoją ikonę po dodaniu do ekranu głównego (iOS i Android).",
-        "uk": "Застосунок MovieSwipe знову має іконку під час додавання на головний екран (iOS та Android).",
-        "zh-cn": "MovieSwipe 应用添加到主屏幕时重新显示其图标（iOS 和 Android）。"
       }
     },
     "titleLang": {
@@ -187,12 +187,14 @@
   },
   "encryptedNative": [
     "dbToken",
-    "lampaSyncKey"
+    "lampaSyncKey",
+    "tmdbApiKey"
   ],
   "protectedNative": [
     "apiKeys",
     "dbToken",
-    "lampaSyncKey"
+    "lampaSyncKey",
+    "tmdbApiKey"
   ],
   "native": {
     "dbToken": "",
@@ -203,6 +205,20 @@
     "certPublic": "",
     "certPrivate": "",
     "certChained": "",
+    "dataSource": "poiskkino",
+    "tmdbApiKey": "",
+    "tmdbLanguage": "",
+    "tmdbExtraLanguages": [],
+    "tmdbDeleteOnLanguageChange": false,
+    "tmdbOnline": false,
+    "tmdbYearStart": 2006,
+    "tmdbYearEnd": 0,
+    "tmdbMinVotes": 300,
+    "tmdbMinRating": 6,
+    "tmdbSeries": true,
+    "tmdbRequestsPerRun": 2000,
+    "tmdbDailyLimit": 10000,
+    "poiskkinoLookups": 20,
     "apiKeys": [],
     "autoSync": false,
     "syncScheduled": false,

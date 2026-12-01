@@ -1,5 +1,12 @@
 # Older Changelog
 
+### 1.6.1
+- (sadam6752-tech) The backup token and the Lampa sync key are stored encrypted; values saved by earlier versions are encrypted once at the first start (the instance restarts once)
+- (sadam6752-tech) Sync: the API key reaches the sync script through stdin instead of the environment, the script runs with the Node.js of ioBroker, its messages are English, and with "Preserve sync progress" switched off it now syncs from the beginning instead of only deleting the progress
+- (sadam6752-tech) Errors of the automatic sync are logged instead of ending as unhandled rejections
+- (sadam6752-tech) The adapter registers its HTTP and HTTPS ports in the used resources list of js-controller 8
+- (sadam6752-tech) Object names in eleven languages, roles info.ip and info.port, lint with @iobroker/eslint-config, security updates of dependencies (body-parser, qs, follow-redirects)
+
 ### 1.6.0
 - (sadam6752-tech) HTTPS for the web app: with "Use HTTPS" a second port (default 3443) serves it with a certificate of the ioBroker certificate collection; the HTTP port stays for the Lampa plugin
 

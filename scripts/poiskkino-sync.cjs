@@ -887,4 +887,4 @@ Examples:
         });
 }
 
-module.exports = { sync, loadProgress, saveProgress };
+module.exports = { sync, loadProgress, saveProgress, mapGenresToMoods, convertMovie };
