@@ -299,6 +299,9 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ## Changelog
 
+### 1.8.1
+- (sadam6752-tech) TMDB in the MovieSwipe app: when TMDB has no description in the app language, the English one is shown instead of the Russian one; director and cast come from TMDB in Latin script; the note under the description says exactly what came from TMDB
+
 ### 1.8.0
 - (sadam6752-tech) Titles and descriptions in the language of the user: with a TMDB API key in the settings of the MovieSwipe app, the card of a movie shows its title and description from TMDB in the app language (cached in the browser); without a key the cards show the original title and a hint. The movie database itself stays Russian (Kinopoisk)
 
@@ -314,9 +317,6 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 - (sadam6752-tech) Errors of the automatic sync are logged instead of ending as unhandled rejections
 - (sadam6752-tech) The adapter registers its HTTP and HTTPS ports in the used resources list of js-controller 8
 - (sadam6752-tech) Object names in eleven languages, roles info.ip and info.port, lint with @iobroker/eslint-config, security updates of dependencies (body-parser, qs, follow-redirects)
-
-### 1.6.0
-- (sadam6752-tech) HTTPS for the web app: with "Use HTTPS" a second port (default 3443) serves it with a certificate of the ioBroker certificate collection; the HTTP port stays for the Lampa plugin
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

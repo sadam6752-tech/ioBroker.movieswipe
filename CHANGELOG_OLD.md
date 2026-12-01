@@ -1,5 +1,8 @@
 # Older Changelog
 
+### 1.6.0
+- (sadam6752-tech) HTTPS for the web app: with "Use HTTPS" a second port (default 3443) serves it with a certificate of the ioBroker certificate collection; the HTTP port stays for the Lampa plugin
+
 ### 1.5.1
 - (sadam6752-tech) The MovieSwipe app has its icon again when saved to the home screen: real icons from the adapter logo (the old ones were placeholders), an opaque 180 px icon for iOS embedded in the page, a maskable icon for Android, the favicon and the title "MovieSwipe"
 

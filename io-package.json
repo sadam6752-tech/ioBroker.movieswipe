@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "news": {
+      "1.8.1": {
+        "en": "TMDB in the MovieSwipe app: English description when there is none in the app language, director and cast in Latin script, an exact source note.",
+        "de": "TMDB in der MovieSwipe-App: englische Beschreibung, wenn es keine in der App-Sprache gibt, Regie und Besetzung in lateinischer Schrift, genauer Quellenhinweis.",
+        "ru": "TMDB в приложении MovieSwipe: английское описание, если нет описания на языке приложения, режиссёр и актёры латиницей, точная подпись об источнике.",
+        "pt": "TMDB na app MovieSwipe: descrição em inglês quando não existe no idioma da app, realização e elenco em escrita latina, indicação exata da fonte.",
+        "nl": "TMDB in de MovieSwipe-app: Engelse beschrijving als er geen in de app-taal is, regie en cast in Latijns schrift, precieze bronvermelding.",
+        "fr": "TMDB dans l’application MovieSwipe : description en anglais s’il n’y en a pas dans la langue de l’application, réalisation et distribution en écriture latine, mention exacte de la source.",
+        "it": "TMDB nell’app MovieSwipe: descrizione in inglese se manca nella lingua dell’app, regia e cast in caratteri latini, indicazione esatta della fonte.",
+        "es": "TMDB en la app MovieSwipe: descripción en inglés cuando no la hay en el idioma de la app, dirección y reparto en escritura latina, indicación exacta de la fuente.",
+        "pl": "TMDB w aplikacji MovieSwipe: opis po angielsku, gdy brak go w języku aplikacji, reżyseria i obsada w alfabecie łacińskim, dokładna informacja o źródle.",
+        "uk": "TMDB у застосунку MovieSwipe: англійський опис, якщо немає опису мовою застосунку, режисер і актори латиницею, точний підпис про джерело.",
+        "zh-cn": "MovieSwipe 应用中的 TMDB：没有应用语言的简介时显示英文简介，导演和演员使用拉丁字母，来源说明更准确。"
+      },
       "1.8.0": {
         "en": "With a TMDB API key, the MovieSwipe app shows titles and descriptions in the language of the app; without one, cards show the original title.",
         "de": "Mit einem TMDB-API-Schlüssel zeigt die MovieSwipe-App Titel und Beschreibungen in der Sprache der App; ohne Schlüssel zeigen die Karten den Originaltitel.",
@@ -80,19 +93,6 @@
         "pl": "Aplikacja MovieSwipe znów ma swoją ikonę po dodaniu do ekranu głównego (iOS i Android).",
         "uk": "Застосунок MovieSwipe знову має іконку під час додавання на головний екран (iOS та Android).",
         "zh-cn": "MovieSwipe 应用添加到主屏幕时重新显示其图标（iOS 和 Android）。"
-      },
-      "1.5.0": {
-        "en": "The MovieSwipe app opens the card of a title in Lampa on a TV or player and adds it to the Lampa bookmarks of all devices.",
-        "de": "Die MovieSwipe-App öffnet die Karte eines Titels in Lampa auf einem TV oder Player und fügt ihn zu den Lampa-Lesezeichen aller Geräte hinzu.",
-        "ru": "Приложение MovieSwipe открывает карточку фильма в Lampa на ТВ или плеере и добавляет его в закладки Lampa на всех устройствах.",
-        "pt": "A app MovieSwipe abre o cartão de um título no Lampa numa TV ou leitor e adiciona-o aos marcadores do Lampa de todos os dispositivos.",
-        "nl": "De MovieSwipe-app opent de kaart van een titel in Lampa op een tv of speler en voegt hem toe aan de Lampa-bladwijzers van alle apparaten.",
-        "fr": "L’application MovieSwipe ouvre la fiche d’un titre dans Lampa sur une TV ou un lecteur et l’ajoute aux favoris Lampa de tous les appareils.",
-        "it": "L’app MovieSwipe apre la scheda di un titolo in Lampa su una TV o un lettore e lo aggiunge ai segnalibri Lampa di tutti i dispositivi.",
-        "es": "La app MovieSwipe abre la ficha de un título en Lampa en una TV o reproductor y lo añade a los marcadores de Lampa de todos los dispositivos.",
-        "pl": "Aplikacja MovieSwipe otwiera kartę tytułu w Lampa na telewizorze lub odtwarzaczu i dodaje go do zakładek Lampa na wszystkich urządzeniach.",
-        "uk": "Застосунок MovieSwipe відкриває картку фільму в Lampa на ТВ або плеєрі й додає його до закладок Lampa на всіх пристроях.",
-        "zh-cn": "MovieSwipe 应用可在电视或播放器上的 Lampa 中打开影片卡片，并将其添加到所有设备的 Lampa 书签。"
       }
     },
     "titleLang": {
