@@ -685,7 +685,7 @@
         },
         "_info": {
           "type": "staticText",
-          "text": "Get your API key at: https://api.kinopoisk.dev/",
+          "text": "Get your API key at: https://api.poiskkino.dev/documentation",
           "style": {
             "fontSize": "12px",
             "fontStyle": "italic",

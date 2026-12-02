@@ -89,7 +89,7 @@ describe('PoiskKino lookups', () => {
             type: 'movie',
         };
         const o = new PoiskkinoOnline(
-            { log: { debug() {} }, setTimeout: (fn, ms) => setTimeout(fn, ms) },
+            { log: { debug() {} }, delay: ms => new Promise(r => setTimeout(r, ms)) },
             {
                 apiKey: 'K',
                 dataDir: dir,

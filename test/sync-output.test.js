@@ -93,3 +93,46 @@ describe('sync script output', () => {
         assert.ok(manager.includes('process.execPath'));
     });
 });
+
+describe('automatic sync timing (AI pre-check)', () => {
+    it('keeps the sync interval within 1-168 hours whatever the settings say', () => {
+        assert.deepStrictEqual(
+            [undefined, '', 0, -5, 'x', 0.4, 1, 4, '12', 168, 169, 10000].map(SyncManager.intervalHours),
+            [24, 24, 24, 24, 24, 24, 1, 4, 12, 168, 168, 168],
+        );
+    });
+
+    it('the daily sync at a fixed time starts up to 15 minutes later, the same offset every day', () => {
+        const delays = [];
+        const adapter = {
+            log: { debug() {}, info() {}, warn() {}, error() {} },
+            setTimeout: (fn, ms) => {
+                delays.push(ms);
+                return { fn };
+            },
+        };
+        const manager = new SyncManager(adapter, { dataDir: '.' });
+        assert.ok(manager.scheduleOffsetMs >= 0 && manager.scheduleOffsetMs < 15 * 60 * 1000);
+        manager.startAutoSync({ syncScheduled: true, syncScheduledTime: '03:00' });
+        const base = manager.msUntilTime('03:00');
+        const expected =
+            base + manager.scheduleOffsetMs < 60 * 1000
+                ? base + manager.scheduleOffsetMs + 86400000
+                : base + manager.scheduleOffsetMs;
+        assert.ok(Math.abs(delays[0] - expected) < 1000, `${delays[0]} vs ${expected}`);
+    });
+
+    it('sync.reloadApp is a read-only indicator, not a button nothing handles', () => {
+        const io = require('../io-package.json');
+        const o = io.instanceObjects.find(x => x._id === 'sync.reloadApp');
+        assert.deepStrictEqual(
+            [o.common.role, o.common.read, o.common.write, o.common.type],
+            ['indicator', true, false, 'boolean'],
+        );
+        // every writable state of the instance is subscribed in main.js
+        const main = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+        for (const w of io.instanceObjects.filter(x => x.common && x.common.write)) {
+            assert.ok(main.includes(`subscribeStates('${w._id}')`), `${w._id} is writable but not subscribed`);
+        }
+    });
+});

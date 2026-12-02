@@ -1,5 +1,8 @@
 # Older Changelog
 
+### 1.7.0
+- (sadam6752-tech) Everything is translated: the MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default), the Lampa plugin the languages of Lampa, countries are stored as language-neutral codes (older databases are read as before), and the code and the messages of the sync are English
+
 ### 1.6.1
 - (sadam6752-tech) The backup token and the Lampa sync key are stored encrypted; values saved by earlier versions are encrypted once at the first start (the instance restarts once)
 - (sadam6752-tech) Sync: the API key reaches the sync script through stdin instead of the environment, the script runs with the Node.js of ioBroker, its messages are English, and with "Preserve sync progress" switched off it now syncs from the beginning instead of only deleting the progress

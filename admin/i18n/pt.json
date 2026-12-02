@@ -13,7 +13,7 @@
   "Year To": "Ano até",
   "Min Votes": "Mín. votos",
   "Min Rating": "Mín. avaliação",
-  "Get your API key at: https://api.kinopoisk.dev/": "Obtenha a sua chave API em: https://api.kinopoisk.dev/",
+  "Get your API key at: https://api.poiskkino.dev/documentation": "Obtenha a sua chave API em: https://api.poiskkino.dev/documentation",
   "label_useEuServer": "Servidor UE (espelho)",
   "help_useEuServer": "Usar o espelho UE https://eu-api.poiskkino.dev em vez de https://api.poiskkino.dev. Ative se o servidor principal não estiver acessível na sua localização.",
   "Synchronization": "Sincronização",

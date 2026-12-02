@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.9.0",
+    "version": "1.9.1",
     "news": {
+      "1.9.1": {
+        "en": "Review fixes: sync.reloadApp is a read-only indicator, the sync interval is bounded in code, the daily sync starts up to 15 minutes later per installation; shorter README",
+        "de": "Korrekturen aus dem Review: sync.reloadApp ist ein reiner Anzeigewert, das Sync-Intervall wird im Code begrenzt, die tägliche Synchronisation startet je Installation bis zu 15 Minuten später; kürzere README",
+        "ru": "Исправления по ревью: sync.reloadApp стал индикатором только для чтения, интервал синхронизации ограничен в коде, ежедневная синхронизация стартует до 15 минут позже в каждой установке; README короче",
+        "pt": "Correções da revisão: sync.reloadApp é um indicador só de leitura, o intervalo de sincronização é limitado no código, a sincronização diária começa até 15 minutos depois por instalação; README mais curto",
+        "nl": "Correcties uit de review: sync.reloadApp is een alleen-lezen indicator, het synchronisatie-interval wordt in de code begrensd, de dagelijkse synchronisatie start per installatie tot 15 minuten later; kortere README",
+        "fr": "Corrections de la revue : sync.reloadApp est un indicateur en lecture seule, l’intervalle de synchronisation est borné dans le code, la synchronisation quotidienne démarre jusqu’à 15 minutes plus tard selon l’installation ; README plus court",
+        "it": "Correzioni dalla revisione: sync.reloadApp è un indicatore di sola lettura, l’intervallo di sincronizzazione è limitato nel codice, la sincronizzazione giornaliera parte fino a 15 minuti dopo per installazione; README più corto",
+        "es": "Correcciones de la revisión: sync.reloadApp es un indicador de solo lectura, el intervalo de sincronización se limita en el código, la sincronización diaria empieza hasta 15 minutos después por instalación; README más corto",
+        "pl": "Poprawki z przeglądu: sync.reloadApp jest wskaźnikiem tylko do odczytu, interwał synchronizacji jest ograniczony w kodzie, codzienna synchronizacja startuje do 15 minut później w każdej instalacji; krótszy README",
+        "uk": "Виправлення за рев’ю: sync.reloadApp став індикатором лише для читання, інтервал синхронізації обмежено в коді, щоденна синхронізація стартує до 15 хвилин пізніше в кожній установці; README коротший",
+        "zh-cn": "审查修复：sync.reloadApp 改为只读指示器，同步间隔在代码中加以限制，每日同步在每个安装中最多延后 15 分钟启动；README 更简洁"
+      },
       "1.9.0": {
         "en": "TMDB as second data source with safe request limits, online mode and a database per language; further languages for the app and AI agents (argument language); the TMDB key is set in the adapter only, the app translates cards through it; app fixes",
         "de": "TMDB als zweite Datenquelle mit sicheren Anfragelimits, Online-Modus und einer Datenbank pro Sprache; weitere Sprachen für die App und KI-Agenten (Argument language); der TMDB-Schlüssel wird nur im Adapter eingetragen, die App übersetzt Karten darüber; Korrekturen der App",
@@ -80,19 +93,6 @@
         "pl": "Token kopii zapasowej i klucz synchronizacji Lampa są przechowywane w postaci zaszyfrowanej (instancja uruchomi się ponownie raz po aktualizacji). Komunikaty synchronizacji po angielsku, poprawka dla wyłączonego \"Preserve sync progress\", aktualizacje bezpieczeństwa zależności.",
         "uk": "Токен резервної копії та ключ синхронізації Lampa зберігаються зашифрованими (після оновлення екземпляр один раз перезапуститься). Повідомлення синхронізації англійською, виправлено роботу з вимкненим «Preserve sync progress», оновлення безпеки залежностей.",
         "zh-cn": "备份令牌和 Lampa 同步密钥以加密方式存储（更新后实例会重启一次）。同步消息改为英文，修复关闭“Preserve sync progress”时的问题，并更新依赖的安全补丁。"
-      },
-      "1.6.0": {
-        "en": "HTTPS for the MovieSwipe app: with \"Use HTTPS\" a second port (default 3443) serves it with a certificate of ioBroker; HTTP stays for the Lampa plugin.",
-        "de": "HTTPS für die MovieSwipe-App: Mit \"HTTPS verwenden\" liefert ein zweiter Port (Standard 3443) sie mit einem Zertifikat von ioBroker aus; HTTP bleibt für das Lampa-Plugin.",
-        "ru": "HTTPS для приложения MovieSwipe: с «Использовать HTTPS» второй порт (по умолчанию 3443) отдаёт его с сертификатом ioBroker; HTTP остаётся для плагина Lampa.",
-        "pt": "HTTPS para a app MovieSwipe: com \"Usar HTTPS\" uma segunda porta (padrão 3443) serve-a com um certificado do ioBroker; o HTTP mantém-se para o plugin Lampa.",
-        "nl": "HTTPS voor de MovieSwipe-app: met \"HTTPS gebruiken\" levert een tweede poort (standaard 3443) haar met een certificaat van ioBroker; HTTP blijft voor de Lampa-plug-in.",
-        "fr": "HTTPS pour l’application MovieSwipe : avec « Utiliser HTTPS », un second port (3443 par défaut) la sert avec un certificat d’ioBroker ; HTTP reste pour le plugin Lampa.",
-        "it": "HTTPS per l’app MovieSwipe: con \"Usa HTTPS\" una seconda porta (predefinita 3443) la serve con un certificato di ioBroker; HTTP resta per il plugin Lampa.",
-        "es": "HTTPS para la app MovieSwipe: con \"Usar HTTPS\" un segundo puerto (por defecto 3443) la sirve con un certificado de ioBroker; HTTP se mantiene para el plugin de Lampa.",
-        "pl": "HTTPS dla aplikacji MovieSwipe: z opcją \"Używaj HTTPS\" drugi port (domyślnie 3443) serwuje ją z certyfikatem ioBroker; HTTP zostaje dla wtyczki Lampa.",
-        "uk": "HTTPS для застосунку MovieSwipe: з «Використовувати HTTPS» другий порт (типово 3443) віддає його із сертифікатом ioBroker; HTTP лишається для плагіна Lampa.",
-        "zh-cn": "MovieSwipe 应用支持 HTTPS：启用“使用 HTTPS”后，第二个端口（默认 3443）使用 ioBroker 证书提供应用；HTTP 保留给 Lampa 插件。"
       }
     },
     "titleLang": {
@@ -617,23 +617,36 @@
       "_id": "sync.reloadApp",
       "type": "state",
       "common": {
-        "role": "button",
+        "role": "indicator",
         "name": {
-          "en": "Reload app cache",
-          "de": "App-Cache neu laden",
-          "ru": "Перезагрузить кеш приложения",
-          "pt": "Recarregar a cache da app",
-          "nl": "App-cache opnieuw laden",
-          "fr": "Recharger le cache de l'application",
-          "it": "Ricarica la cache dell'app",
-          "es": "Recargar la caché de la app",
-          "pl": "Przeładuj pamięć podręczną aplikacji",
-          "uk": "Перезавантажити кеш застосунку",
-          "zh-cn": "重新加载应用缓存"
+          "en": "New database for the app",
+          "de": "Neue Datenbank für die App",
+          "ru": "Новая база для приложения",
+          "pt": "Nova base de dados para a app",
+          "nl": "Nieuwe database voor de app",
+          "fr": "Nouvelle base de données pour l’application",
+          "it": "Nuovo database per l’app",
+          "es": "Nueva base de datos para la app",
+          "pl": "Nowa baza danych dla aplikacji",
+          "uk": "Нова база для застосунку",
+          "zh-cn": "应用的新数据库"
+        },
+        "desc": {
+          "en": "true after a sync: the app loads the new database with \"Update catalog\"",
+          "de": "true nach einer Synchronisation: die App lädt die neue Datenbank mit „Katalog aktualisieren“",
+          "ru": "true после синхронизации: приложение загружает новую базу кнопкой «Обновить каталог»",
+          "pt": "true após uma sincronização: a app carrega a nova base com \"Atualizar catálogo\"",
+          "nl": "true na een synchronisatie: de app laadt de nieuwe database met \"Catalogus bijwerken\"",
+          "fr": "true après une synchronisation : l’application charge la nouvelle base avec « Mettre à jour le catalogue »",
+          "it": "true dopo una sincronizzazione: l’app carica il nuovo database con \"Aggiorna catalogo\"",
+          "es": "true tras una sincronización: la app carga la nueva base con \"Actualizar catálogo\"",
+          "pl": "true po synchronizacji: aplikacja wczytuje nową bazę przyciskiem „Aktualizuj katalog”",
+          "uk": "true після синхронізації: застосунок завантажує нову базу кнопкою «Оновити каталог»",
+          "zh-cn": "同步后为 true：应用通过“更新片库”加载新数据库"
         },
         "type": "boolean",
-        "read": false,
-        "write": true,
+        "read": true,
+        "write": false,
         "def": false
       },
       "native": {}

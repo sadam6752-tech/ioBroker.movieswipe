@@ -28,7 +28,7 @@ This adapter integrates the MovieSwipe Progressive Web Application (PWA) into io
 - Mood-based movie recommendations
 - Advanced filtering (genres, countries, content types, ratings)
 - Favorites management
-- Multi-language support (Russian, English, German)
+- Multi-language support (11 languages)
 - Dark theme optimized
 - Offline-capable PWA
 
@@ -69,10 +69,10 @@ This adapter integrates the MovieSwipe Progressive Web Application (PWA) into io
 | **Use HTTPS** | The web app also answers over HTTPS on its own port (see below) | off |
 | **HTTPS port** | Port of the web app over HTTPS; must differ from the HTTP port | 3443 |
 | **Backup access token** | Optional token required by `/backup.html` and `/api/db/*` (download/upload of the database). Empty = unprotected, so set it if the server is reachable from untrusted networks | empty |
-| **API Keys** | Kinopoisk API keys (one or more) | [] |
-| **Min Rating** | Minimum movie rating (0-10) | 5.0 |
-| **Min Votes** | Minimum number of votes | 500 |
-| **Year Range** | Start and end year for movies | 2020-2026 |
+| **Data source** | PoiskKino or TMDB (see Data sources) | PoiskKino |
+| **TMDB API key** | Key (v3) of themoviedb.org (see API Keys) | empty |
+| **API Keys** | PoiskKino API keys (one or more), each with its own start and end year, minimum votes and minimum rating | year from 2020, 1000 votes, rating 5 |
+| **TMDB filters** | Start and end year, minimum votes, minimum rating, series | from 2006, 300 votes, rating 6, series on |
 
 ### HTTPS
 
@@ -109,14 +109,9 @@ Set the `sync.start` state to `true` in the Objects tab to start synchronization
 
 ### Updating the Application After Sync
 
-After synchronization completes:
-
-1. The `sync.reloadApp` state will be set to `true`
-2. Open the MovieSwipe application in your browser
-3. Press **F5** (or Ctrl+R) to refresh and clear the cache
-4. Click "Update Catalog" button to reload movies from the database
-
-**Important:** The application caches data in IndexedDB. You must refresh the page to see newly synchronized movies.
+After a synchronization `sync.reloadApp` is `true`. In the app, **Settings → Update catalog** loads the new
+database. When the language of the app changes, the app loads the database of that language by itself (TMDB with
+further languages).
 
 ### Monitoring Progress
 
@@ -182,76 +177,29 @@ The MovieSwipe app speaks the eleven languages of ioBroker (the language of the 
 
 ### Lampa on the TV
 
-The agent can open the card of a suggested title in [Lampa](https://github.com/yumata/lampa-source) on an Android TV,
-a Dune HD player or any other device that runs it, so the user only has to press play. No Lampac server is needed:
+The agent can open the card of a suggested title in [Lampa](https://github.com/yumata/lampa-source) on an Android TV, a Dune HD player or any other device that runs it, so the user only has to press play. No Lampac server is needed:
 
-1. In Lampa open **Settings → Extensions → Add plugin** and enter `http://<ioBroker address>:<port>/lampa.js` (the
-   address of the MovieSwipe web server, see `server.url`).
-2. Restart Lampa. Under **Settings → MovieSwipe** give the device a name, for example `Living room TV` or `Dune`.
+1. In Lampa open Settings → Extensions → Add plugin and enter `http://<ioBroker address>:<port>/lampa.js` (the address of the MovieSwipe web server, see `server.url`).
+2. Restart Lampa. Under Settings → MovieSwipe give the device a name, for example `Living room TV` or `Dune`.
 3. Ask the agent for a movie and say "open it in Lampa".
 
-The plugin keeps a request to the adapter open and receives the command at once. Lampa finds the title on TMDB by
-its original title and year (MovieSwipe uses Kinopoisk ids) and opens its card; without an exact match it shows its
-search for the title. The device must have Lampa open: a TV in standby or Lampa in the background does not answer.
-
-**From the MovieSwipe app.** The card of a title in the MovieSwipe app has the button **Open in Lampa** while a Lampa
-device is online; with several devices the app asks which one. Titles loaded from TMDB carry their TMDB id, so Lampa
-opens exactly that title. With Lampa sync of bookmarks switched on, the button **Lampa bookmark** adds the title to the
-Lampa bookmarks of all devices (or removes it); without a Lampa open, the bookmark waits as described under Lampa sync.
-Only pages of the MovieSwipe web server itself may send these requests.
+In the MovieSwipe app the card of a title has the buttons **Open in Lampa** and **Lampa bookmark** while a Lampa device is online.
 
 ### Lampa sync
 
-The same plugin keeps the Lampa data of all devices of the household the same, without a CUB account: watch progress
-(time codes), bookmarks with history and marks, the "watched" marks of online sources and torrents, and the search
-history. The copy lives in the file storage of ioBroker (`movieswipe.0.storage/lampa-sync.json`, next to the agent history), so backups take it along.
+The same plugin keeps watch progress, bookmarks and marks, the watched marks of online sources and torrents and the search history the same on all Lampa devices, without a CUB account. The copy lives in the file storage of ioBroker (`movieswipe.0.storage/lampa-sync.json`, next to the agent history), so backups take it along.
 
-1. In the adapter settings, tab **Lampa sync**: switch it on, set a **sync key** (one for all devices), choose what is
-   synced and save.
-2. On each device add the plugin as `http://<ioBroker address>:<port>/lampa.js?key=<sync key>`, or keep the plugin
-   address you already have and enter the key under **Settings → MovieSwipe → Sync key**.
-3. Under **Settings → MovieSwipe** each device can choose per group: send and receive, only send, only receive, or
-   off. For example a children's TV that receives bookmarks but keeps its search history to itself.
+1. In the adapter settings, tab Lampa sync: switch it on, set a sync key (one for all devices), choose what is synced and save.
+2. On each device add the plugin as `http://<ioBroker address>:<port>/lampa.js?key=<sync key>`, or keep the plugin address you already have and enter the key under Settings → MovieSwipe → Sync key.
+3. Under Settings → MovieSwipe each device can choose per group: send and receive, only send, only receive, or off. For example a children's TV that receives bookmarks but keeps its search history to itself.
 
-A device sends what changed a few seconds after the change and gets the changes of the other devices at once while
-Lampa is open (through the request the plugin keeps open), otherwise when Lampa starts and every ten minutes.
+A device sends what changed a few seconds after the change and gets the changes of the other devices at once while Lampa is open (through the request the plugin keeps open), otherwise when Lampa starts and every ten minutes.
 
-How changes are merged:
-
-- **Time codes:** per file the newer time code wins (Lampa stamps each one with the time of the change).
-- **Bookmarks, watched marks, search history:** additions and removals are passed on; when two devices changed the same
-  entry, the later change wins. Changes made while a device was offline are sent when it is back, so two devices that
-  changed different things offline both keep their changes.
-- **A new device** merges its data with the copy: nothing is lost, but an entry another device has removed before stays
-  removed.
-- Removals are remembered for 180 days; a device that stays offline longer may bring an old entry back.
-
-The tab **Lampa sync** shows the devices with their last sync and their settings. **Reset sync copy** starts over:
-with a device chosen, its data replaces the copy and then the data of the other devices (they keep their data until
-that device has synced); with **All devices** the copy is built again from the data of every device. The state
-`lampa.syncReset` does the same (write the device name or `all`).
-
-**Bookmarks from the AI agent.** `addBookmark` writes into the same copy, so the bookmark shows on every device. The
-copy only knows the Lampa cards (TMDB) of titles some device has bookmarked before; for a new title a device with
-Lampa open looks it up on TMDB, the way `openInLampa` does, and the agent gets the answer within a few seconds. When
-no Lampa is open, the bookmark waits (answer `queued`, `bookmarks` lists it as `pending`) and is added when a device
-opens Lampa.
-
-When a device is signed in to CUB, Lampa syncs its bookmarks and time codes through CUB; the plugin then leaves these
-two groups alone on that device and syncs only the rest. The settings of Lampa are not synced.
-
-**Plugins** (off by default, switch on "Plugins" in the tab): a plugin added on one device is offered to the others.
-
-- It arrives **switched off**. When Lampa is open (and no video plays), the device asks "New plugin from <device>: …
-  — switch it on?" in the language of Lampa; **Switch on** switches it on and loads it at once, **Not now** leaves it off (it can be switched on
-  later under Settings → Extensions).
-- Only additions travel: a plugin removed or switched off on one device stays as it is on the others, and the sync never
-  changes the status of a plugin a device already has.
-- Plugins Lampa refuses (its built-in list and `plugins_blacklist` of CUB) are neither sent nor taken.
-- The MovieSwipe plugin itself is never synced, and a `key` parameter is removed from every address, so no key travels
-  to other devices.
-- The tab lists the plugins of the copy and the device each came from. **Remove from the copy** stops offering one to
-  other devices; devices that have it keep it.
+- **Merging:** the later change wins; changes made offline are sent when the device is back; removals are remembered for 180 days.
+- **Reset sync copy** in the tab, or the state `lampa.syncReset` (a device name or `all`), builds the copy again.
+- **AI agent:** `addBookmark` reaches every device; without an open Lampa the bookmark waits (`queued`).
+- **Plugins** (off by default): a plugin added on one device is offered to the others and stays off until confirmed there; the MovieSwipe plugin and its key never travel.
+- A device signed in to CUB keeps its bookmarks and time codes in CUB; the settings of Lampa are not synced.
 
 ## States
 
@@ -274,6 +222,7 @@ two groups alone on that device and syncs only the rest. The settings of Lampa a
 | `sync.requestsRemaining` | number | R | API requests remaining today |
 | `sync.lastSync` | string | R | Last sync timestamp (ISO 8601) |
 | `sync.error` | string | R | Error message (if any) |
+| `sync.reloadApp` | boolean | R | `true` after a sync: the app loads the new database with **Update catalog** |
 
 ### server.*
 | State | Type | Description |
@@ -292,9 +241,8 @@ two groups alone on that device and syncs only the rest. The settings of Lampa a
 
 ## API Keys
 
-Get your Kinopoisk API key at https://api.kinopoisk.dev/ and add it to the adapter configuration.
-
-Free tier provides 200 requests per day per key. You can add multiple keys for extended limits.
+- **PoiskKino** (source PoiskKino): get a key at https://api.poiskkino.dev/documentation and add it in the settings. The free tier allows 200 requests per day per key; several keys are used in turn.
+- **TMDB**: create a free account at [themoviedb.org](https://www.themoviedb.org/), request an API key under *Settings → API* and enter the **API key (v3)**, not the read access token. It is needed for the source TMDB and optional with PoiskKino: then the app shows titles and descriptions in the language of the user and AI agents also look in TMDB for titles the database does not have. The key is set in the adapter only; the app needs no key of its own.
 
 ## Troubleshooting
 
@@ -316,6 +264,10 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ## Changelog
 
+### 1.9.1
+- (sadam6752-tech) Review fixes: `sync.reloadApp` is a read-only indicator (it was a writable button nothing handled); the sync interval is kept within 1-168 hours in the code; the daily sync at a fixed time starts up to 15 minutes later per installation, so not every installation asks TMDB or PoiskKino in the same minute; waits use the delay of the adapter
+- (sadam6752-tech) README: shorter Lampa sections, the app languages, how the app loads a new database, and the API keys of both sources; the PoiskKino key address in the settings and README is https://api.poiskkino.dev/documentation
+
 ### 1.9.0
 - (sadam6752-tech) TMDB as a second data source, chosen in the settings: the movie database in the language of ioBroker or a chosen one, with a sync that keeps far below the TMDB rate limit and stops at a budget per run and per day; a run stopped by a budget says so in the log and in `sync.currentStep`
 - (sadam6752-tech) TMDB: a database per language (a language chosen again brings its database back; "Delete the database when the language changes" removes the others) and further languages: the same titles in more languages, the app shows the database of its language
@@ -333,9 +285,6 @@ Free tier provides 200 requests per day per key. You can add multiple keys for e
 
 ### 1.7.1
 - (sadam6752-tech) Code documentation: lint with @iobroker/eslint-config runs without a single warning (types and parameters of every function described)
-
-### 1.7.0
-- (sadam6752-tech) Everything is translated: the MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default), the Lampa plugin the languages of Lampa, countries are stored as language-neutral codes (older databases are read as before), and the code and the messages of the sync are English
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

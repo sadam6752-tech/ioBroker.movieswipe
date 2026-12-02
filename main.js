@@ -11,6 +11,7 @@ const { findLanAddress } = require('./lib/net-utils');
 const { MovieSearch } = require('./lib/movie-search');
 const { TmdbOnline } = require('./lib/tmdb-online');
 const { tmdbLanguage } = require('./scripts/tmdb-sync.cjs');
+const ioPackage = require('./io-package.json');
 const { LanguageSearch, languageKey } = require('./lib/language-search');
 const { TmdbLocalize } = require('./lib/tmdb-localize');
 const { PoiskkinoOnline } = require('./lib/poiskkino-online');
@@ -241,6 +242,17 @@ class MovieSwipe extends utils.Adapter {
         this.subscribeStates('sync.start');
         this.subscribeStates('sync.stop');
         this.subscribeStates('lampa.syncReset');
+
+        // up to 1.9.0 sync.reloadApp was a writable button that nothing handled; it is a read-only indicator now
+        // (an update keeps the old object of an existing instance, so it is brought in line here)
+        try {
+            const reloadApp = ioPackage.instanceObjects.find(o => o._id === 'sync.reloadApp');
+            if (reloadApp) {
+                await this.extendObjectAsync('sync.reloadApp', { common: reloadApp.common });
+            }
+        } catch (error) {
+            this.log.debug(`sync.reloadApp not updated: ${error.message}`);
+        }
 
         // Automatic sync when it is switched on
         if (this.config.autoSync && this.syncManager && !this.tmdbOnline) {
@@ -629,7 +641,7 @@ class MovieSwipe extends utils.Adapter {
                 const configWithKeys = { ...this.config, apiKeys: validKeys };
 
                 // Find a key that is not on cooldown
-                const syncIntervalHours = this.config.syncInterval || 24;
+                const syncIntervalHours = SyncManager.intervalHours(this.config.syncInterval);
                 const availableKey = this.syncManager.findAvailableApiKey(validKeys, syncIntervalHours);
 
                 if (!availableKey) {

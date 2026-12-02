@@ -13,7 +13,7 @@
   "Year To": "年份至",
   "Min Votes": "最少投票数",
   "Min Rating": "最低评分",
-  "Get your API key at: https://api.kinopoisk.dev/": "在此获取 API 密钥：https://api.kinopoisk.dev/",
+  "Get your API key at: https://api.poiskkino.dev/documentation": "在此获取 API 密钥：https://api.poiskkino.dev/documentation",
   "label_useEuServer": "欧盟服务器（镜像）",
   "help_useEuServer": "使用欧盟镜像 https://eu-api.poiskkino.dev 替代 https://api.poiskkino.dev。若主服务器在您所在位置无法访问，请启用。",
   "Synchronization": "同步",

@@ -13,7 +13,7 @@
   "Year To": "Год до",
   "Min Votes": "Мин. голосов",
   "Min Rating": "Мин. рейтинг",
-  "Get your API key at: https://api.kinopoisk.dev/": "Получите ваш API ключ на: https://api.kinopoisk.dev/",
+  "Get your API key at: https://api.poiskkino.dev/documentation": "Получите ваш API ключ на: https://api.poiskkino.dev/documentation",
   "label_useEuServer": "EU-сервер (зеркало)",
   "help_useEuServer": "Использовать EU-зеркало https://eu-api.poiskkino.dev вместо https://api.poiskkino.dev. Включите, если основной сервер недоступен из вашего региона.",
   "Synchronization": "Синхронизация",

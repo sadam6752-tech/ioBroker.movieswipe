@@ -13,7 +13,7 @@
   "Year To": "Rok do",
   "Min Votes": "Min. głosów",
   "Min Rating": "Min. ocena",
-  "Get your API key at: https://api.kinopoisk.dev/": "Uzyskaj klucz API na: https://api.kinopoisk.dev/",
+  "Get your API key at: https://api.poiskkino.dev/documentation": "Uzyskaj klucz API na: https://api.poiskkino.dev/documentation",
   "label_useEuServer": "Serwer UE (lustro)",
   "help_useEuServer": "Użyj lustra UE https://eu-api.poiskkino.dev zamiast https://api.poiskkino.dev. Włącz, jeśli główny serwer jest niedostępny z Twojej lokalizacji.",
   "Synchronization": "Synchronizacja",

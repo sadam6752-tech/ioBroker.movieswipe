@@ -62,7 +62,7 @@ function fakeTmdb() {
 function online(tmdb, dir, extra = {}) {
     let t = 0;
     return new TmdbOnline(
-        { log: { debug() {}, warn() {} }, setTimeout: (fn, ms) => setTimeout(fn, ms) },
+        { log: { debug() {}, warn() {} }, delay: ms => new Promise(r => setTimeout(r, ms)) },
         {
             apiKey: 'k',
             language: 'de',
