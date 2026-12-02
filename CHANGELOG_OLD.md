@@ -1,5 +1,8 @@
 # Older Changelog
 
+### 1.7.1
+- (sadam6752-tech) Code documentation: lint with @iobroker/eslint-config runs without a single warning (types and parameters of every function described)
+
 ### 1.7.0
 - (sadam6752-tech) Everything is translated: the MovieSwipe app speaks the eleven languages of ioBroker (the language of the browser by default), the Lampa plugin the languages of Lampa, countries are stored as language-neutral codes (older databases are read as before), and the code and the messages of the sync are English
 

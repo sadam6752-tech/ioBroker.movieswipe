@@ -264,6 +264,9 @@ A device sends what changed a few seconds after the change and gets the changes 
 
 ## Changelog
 
+### 1.9.2
+- (sadam6752-tech) MovieSwipe app: the card of a TMDB title no longer loads its details from TMDB again and again with a key saved in the browser (a title without director and cast, or a failed request, repeated the request several times per second while the card was open)
+
 ### 1.9.1
 - (sadam6752-tech) Review fixes: `sync.reloadApp` is a read-only indicator (it was a writable button nothing handled); the sync interval is kept within 1-168 hours in the code; the daily sync at a fixed time starts up to 15 minutes later per installation, so not every installation asks TMDB or PoiskKino in the same minute; waits use the delay of the adapter
 - (sadam6752-tech) README: shorter Lampa sections, the app languages, how the app loads a new database, and the API keys of both sources; the PoiskKino key address in the settings and README is https://api.poiskkino.dev/documentation
@@ -282,9 +285,6 @@ A device sends what changed a few seconds after the change and gets the changes 
 
 ### 1.8.0
 - (sadam6752-tech) Titles and descriptions in the language of the user: with a TMDB API key in the settings of the MovieSwipe app, the card of a movie shows its title and description from TMDB in the app language (cached in the browser); without a key the cards show the original title and a hint. The movie database itself stays Russian (Kinopoisk)
-
-### 1.7.1
-- (sadam6752-tech) Code documentation: lint with @iobroker/eslint-config runs without a single warning (types and parameters of every function described)
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

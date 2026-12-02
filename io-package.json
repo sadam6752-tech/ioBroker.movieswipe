@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.9.1",
+    "version": "1.9.2",
     "news": {
+      "1.9.2": {
+        "en": "MovieSwipe app: an open card of a TMDB title no longer repeats requests to TMDB with a key saved in the browser",
+        "de": "MovieSwipe-App: Eine geöffnete Karte eines TMDB-Titels wiederholt keine Anfragen an TMDB mehr mit einem im Browser gespeicherten Schlüssel",
+        "ru": "Приложение MovieSwipe: открытая карточка фильма из TMDB больше не повторяет запросы к TMDB по ключу, сохранённому в браузере",
+        "pt": "App MovieSwipe: um cartão aberto de um título TMDB já não repete pedidos ao TMDB com uma chave guardada no navegador",
+        "nl": "MovieSwipe-app: een geopende kaart van een TMDB-titel herhaalt geen verzoeken aan TMDB meer met een in de browser opgeslagen sleutel",
+        "fr": "Application MovieSwipe : une fiche ouverte d’un titre TMDB ne répète plus les requêtes à TMDB avec une clé enregistrée dans le navigateur",
+        "it": "App MovieSwipe: una scheda aperta di un titolo TMDB non ripete più le richieste a TMDB con una chiave salvata nel browser",
+        "es": "App MovieSwipe: una ficha abierta de un título de TMDB ya no repite solicitudes a TMDB con una clave guardada en el navegador",
+        "pl": "Aplikacja MovieSwipe: otwarta karta tytułu z TMDB nie powtarza już zapytań do TMDB z kluczem zapisanym w przeglądarce",
+        "uk": "Застосунок MovieSwipe: відкрита картка фільму з TMDB більше не повторює запити до TMDB за ключем, збереженим у браузері",
+        "zh-cn": "MovieSwipe 应用：打开的 TMDB 影片卡片不再使用浏览器中保存的密钥反复请求 TMDB"
+      },
       "1.9.1": {
         "en": "Review fixes: sync.reloadApp is a read-only indicator, the sync interval is bounded in code, the daily sync starts up to 15 minutes later per installation; shorter README",
         "de": "Korrekturen aus dem Review: sync.reloadApp ist ein reiner Anzeigewert, das Sync-Intervall wird im Code begrenzt, die tägliche Synchronisation startet je Installation bis zu 15 Minuten später; kürzere README",
@@ -80,19 +93,6 @@
         "pl": "Aplikacja MovieSwipe mówi w jedenastu językach ioBroker, wtyczka Lampa w językach Lampa; kraje są zapisywane jako neutralne kody.",
         "uk": "Застосунок MovieSwipe розмовляє одинадцятьма мовами ioBroker, плагін Lampa — мовами Lampa; країни зберігаються як незалежні від мови коди.",
         "zh-cn": "MovieSwipe 应用支持 ioBroker 的十一种语言，Lampa 插件支持 Lampa 的语言；国家以与语言无关的代码保存。"
-      },
-      "1.6.1": {
-        "en": "The backup token and the Lampa sync key are stored encrypted (the instance restarts once after the update). Sync messages in English, a fix for \"Preserve sync progress\" switched off, security updates of dependencies.",
-        "de": "Backup-Token und Lampa-Synchronisationsschlüssel werden verschlüsselt gespeichert (die Instanz startet nach dem Update einmal neu). Synchronisationsmeldungen auf Englisch, Korrektur für ausgeschaltetes \"Preserve sync progress\", Sicherheitsupdates der Abhängigkeiten.",
-        "ru": "Токен бэкапа и ключ синхронизации Lampa хранятся зашифрованными (после обновления экземпляр один раз перезапустится). Сообщения синхронизации на английском, исправлена работа с выключенным «Preserve sync progress», обновления безопасности зависимостей.",
-        "pt": "O token da cópia de segurança e a chave de sincronização do Lampa são guardados cifrados (a instância reinicia uma vez após a atualização). Mensagens de sincronização em inglês, correção para \"Preserve sync progress\" desligado, atualizações de segurança das dependências.",
-        "nl": "Het back-uptoken en de Lampa-synchronisatiesleutel worden versleuteld opgeslagen (de instantie herstart na de update één keer). Synchronisatiemeldingen in het Engels, correctie voor uitgeschakelde \"Preserve sync progress\", beveiligingsupdates van afhankelijkheden.",
-        "fr": "Le jeton de sauvegarde et la clé de synchronisation Lampa sont stockés chiffrés (l’instance redémarre une fois après la mise à jour). Messages de synchronisation en anglais, correction pour « Preserve sync progress » désactivé, mises à jour de sécurité des dépendances.",
-        "it": "Il token di backup e la chiave di sincronizzazione Lampa sono salvati cifrati (l’istanza si riavvia una volta dopo l’aggiornamento). Messaggi di sincronizzazione in inglese, correzione per \"Preserve sync progress\" disattivato, aggiornamenti di sicurezza delle dipendenze.",
-        "es": "El token de copia de seguridad y la clave de sincronización de Lampa se guardan cifrados (la instancia se reinicia una vez tras la actualización). Mensajes de sincronización en inglés, corrección para \"Preserve sync progress\" desactivado, actualizaciones de seguridad de dependencias.",
-        "pl": "Token kopii zapasowej i klucz synchronizacji Lampa są przechowywane w postaci zaszyfrowanej (instancja uruchomi się ponownie raz po aktualizacji). Komunikaty synchronizacji po angielsku, poprawka dla wyłączonego \"Preserve sync progress\", aktualizacje bezpieczeństwa zależności.",
-        "uk": "Токен резервної копії та ключ синхронізації Lampa зберігаються зашифрованими (після оновлення екземпляр один раз перезапуститься). Повідомлення синхронізації англійською, виправлено роботу з вимкненим «Preserve sync progress», оновлення безпеки залежностей.",
-        "zh-cn": "备份令牌和 Lampa 同步密钥以加密方式存储（更新后实例会重启一次）。同步消息改为英文，修复关闭“Preserve sync progress”时的问题，并更新依赖的安全补丁。"
       }
     },
     "titleLang": {
