@@ -64,6 +64,21 @@ describe('search over two sources', () => {
         assert.strictEqual(tmdb.calls.length, 0);
     });
 
+    it('titles like a title of the other source come from that source', async () => {
+        const similar = {
+            run: async (op, args, exclude) => ({ of: { id: args.id }, movies: [{ id: 'tmdb-8' }], exclude }),
+            stop() {},
+        };
+        const s = new CombinedSearch(local, [{ name: 'TMDB', ids: /^tmdb-/, search: similar }], /^kp-/);
+        assert.deepStrictEqual(await s.run('similar', { id: 'tmdb-7' }, ['x']), {
+            of: { id: 'tmdb-7' },
+            movies: [{ id: 'tmdb-8', source: 'TMDB' }],
+            exclude: ['x'],
+            source: 'TMDB',
+        });
+        assert.deepStrictEqual(await s.run('similar', { id: 'kp-1' }), { source: 'local' });
+    });
+
     it('a failing second source does not break the search', async () => {
         const broken = { run: async () => Promise.reject(new Error('offline')), stop() {} };
         const s = new CombinedSearch(local, [{ name: 'TMDB', ids: /^tmdb-/, search: broken }], /^kp-/);
