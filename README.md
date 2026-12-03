@@ -332,6 +332,7 @@ A device sends what changed a few seconds after the change and gets the changes 
 
 ### **WORK IN PROGRESS**
 - (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
+- (sadam6752-tech) Development dependencies: @iobroker/dev-server removed (not used; it brought most of the reported vulnerabilities), the others updated within their ranges
 
 ### 1.11.0
 - (sadam6752-tech) PoiskKino: the sync script makes no more requests than the key has left today; before, with "Max requests per run" it went on past the daily limit, and the refusal of the API was taken for the page limit of the demo plan (a wrong warning "Raise minVotes"). A refusal before the 10th page of a query now counts as the daily limit of the key, and the log shows the answer of the API
