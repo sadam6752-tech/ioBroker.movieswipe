@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.11.0",
+        "version": "1.11.1",
         "news": {
+            "1.11.1": {
+                "en": "Weekly digest in sections Movies, Series, Cartoons and Anime, with settings for the sections, the genres, the days and the titles per section; Telegram gets each title as a poster with a button \"Open in Lampa\"; the messenger and youtube-remote are chosen from the installed instances; agent command similar works for titles of the second database; newTitles takes types and genres",
+                "de": "Wöchentliche Übersicht in den Abschnitten Filme, Serien, Zeichentrick und Anime, mit Einstellungen für Abschnitte, Genres, Tage und Titel pro Abschnitt; Telegram erhält jeden Titel als Poster mit einer Schaltfläche „In Lampa öffnen“; Messenger und youtube-remote werden aus den installierten Instanzen gewählt; der Agentenbefehl similar funktioniert für Titel der zweiten Datenbank; newTitles nimmt types und genres",
+                "ru": "Еженедельная подборка по разделам «Фильмы», «Сериалы», «Мультфильмы» и «Аниме» с настройками разделов, жанров, дней и числа фильмов в разделе; в Telegram каждый фильм приходит постером с кнопкой «Открыть в Lampa»; мессенджер и youtube-remote выбираются из установленных инстанций; команда агента similar работает для фильмов второй базы; newTitles принимает types и genres",
+                "pt": "Resumo semanal nas secções Filmes, Séries, Desenhos animados e Anime, com definições para as secções, os géneros, os dias e os títulos por secção; o Telegram recebe cada título como póster com um botão \"Abrir no Lampa\"; o mensageiro e o youtube-remote são escolhidos entre as instâncias instaladas; o comando de agente similar funciona para títulos da segunda base de dados; newTitles aceita types e genres",
+                "nl": "Wekelijks overzicht in de secties Films, Series, Tekenfilms en Anime, met instellingen voor de secties, de genres, de dagen en de titels per sectie; Telegram krijgt elke titel als poster met een knop \"Openen in Lampa\"; de messenger en youtube-remote worden gekozen uit de geïnstalleerde instanties; agentcommando similar werkt voor titels van de tweede database; newTitles accepteert types en genres",
+                "fr": "Résumé hebdomadaire en sections Films, Séries, Dessins animés et Anime, avec des réglages pour les sections, les genres, les jours et les titres par section ; Telegram reçoit chaque titre en affiche avec un bouton « Ouvrir dans Lampa » ; la messagerie et youtube-remote se choisissent parmi les instances installées ; la commande d’agent similar fonctionne pour les titres de la seconde base ; newTitles accepte types et genres",
+                "it": "Riepilogo settimanale nelle sezioni Film, Serie, Cartoni animati e Anime, con impostazioni per sezioni, generi, giorni e titoli per sezione; Telegram riceve ogni titolo come locandina con un pulsante \"Apri in Lampa\"; messenger e youtube-remote si scelgono tra le istanze installate; il comando agente similar funziona per i titoli del secondo database; newTitles accetta types e genres",
+                "es": "Resumen semanal en secciones Películas, Series, Dibujos animados y Anime, con ajustes para las secciones, los géneros, los días y los títulos por sección; Telegram recibe cada título como póster con un botón \"Abrir en Lampa\"; la mensajería y youtube-remote se eligen entre las instancias instaladas; el comando de agente similar funciona para títulos de la segunda base de datos; newTitles acepta types y genres",
+                "pl": "Cotygodniowe zestawienie w sekcjach Filmy, Seriale, Kreskówki i Anime, z ustawieniami sekcji, gatunków, dni i liczby tytułów w sekcji; Telegram dostaje każdy tytuł jako plakat z przyciskiem „Otwórz w Lampa”; komunikator i youtube-remote wybiera się z zainstalowanych instancji; polecenie agenta similar działa dla tytułów drugiej bazy; newTitles przyjmuje types i genres",
+                "uk": "Щотижнева добірка за розділами «Фільми», «Серіали», «Мультфільми» та «Аніме» з налаштуваннями розділів, жанрів, днів і кількості фільмів у розділі; у Telegram кожен фільм приходить постером з кнопкою «Відкрити в Lampa»; месенджер і youtube-remote вибираються зі встановлених інстанцій; команда агента similar працює для фільмів другої бази; newTitles приймає types і genres",
+                "zh-cn": "每周摘要分为电影、剧集、动画和日本动画几个分区，可设置分区、类型、天数和每个分区的片子数；Telegram 中每部片子以海报形式发送，并带有“在 Lampa 中打开”按钮；消息服务和 youtube-remote 可从已安装的实例中选择；代理命令 similar 支持第二个数据库的片子；newTitles 支持 types 和 genres"
+            },
             "1.11.0": {
                 "en": "Lampa player: states show what each Lampa device plays, a movie played to 90 % is marked watched; Household: swipes with a name, a title two people liked is a match (app, states, messenger); trailers on the phone, in Lampa or on a TV through ioBroker.youtube-remote; where to watch (streaming, rent, buy); weekly digest of new titles; agent commands nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino no longer goes past the daily limit of a key",
                 "de": "Lampa-Player: Datenpunkte zeigen, was jedes Lampa-Gerät abspielt, ein zu 90 % gesehener Film wird als gesehen markiert; Haushalt: Swipes mit Namen, ein Titel, der zwei Personen gefällt, ist ein Treffer (App, Datenpunkte, Messenger); Trailer auf dem Handy, in Lampa oder auf dem Fernseher über ioBroker.youtube-remote; wo ansehen (Streaming, Leihen, Kaufen); wöchentliche Übersicht neuer Titel; Agentenbefehle nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino überschreitet das Tageslimit eines Schlüssels nicht mehr",
@@ -80,19 +93,6 @@
                 "pl": "TMDB jako drugie źródło danych z bezpiecznymi limitami zapytań, tryb online i baza dla każdego języka; dodatkowe języki dla aplikacji i agentów AI (argument language); klucz TMDB ustawia się tylko w adapterze, aplikacja tłumaczy karty przez niego; poprawki aplikacji",
                 "uk": "TMDB як друге джерело з безпечними лімітами запитів, онлайн-режим і окрема база для кожної мови; додаткові мови для застосунку й ШІ-агентів (аргумент language); ключ TMDB задається лише в адаптері, застосунок перекладає картки через нього; виправлення застосунку",
                 "zh-cn": "TMDB 作为第二个数据源，具有安全的请求限制、在线模式和每种语言的独立数据库；应用和 AI 助手的附加语言（参数 language）；TMDB 密钥只在适配器中设置，应用通过它翻译卡片；应用修复"
-            },
-            "1.8.1": {
-                "en": "TMDB in the MovieSwipe app: English description when there is none in the app language, director and cast in Latin script, an exact source note.",
-                "de": "TMDB in der MovieSwipe-App: englische Beschreibung, wenn es keine in der App-Sprache gibt, Regie und Besetzung in lateinischer Schrift, genauer Quellenhinweis.",
-                "ru": "TMDB в приложении MovieSwipe: английское описание, если нет описания на языке приложения, режиссёр и актёры латиницей, точная подпись об источнике.",
-                "pt": "TMDB na app MovieSwipe: descrição em inglês quando não existe no idioma da app, realização e elenco em escrita latina, indicação exata da fonte.",
-                "nl": "TMDB in de MovieSwipe-app: Engelse beschrijving als er geen in de app-taal is, regie en cast in Latijns schrift, precieze bronvermelding.",
-                "fr": "TMDB dans l’application MovieSwipe : description en anglais s’il n’y en a pas dans la langue de l’application, réalisation et distribution en écriture latine, mention exacte de la source.",
-                "it": "TMDB nell’app MovieSwipe: descrizione in inglese se manca nella lingua dell’app, regia e cast in caratteri latini, indicazione esatta della fonte.",
-                "es": "TMDB en la app MovieSwipe: descripción en inglés cuando no la hay en el idioma de la app, dirección y reparto en escritura latina, indicación exacta de la fuente.",
-                "pl": "TMDB w aplikacji MovieSwipe: opis po angielsku, gdy brak go w języku aplikacji, reżyseria i obsada w alfabecie łacińskim, dokładna informacja o źródle.",
-                "uk": "TMDB у застосунку MovieSwipe: англійський опис, якщо немає опису мовою застосунку, режисер і актори латиницею, точний підпис про джерело.",
-                "zh-cn": "MovieSwipe 应用中的 TMDB：没有应用语言的简介时显示英文简介，导演和演员使用拉丁字母，来源说明更准确。"
             }
         },
         "titleLang": {

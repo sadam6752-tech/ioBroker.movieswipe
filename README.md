@@ -330,7 +330,7 @@ A device sends what changed a few seconds after the change and gets the changes 
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.11.1
 - (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
 - (sadam6752-tech) Telegram: matches and digest titles come with a button "📺 Open in Lampa" that opens the card on a Lampa device
 - (sadam6752-tech) Weekly digest: sections Movies, Series, Cartoons and Anime with the highest rated new titles of each; settings for the sections, "Only these genres", "Titles of the last days" and "Titles per section"; each title as a poster in Telegram; titles already sent are not sent again; agent command `newTitles` takes `types` and `genres`
@@ -361,10 +361,6 @@ A device sends what changed a few seconds after the change and gets the changes 
 
 ### 1.9.2
 - (sadam6752-tech) MovieSwipe app: the card of a TMDB title no longer loads its details from TMDB again and again with a key saved in the browser (a title without director and cast, or a failed request, repeated the request several times per second while the card was open)
-
-### 1.9.1
-- (sadam6752-tech) Review fixes: `sync.reloadApp` is a read-only indicator (it was a writable button nothing handled); the sync interval is kept within 1-168 hours in the code; the daily sync at a fixed time starts up to 15 minutes later per installation, so not every installation asks TMDB or PoiskKino in the same minute; waits use the delay of the adapter
-- (sadam6752-tech) README: shorter Lampa sections, the app languages, how the app loads a new database, and the API keys of both sources; the PoiskKino key address in the settings and README is https://api.poiskkino.dev/documentation
 
 
 ## Credits

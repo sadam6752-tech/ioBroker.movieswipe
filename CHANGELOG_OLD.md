@@ -1,5 +1,9 @@
 # Older Changelog
 
+### 1.9.1
+- (sadam6752-tech) Review fixes: `sync.reloadApp` is a read-only indicator (it was a writable button nothing handled); the sync interval is kept within 1-168 hours in the code; the daily sync at a fixed time starts up to 15 minutes later per installation, so not every installation asks TMDB or PoiskKino in the same minute; waits use the delay of the adapter
+- (sadam6752-tech) README: shorter Lampa sections, the app languages, how the app loads a new database, and the API keys of both sources; the PoiskKino key address in the settings and README is https://api.poiskkino.dev/documentation
+
 ### 1.9.0
 - (sadam6752-tech) TMDB as a second data source, chosen in the settings: the movie database in the language of ioBroker or a chosen one, with a sync that keeps far below the TMDB rate limit and stops at a budget per run and per day; a run stopped by a budget says so in the log and in `sync.currentStep`
 - (sadam6752-tech) TMDB: a database per language (a language chosen again brings its database back; "Delete the database when the language changes" removes the others) and further languages: the same titles in more languages, the app shows the database of its language
