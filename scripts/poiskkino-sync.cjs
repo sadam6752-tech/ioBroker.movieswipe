@@ -62,6 +62,7 @@ const CONFIG = {
     MAX_REQUESTS_PER_DAY: 200,
     MIN_RATING: 5.0,
     MIN_VOTES: 1000, // minimum of votes (popularity)
+    DEMO_PAGES: Number(process.env.MOVIESWIPE_DEMO_PAGES) || 10, // pages the demo plan serves per query (the variable: tests)
     INITIAL_YEARS: 5, // start with the last 5 years
 };
 
@@ -634,6 +635,7 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
         progress.rangeKey = rangeKey;
         progress.votesMax = null;
         progress.lowestVotes = null;
+        progress.windowPages = 0;
         saveProgress(progress);
     }
 
@@ -658,7 +660,9 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
         process.exit(0); // code 0: the adapter switches to the next key
     }
 
-    const requestsLimit = maxRequests || CONFIG.MAX_REQUESTS_PER_DAY - keyStats.requestsToday;
+    // the requests of this run, never more than the key has left today
+    const leftToday = CONFIG.MAX_REQUESTS_PER_DAY - keyStats.requestsToday;
+    const requestsLimit = maxRequests ? Math.min(maxRequests, leftToday) : leftToday;
     console.log(`Up to ${requestsLimit} requests will be made\n`);
 
     let requestCount = 0;
@@ -677,6 +681,11 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
             try {
                 result = await fetchMovies(apiKey, progress);
             } catch (error) {
+                // a refusal before the 10th page of a query is not the page limit: the key has no requests left
+                if (error.isPageLimit && (progress.windowPages || 0) < CONFIG.DEMO_PAGES) {
+                    error.isPageLimit = false;
+                    error.isKeyLimit = true;
+                }
                 // the demo plan serves 10 pages per query (sorted by votes): go on with the movies that have fewer votes
                 const lowest = progress.lowestVotes;
                 if (
@@ -689,6 +698,7 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
                 }
                 progress.votesMax = lowest;
                 progress.lastCursor = null;
+                progress.windowPages = 0;
                 saveProgress(progress);
                 console.log(
                     `↪ Page limit of the demo plan, going on with votes ${CONFIG.MIN_VOTES}-${lowest} for years ${progress.yearRange.start}-${progress.yearRange.end}`,
@@ -696,6 +706,7 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
                 continue;
             }
             requestCount++;
+            progress.windowPages = (progress.windowPages || 0) + 1;
             keyStats.requestsToday++;
             keyStats.lastRequestDate = new Date().toISOString().split('T')[0];
 
@@ -728,6 +739,7 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
                 progress.lastCursor = null;
                 progress.votesMax = null;
                 progress.lowestVotes = null;
+                progress.windowPages = 0;
                 saveProgress(progress);
                 console.log('✓ Sync for this key completed');
                 break;
@@ -759,6 +771,7 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
 
         // a limit error? (PoiskKino answers in Russian)
         const isRateLimit =
+            error.isKeyLimit ||
             errorMessage.includes('403') ||
             // 'суточный лимит' = daily limit, 'лимит по запросам' = request limit
             errorMessage.includes('суточный лимит') ||
@@ -780,14 +793,17 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
             console.log(
                 `\n⚠️  Page limit of the demo plan reached: years ${progress.yearRange.start}-${progress.yearRange.end} have more than 2500 movies with minVotes ${CONFIG.MIN_VOTES} and minRating ${CONFIG.MIN_RATING}`,
             );
+            console.log(`  API answer: ${errorMessage.slice(0, 300)}`);
             printCounts();
             progress.lastCursor = null;
             progress.votesMax = null;
             progress.lowestVotes = null;
+            progress.windowPages = 0;
             saveProgress(progress);
             process.exit(0); // code 0: the adapter switches to the next row
         } else if (isRateLimit) {
             console.log('\n⚠️  Daily API limit reached');
+            console.log(`  API answer: ${errorMessage.slice(0, 300)}`);
             console.log('Progress saved. The sync goes on tomorrow or with another API key.\n');
             printCounts();
             saveProgress(progress);

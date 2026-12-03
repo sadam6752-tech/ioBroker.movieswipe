@@ -491,7 +491,7 @@ describe('automatic sync timing (AI pre-check)', () => {
                     '--year-end',
                     '2022',
                 ],
-                { env: { ...process.env, MOVIESWIPE_API_KEY: 'k' }, encoding: 'utf8' },
+                { env: { ...process.env, MOVIESWIPE_API_KEY: 'k', MOVIESWIPE_DEMO_PAGES: '2' }, encoding: 'utf8' },
             );
             const out = result.stdout;
             assert.strictEqual(result.status, 0, out + result.stderr);
@@ -510,6 +510,83 @@ describe('automatic sync timing (AI pre-check)', () => {
             const db = JSON.parse(fs.readFileSync(path.join(dir, 'movies-poiskkino.json'), 'utf8'));
             assert.strictEqual(db.movies.length, 1200);
             fs.rmSync(dir, { recursive: true, force: true });
+        });
+
+        it('the script asks no more than the key has left today; a refusal before the 10th page is the key limit', async function () {
+            this.timeout(60000);
+            const os = require('node:os');
+            const crypto = require('node:crypto');
+            const { spawnSync } = require('node:child_process');
+            const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-key-'));
+            const today = new Date().toISOString().split('T')[0];
+            const hash = crypto.createHash('md5').update('k').digest('hex').substring(0, 8);
+            fs.writeFileSync(
+                path.join(dir, '.sync-progress.json'),
+                JSON.stringify({
+                    apiKeyHash: hash,
+                    totalMovies: 0,
+                    keyStats: { [hash]: { requestsToday: 197, lastRequestDate: today } },
+                    yearRange: { start: 2021, end: 2021 },
+                }),
+            );
+            // fake API: 3000 movies, the key is refused (with the word of the plan) after 2 pages
+            const mock = path.join(dir, 'mock.cjs');
+            fs.writeFileSync(
+                mock,
+                `const all = Array.from({ length: 3000 }, (_, i) => ({
+                    id: i + 1, name: 'M' + (i + 1), year: 2021, rating: { kp: 7 }, votes: { kp: 5000 - i },
+                    genres: [], countries: [], poster: { url: 'p' }, persons: [],
+                }));
+                let served = 0;
+                global.fetch = async url => {
+                    const u = new URL(url);
+                    const page = Number(u.searchParams.get('next') || 0);
+                    console.log('QUERY votes ' + u.searchParams.get('votes.kp') + ' page ' + page);
+                    if (served >= 2) {
+                        return { ok: false, status: 403, text: async () => 'Дневной лимит запросов по тарифу исчерпан' };
+                    }
+                    served++;
+                    const docs = all.slice(page * 250, (page + 1) * 250);
+                    return { ok: true, json: async () => ({ docs, next: String(page + 1), hasNext: true }) };
+                };`,
+            );
+            const script = path.join(__dirname, '..', 'scripts', 'poiskkino-sync.cjs');
+            const args = ['-r', mock, script, '--data-dir', dir, '--min-votes', '500', '--max-requests', '250'];
+            const run = () =>
+                spawnSync(process.execPath, args, { env: { ...process.env, MOVIESWIPE_API_KEY: 'k' }, encoding: 'utf8' });
+            const result = run();
+            const out = result.stdout;
+            assert.strictEqual(result.status, 0, out + result.stderr);
+            assert.match(out, /Up to 3 requests will be made/);
+            assert.deepStrictEqual(out.match(/QUERY .*/g), [
+                'QUERY votes 500-10000000 page 0',
+                'QUERY votes 500-10000000 page 1',
+                'QUERY votes 500-10000000 page 2',
+            ]);
+            assert.ok(!out.includes('going on with votes'), out);
+            assert.ok(!out.includes('Page limit'), out);
+            assert.match(out, /Daily API limit reached\s+API answer: HTTP 403: Дневной лимит/);
+            assert.match(out, /Requests used: 2\n/);
+            fs.rmSync(dir, { recursive: true, force: true });
+        });
+
+        it('the adapter warns when the API refuses a key', async () => {
+            const warn = [];
+            const manager = new SyncManager(
+                {
+                    log: { debug() {}, info() {}, warn: m => warn.push(m), error() {} },
+                    setStateAsync: async () => {},
+                    updateMovieCount: async () => {},
+                },
+                { dataDir: '.' },
+            );
+            manager.source = 'poiskkino';
+            manager.row = { years: '2021-2021', saved: 0, newMovies: null, total: null, requests: 0, today: '' };
+            await manager.parseOutput(
+                '\n⚠️  Daily API limit reached\n  API answer: HTTP 403: limit\nProgress saved.\n  Requests used: 2\n  Requests today [key ab12]: 199/200',
+            );
+            assert.deepStrictEqual(warn, ['PoiskKino: the API refused the key, daily limit: HTTP 403: limit']);
+            assert.strictEqual(manager.row.requests, 2);
         });
 
         it('each source has its own interval; TMDB falls back to the PoiskKino interval', () => {

@@ -967,6 +967,200 @@
         }
       }
     },
+    "household": {
+      "type": "panel",
+      "label": "Household",
+      "items": {
+        "_householdHeader": {
+          "type": "header",
+          "text": "Household",
+          "size": 3
+        },
+        "_householdText": {
+          "type": "staticText",
+          "text": "household_intro",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "householdNotify": {
+          "type": "text",
+          "label": "Send matches to",
+          "help": "help_householdNotify",
+          "default": "",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "notifyLanguage": {
+          "type": "select",
+          "label": "Language of the notes",
+          "options": [
+            {
+              "label": "System language",
+              "value": ""
+            },
+            {
+              "label": "English",
+              "value": "en"
+            },
+            {
+              "label": "Deutsch",
+              "value": "de"
+            },
+            {
+              "label": "Русский",
+              "value": "ru"
+            },
+            {
+              "label": "Português",
+              "value": "pt"
+            },
+            {
+              "label": "Nederlands",
+              "value": "nl"
+            },
+            {
+              "label": "Français",
+              "value": "fr"
+            },
+            {
+              "label": "Italiano",
+              "value": "it"
+            },
+            {
+              "label": "Español",
+              "value": "es"
+            },
+            {
+              "label": "Polski",
+              "value": "pl"
+            },
+            {
+              "label": "Українська",
+              "value": "uk"
+            },
+            {
+              "label": "简体中文",
+              "value": "zh-cn"
+            }
+          ],
+          "default": "",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "_digestHeader": {
+          "type": "header",
+          "text": "Weekly digest of new titles",
+          "size": 4
+        },
+        "digestDay": {
+          "type": "select",
+          "label": "Weekly digest of new titles",
+          "help": "help_digestDay",
+          "options": [
+            {
+              "label": "Off",
+              "value": -1
+            },
+            {
+              "label": "Monday",
+              "value": 1
+            },
+            {
+              "label": "Tuesday",
+              "value": 2
+            },
+            {
+              "label": "Wednesday",
+              "value": 3
+            },
+            {
+              "label": "Thursday",
+              "value": 4
+            },
+            {
+              "label": "Friday",
+              "value": 5
+            },
+            {
+              "label": "Saturday",
+              "value": 6
+            },
+            {
+              "label": "Sunday",
+              "value": 0
+            }
+          ],
+          "default": -1,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "digestTime": {
+          "type": "text",
+          "label": "Time",
+          "default": "19:00",
+          "hidden": "data.digestDay === -1",
+          "xs": 12,
+          "sm": 12,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        }
+      }
+    },
+    "extras": {
+      "type": "panel",
+      "label": "Trailers and streaming",
+      "items": {
+        "_extrasHeader": {
+          "type": "header",
+          "text": "Trailers and streaming",
+          "size": 3
+        },
+        "_extrasText": {
+          "type": "staticText",
+          "text": "extras_intro",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "youtubeRemote": {
+          "type": "text",
+          "label": "youtube-remote instance",
+          "default": "youtube-remote.0",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "watchCountry": {
+          "type": "text",
+          "label": "Country for where to watch",
+          "help": "help_watchCountry",
+          "default": "",
+          "maxLength": 2,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        }
+      }
+    },
     "lampa": {
       "type": "panel",
       "label": "Lampa sync",
@@ -1143,6 +1337,47 @@
           "md": 6,
           "lg": 4,
           "xl": 4
+        },
+        "_lampaPlayerHeader": {
+          "type": "header",
+          "text": "Player",
+          "size": 4
+        },
+        "lampaPlayer": {
+          "type": "checkbox",
+          "label": "Player states for automations",
+          "help": "help_lampaPlayer",
+          "default": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "lampaAutoWatched": {
+          "type": "checkbox",
+          "label": "Mark movies watched in Lampa as watched",
+          "help": "help_lampaAutoWatched",
+          "default": true,
+          "hidden": "!data.lampaPlayer",
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6,
+          "xl": 6
+        },
+        "lampaWatchedPercent": {
+          "type": "number",
+          "label": "Watched from (%)",
+          "min": 50,
+          "max": 100,
+          "default": 90,
+          "hidden": "!data.lampaPlayer || !data.lampaAutoWatched",
+          "xs": 12,
+          "sm": 12,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
         }
       }
     },

@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.10.1",
+        "version": "1.11.0",
         "news": {
+            "1.11.0": {
+                "en": "Lampa player: states show what each Lampa device plays, a movie played to 90 % is marked watched; Household: swipes with a name, a title two people liked is a match (app, states, messenger); trailers on the phone, in Lampa or on a TV through ioBroker.youtube-remote; where to watch (streaming, rent, buy); weekly digest of new titles; agent commands nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino no longer goes past the daily limit of a key",
+                "de": "Lampa-Player: Datenpunkte zeigen, was jedes Lampa-Gerät abspielt, ein zu 90 % gesehener Film wird als gesehen markiert; Haushalt: Swipes mit Namen, ein Titel, der zwei Personen gefällt, ist ein Treffer (App, Datenpunkte, Messenger); Trailer auf dem Handy, in Lampa oder auf dem Fernseher über ioBroker.youtube-remote; wo ansehen (Streaming, Leihen, Kaufen); wöchentliche Übersicht neuer Titel; Agentenbefehle nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino überschreitet das Tageslimit eines Schlüssels nicht mehr",
+                "ru": "Плеер Lampa: состояния показывают, что играет каждое устройство Lampa, фильм, досмотренный до 90 %, отмечается просмотренным; Семья: свайпы с именем, фильм, который понравился двоим, — совпадение (приложение, состояния, мессенджер); трейлеры на телефоне, в Lampa или на ТВ через ioBroker.youtube-remote; где посмотреть (подписка, аренда, покупка); еженедельная подборка новинок; команды агента nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; ПоискКино больше не превышает дневной лимит ключа",
+                "pt": "Leitor Lampa: estados mostram o que cada dispositivo Lampa reproduz, um filme visto até 90 % é marcado como visto; Casa: swipes com um nome, um título de que duas pessoas gostam é uma correspondência (app, estados, mensageiro); trailers no telemóvel, no Lampa ou numa TV através do ioBroker.youtube-remote; onde assistir (streaming, aluguer, compra); resumo semanal de novos títulos; comandos de agente nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; o PoiskKino já não ultrapassa o limite diário de uma chave",
+                "nl": "Lampa-speler: statussen tonen wat elk Lampa-apparaat afspeelt, een film die tot 90 % is bekeken wordt als gezien gemarkeerd; Huishouden: swipes met een naam, een titel die twee mensen leuk vinden is een match (app, statussen, messenger); trailers op de telefoon, in Lampa of op een tv via ioBroker.youtube-remote; waar te kijken (streaming, huren, kopen); wekelijks overzicht van nieuwe titels; agentcommando’s nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino gaat niet meer over de daglimiet van een sleutel",
+                "fr": "Lecteur Lampa : des états montrent ce que joue chaque appareil Lampa, un film regardé à 90 % est marqué vu ; Foyer : swipes avec un nom, un titre aimé par deux personnes est une correspondance (app, états, messagerie) ; bandes-annonces sur le téléphone, dans Lampa ou sur une TV via ioBroker.youtube-remote ; où regarder (streaming, location, achat) ; résumé hebdomadaire des nouveaux titres ; commandes d’agent nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles ; PoiskKino ne dépasse plus la limite quotidienne d’une clé",
+                "it": "Lettore Lampa: gli stati mostrano cosa riproduce ogni dispositivo Lampa, un film visto al 90 % viene segnato come visto; Casa: swipe con un nome, un titolo che piace a due persone è una corrispondenza (app, stati, messenger); trailer sul telefono, in Lampa o su una TV tramite ioBroker.youtube-remote; dove guardarlo (streaming, noleggio, acquisto); riepilogo settimanale dei nuovi titoli; comandi agente nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino non supera più il limite giornaliero di una chiave",
+                "es": "Reproductor Lampa: los estados muestran qué reproduce cada dispositivo Lampa, una película vista al 90 % se marca como vista; Hogar: swipes con un nombre, un título que gusta a dos personas es una coincidencia (app, estados, mensajería); tráileres en el móvil, en Lampa o en una TV mediante ioBroker.youtube-remote; dónde ver (streaming, alquiler, compra); resumen semanal de títulos nuevos; comandos de agente nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino ya no supera el límite diario de una clave",
+                "pl": "Odtwarzacz Lampa: stany pokazują, co odtwarza każde urządzenie Lampa, film obejrzany w 90 % jest oznaczany jako obejrzany; Dom: swipe z imieniem, tytuł, który podoba się dwóm osobom, to dopasowanie (aplikacja, stany, komunikator); zwiastuny na telefonie, w Lampa lub na telewizorze przez ioBroker.youtube-remote; gdzie obejrzeć (streaming, wypożyczenie, zakup); cotygodniowe zestawienie nowych tytułów; polecenia agenta nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino nie przekracza już dziennego limitu klucza",
+                "uk": "Плеєр Lampa: стани показують, що грає кожен пристрій Lampa, фільм, переглянутий до 90 %, позначається переглянутим; Сім’я: свайпи з ім’ям, фільм, що сподобався двом, — збіг (застосунок, стани, месенджер); трейлери на телефоні, в Lampa або на ТБ через ioBroker.youtube-remote; де подивитися (підписка, оренда, купівля); щотижнева добірка новинок; команди агента nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; ПоискКино більше не перевищує денний ліміт ключа",
+                "zh-cn": "Lampa 播放器：状态显示每台 Lampa 设备正在播放的内容，看到 90 % 的电影会被标记为已看；家庭：带名字的滑动，两个人都喜欢的片子即为匹配（应用、状态、消息）；预告片可在手机、Lampa 或通过 ioBroker.youtube-remote 在电视上播放；观看渠道（订阅、租借、购买）；每周新片摘要；代理命令 nowPlaying、similar、tasteProfile、matches、trailer、whereToWatch、newTitles；PoiskKino 不再超出密钥的每日限额"
+            },
             "1.10.1": {
                 "en": "PoiskKino: a key is used while it has requests left today instead of waiting the sync interval; year ranges of the key table can be built automatically; the log shows each row and a run summary; years with more than 2500 movies are loaded completely; a row with other years no longer takes over the position of an earlier range",
                 "de": "PoiskKino: ein Schlüssel wird genutzt, solange er heute noch Anfragen hat, statt das Synchronisationsintervall abzuwarten; die Jahresbereiche der Schlüsseltabelle können automatisch erstellt werden; das Protokoll zeigt jede Zeile und eine Zusammenfassung des Laufs; Jahre mit mehr als 2500 Filmen werden vollständig geladen; eine Zeile mit anderen Jahren übernimmt nicht mehr die Position eines früheren Bereichs",
@@ -80,19 +93,6 @@
                 "pl": "TMDB w aplikacji MovieSwipe: opis po angielsku, gdy brak go w języku aplikacji, reżyseria i obsada w alfabecie łacińskim, dokładna informacja o źródle.",
                 "uk": "TMDB у застосунку MovieSwipe: англійський опис, якщо немає опису мовою застосунку, режисер і актори латиницею, точний підпис про джерело.",
                 "zh-cn": "MovieSwipe 应用中的 TMDB：没有应用语言的简介时显示英文简介，导演和演员使用拉丁字母，来源说明更准确。"
-            },
-            "1.8.0": {
-                "en": "With a TMDB API key, the MovieSwipe app shows titles and descriptions in the language of the app; without one, cards show the original title.",
-                "de": "Mit einem TMDB-API-Schlüssel zeigt die MovieSwipe-App Titel und Beschreibungen in der Sprache der App; ohne Schlüssel zeigen die Karten den Originaltitel.",
-                "ru": "С ключом API TMDB приложение MovieSwipe показывает названия и описания на языке приложения; без ключа карточки показывают оригинальное название.",
-                "pt": "Com uma chave API do TMDB, a app MovieSwipe mostra títulos e descrições no idioma da app; sem ela, os cartões mostram o título original.",
-                "nl": "Met een TMDB-API-sleutel toont de MovieSwipe-app titels en beschrijvingen in de taal van de app; zonder sleutel tonen de kaarten de originele titel.",
-                "fr": "Avec une clé API TMDB, l’application MovieSwipe affiche les titres et descriptions dans la langue de l’application ; sans clé, les cartes affichent le titre original.",
-                "it": "Con una chiave API TMDB, l’app MovieSwipe mostra titoli e descrizioni nella lingua dell’app; senza chiave, le schede mostrano il titolo originale.",
-                "es": "Con una clave API de TMDB, la app MovieSwipe muestra títulos y descripciones en el idioma de la app; sin ella, las fichas muestran el título original.",
-                "pl": "Z kluczem API TMDB aplikacja MovieSwipe pokazuje tytuły i opisy w języku aplikacji; bez klucza karty pokazują tytuł oryginalny.",
-                "uk": "З ключем API TMDB застосунок MovieSwipe показує назви й описи мовою застосунку; без ключа картки показують оригінальну назву.",
-                "zh-cn": "配置 TMDB API 密钥后，MovieSwipe 应用以应用语言显示标题和简介；未配置时，卡片显示原始标题。"
             }
         },
         "titleLang": {
@@ -241,7 +241,16 @@
         "lampaSyncFavorite": true,
         "lampaSyncViewed": true,
         "lampaSyncSearch": true,
-        "lampaSyncPlugins": false
+        "lampaSyncPlugins": false,
+        "lampaPlayer": true,
+        "lampaAutoWatched": true,
+        "lampaWatchedPercent": 90,
+        "householdNotify": "",
+        "notifyLanguage": "",
+        "digestDay": -1,
+        "digestTime": "19:00",
+        "youtubeRemote": "youtube-remote.0",
+        "watchCountry": ""
     },
     "objects": [],
     "instanceObjects": [

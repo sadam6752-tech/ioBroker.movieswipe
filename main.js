@@ -17,8 +17,12 @@ const { TmdbLocalize } = require('./lib/tmdb-localize');
 const { PoiskkinoOnline } = require('./lib/poiskkino-online');
 const { CombinedSearch } = require('./lib/combined-search');
 const { AgentHistory } = require('./lib/agent-history');
-const { NAMES: AGENT_COMMANDS, runCommand } = require('./lib/agent-commands');
+const { NAMES: AGENT_COMMANDS, runCommand, tasteIds } = require('./lib/agent-commands');
 const { LampaBridge } = require('./lib/lampa-bridge');
+const { LampaPlayer, findLocal } = require('./lib/lampa-player');
+const { Household } = require('./lib/household');
+const { Extras } = require('./lib/extras');
+const { Digest } = require('./lib/digest');
 const { decideTls } = require('./lib/tls');
 const { migrateSecrets } = require('./lib/secrets');
 const { checkTcpPort, registerTcpPort } = require('./lib/used-resources');
@@ -67,6 +71,10 @@ class MovieSwipe extends utils.Adapter {
         this.history = null;
         this.lampa = null;
         this.lampaSync = null;
+        this.lampaPlayer = null;
+        this.household = null;
+        this.extras = null;
+        this.digest = null;
         this.lampaStatesTimer = null;
         this.lampaChanged = false;
 
@@ -180,6 +188,16 @@ class MovieSwipe extends utils.Adapter {
             this.movieSearch = this.searchWithFallbacks(this.languageSearch, dataDir);
             this.history = new AgentHistory(this, dataDir);
             await this.history.init();
+            this.household = new Household(this, dataDir, { onMatch: match => this.notifyMatch(match) });
+            await this.household.init();
+            this.digest = new Digest(this, dataDir, {
+                search: this.movieSearch,
+                excluded: () => this.history.excluded(),
+                tasteIds: () => tasteIds({ history: this.history, household: this.household }),
+                send: text => this.notify({ text }),
+                language: () => this.config.notifyLanguage || this.systemLanguage,
+            });
+            this.digest.schedule(Number(this.config.digestDay ?? -1), String(this.config.digestTime || '19:00'));
         } catch (error) {
             this.log.error(`Error preparing database: ${error.message}`);
             this.terminate(11);
@@ -197,6 +215,10 @@ class MovieSwipe extends utils.Adapter {
             const webServer = new WebServer(this);
             this.webServer = webServer;
             this.lampa = new LampaBridge(this);
+            if (this.extras) {
+                this.extras.lampa = this.lampa;
+            }
+            await this.startLampaPlayer();
             await this.startLampaSync();
             await checkTcpPort(this, port, undefined, 'Web server');
             if (this.unloading) {
@@ -302,6 +324,61 @@ class MovieSwipe extends utils.Adapter {
             }
         }
         await this.setStateAsync('server.httpsUrl', url, true);
+    }
+
+    /**
+     * Sends a match of the household to the messenger of the settings (telegram.0, pushover.0, whatsapp-cmb.0 …)
+     *
+     * @param {Record<string, unknown>} match match with text and poster
+     */
+    async notifyMatch(match) {
+        await this.notify({ text: String(match.text), poster: match.poster ? String(match.poster) : '' });
+    }
+
+    /**
+     * Sends a note to the messenger of the household settings; telegram gets a poster as a photo
+     *
+     * @param {{ text: string, poster?: string }} note text and poster URL
+     */
+    async notify(note) {
+        const target = String(this.config.householdNotify || '').trim();
+        if (!/^[\w-]+\.\d+$/.test(target)) {
+            return;
+        }
+        const message =
+            target.startsWith('telegram.') && note.poster
+                ? { text: note.poster, type: 'photo', caption: note.text }
+                : { text: note.text, message: note.text, subject: 'MovieSwipe' };
+        await this.sendToAsync(target, 'send', message);
+    }
+
+    /**
+     * States of what the Lampa devices play (lampa.player.*), and movies watched in Lampa marked watched
+     */
+    async startLampaPlayer() {
+        if (this.config.lampaPlayer === false || !this.lampa) {
+            return;
+        }
+        const player = new LampaPlayer(this, {
+            autoWatched: this.config.lampaAutoWatched !== false,
+            watchedPercent: this.config.lampaWatchedPercent,
+            // the own databases only: playing in Lampa must not spend requests of a service
+            find: item => findLocal([this.languageSearch, this.secondSearch].filter(Boolean), item),
+            markWatched: async movie => {
+                if (!this.history) {
+                    return false;
+                }
+                const known = this.history.statuses().get(String(movie.id));
+                if (known && known.status === 'watched') {
+                    return false;
+                }
+                await this.history.add([movie], 'watched');
+                return true;
+            },
+        });
+        await player.init();
+        this.lampaPlayer = player;
+        this.lampa.player = player;
     }
 
     /**
@@ -550,6 +627,14 @@ class MovieSwipe extends utils.Adapter {
         this.localizer = this.tmdbLookup
             ? new TmdbLocalize(this.tmdbLookup, tmdbSource ? this.dbStore.language : 'ru-RU')
             : null;
+        // trailers and where to watch (TMDB), trailers on the TV (Lampa, ioBroker.youtube-remote)
+        this.extras = new Extras(this, {
+            localizer: this.localizer,
+            client: this.tmdbLookup,
+            language: this.config.tmdbLanguage || this.systemLanguage,
+            country: this.config.watchCountry,
+            youtubeRemote: this.config.youtubeRemote,
+        });
         // the database of the other source, when both are kept
         if (this.secondSearch) {
             fallbacks.push(
@@ -695,7 +780,7 @@ class MovieSwipe extends utils.Adapter {
     }
 
     /**
-     * A command of an AI agent (help, suggest, search, getMovie, markMovie, history, genres, openInLampa, lampaDevices, addBookmark, removeBookmark, bookmarks, markWatched), see lib/agent-commands.js
+     * A command of an AI agent (help, suggest, search, getMovie, markMovie, history, genres, openInLampa, lampaDevices, nowPlaying, addBookmark, removeBookmark, bookmarks, markWatched), see lib/agent-commands.js
      *
      * @param {ioBroker.Message} obj message
      */
@@ -709,6 +794,10 @@ class MovieSwipe extends utils.Adapter {
                 search: this.movieSearch,
                 history: this.history,
                 lampa: this.lampa,
+                lampaPlayer: this.lampaPlayer,
+                household: this.household,
+                extras: this.extras,
+                digest: this.digest,
                 lampaSync: this.lampaSync,
                 languages: this.languageSearch ? this.languageSearch.languages : [],
             });
@@ -740,6 +829,16 @@ class MovieSwipe extends utils.Adapter {
 
             if (this.lampa) {
                 this.lampa.stop();
+            }
+
+            if (this.digest) {
+                this.digest.stop();
+                this.digest = null;
+            }
+
+            if (this.lampaPlayer) {
+                this.lampaPlayer.stop();
+                this.lampaPlayer = null;
             }
 
             if (this.lampaStatesTimer) {

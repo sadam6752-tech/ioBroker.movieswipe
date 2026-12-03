@@ -1,5 +1,16 @@
 # Older Changelog
 
+### 1.9.0
+- (sadam6752-tech) TMDB as a second data source, chosen in the settings: the movie database in the language of ioBroker or a chosen one, with a sync that keeps far below the TMDB rate limit and stops at a budget per run and per day; a run stopped by a budget says so in the log and in `sync.currentStep`
+- (sadam6752-tech) TMDB: a database per language (a language chosen again brings its database back; "Delete the database when the language changes" removes the others) and further languages: the same titles in more languages, the app shows the database of its language
+- (sadam6752-tech) TMDB online mode (checkbox): no own database, the app and AI agents ask TMDB on every request; slower than the cache of an own database
+- (sadam6752-tech) AI agents: argument `language` of suggest, search and getMovie (answers in the language they are asked in), a title search finds titles written in any language of the database, and a title not in the chosen source is looked up in the other one
+- (sadam6752-tech) The TMDB key is set in the adapter only: the app gets titles and descriptions in its language through the adapter (`/api/localize`); the data source block of the app shows the database of the adapter instead of the old IMDB/TMDB and Kinopoisk checkboxes (fixes "bulkAdd(): 7 of 1000 operations failed")
+- (sadam6752-tech) MovieSwipe app: card titles follow the language of the loaded catalog, the settings keep every field when the theme or language changes, the labels of the swipe buttons fit in every language, the buttons of the settings have their colours again
+- (sadam6752-tech) `sync.requestsUsed` / `sync.requestsRemaining` count the TMDB requests of today while the sync runs
+
+Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
+
 ### 1.8.1
 - (sadam6752-tech) TMDB in the MovieSwipe app: when TMDB has no description in the app language, the English one is shown instead of the Russian one; director and cast come from TMDB in Latin script; the note under the description says exactly what came from TMDB
 

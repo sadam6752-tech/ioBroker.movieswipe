@@ -142,11 +142,18 @@ watch from the movie database. All commands are sent with `sendTo("movieswipe.0"
 | `suggest` | history | Random well rated titles of a type (`movie`, `series`, `cartoon`, `anime`, `any`) with optional genres, moods, rating, duration, years and country; leaves out what was watched, skipped or suggested in the last 30 days and logs the result as suggested. Each title has its poster URL, which the agent can send to Telegram as a photo (`type: "photo"`). Without a type it asks the agent to ask the user first |
 | `search` | no | Search by words of the title, director or actors and by the same filters, sorted by rating, year or relevance |
 | `getMovie` | no | Full card of a title (description, cast, poster) |
+| `similar` | no | Titles like one title: shared genres and moods, director, actors, years; leaves out what was watched or skipped |
+| `tasteProfile` | no | What the household likes: genres, moods and people of the titles marked watched and liked in the app. `suggest` with `byTaste: true` prefers titles that fit it |
+| `matches` | no | Titles two or more people of the household liked in the app (see [Household](#household)) |
+| `trailer` | yes | The YouTube trailers of a title with their links; with `on: "lampa"` or `on: "youtube"` it plays one on a TV (see [Trailers and where to watch](#trailers-and-where-to-watch)) |
+| `whereToWatch` | no | Where a title can be watched in a country: subscription, free, with ads, rent, buy, and a JustWatch link |
+| `newTitles` | no | The best titles that came into the database since the last weekly digest, by rating and the taste of the household |
 | `markMovie` | history | Mark a title as `watched` or `skipped` (never suggested again), or `clear` the mark |
 | `history` | no | What was suggested, watched or skipped in a period (`days`, or `from` / `to`) |
 | `genres` | no | Genre and mood keys of the database |
 | `openInLampa` | TV screen | Opens the card of a title in the Lampa app on a TV or player (see below); `device` names the device when several are online |
 | `lampaDevices` | no | Lampa devices that are online now |
+| `nowPlaying` | no | What the Lampa devices play now or played last: state, title, position, duration, share (see [Lampa player](#lampa-player)) |
 | `addBookmark` | Lampa bookmarks | Adds a title (`id` from suggest/search, or a title in words) to a Lampa list (`list`: `book` default, `like`, `wath` = later, or a mark `look`, `viewed`, `scheduled`, `continued`, `thrown`) on all devices; needs the [Lampa sync](#lampa-sync) with bookmarks |
 | `removeBookmark` | Lampa bookmarks | Removes a title from one list, or from all lists but the history |
 | `bookmarks` | no | The titles in the Lampa lists, newest first |
@@ -192,6 +199,40 @@ The agent can open the card of a suggested title in [Lampa](https://github.com/y
 3. Ask the agent for a movie and say "open it in Lampa".
 
 In the MovieSwipe app the card of a title has the buttons **Open in Lampa** and **Lampa bookmark** while a Lampa device is online.
+
+### Household
+
+Everyone of the household enters a name in the MovieSwipe app (Settings → Household). With a name the app sends each swipe to the adapter; a title that two or more names liked (within 60 days) is a **match**:
+
+- titles that others liked and this name has not swiped yet come first on the swipe screen, marked "❤️ <name> liked it" (also across the PoiskKino and TMDB catalogs: same original title and year);
+- the person whose like made the match sees a note on the swipe screen, everyone sees the matches at the top of Favorites;
+- `household.lastMatch` (JSON with title, year, poster and names) and `household.matchText` hold the last one, for scripts;
+- with **Send matches to** (tab Household) the note goes to a messenger: `telegram.0` sends the poster with the text, other instances (`pushover.0`, `whatsapp-cmb.0`, `signal-cmb.0`, `email.0`) the text.
+
+The likes also feed the taste of the household for the agents (`tasteProfile`, `suggest` with `byTaste`). The swipes live in the instance data directory and in `movieswipe.N.storage/household.json`.
+
+**Language of the notes** sets the language of the match and digest texts (default: the system language of ioBroker).
+
+**Weekly digest**: with a weekday and a time (tab Household) the adapter sends the best titles that came into the database since the last digest to the same messenger, best rated and closest to the taste of the household first, leaving out what was watched or skipped. The first digest has the best titles of the last two years. The text is also in `household.digest`.
+
+### Trailers and where to watch
+
+With a TMDB API key (tab Data sources) the card of a title in the MovieSwipe app shows:
+
+- **Trailer**: the YouTube trailer in the language of the adapter (else English). It plays on the phone, in **Lampa** on a TV that is online (like the trailer button of Lampa: the YouTube app on Android TV when Lampa is set so, else the player of Lampa), or in the YouTube app of a TV through [ioBroker.youtube-remote](https://github.com/ioBroker/ioBroker.youtube-remote) (instance set in the tab Trailers and streaming; the TV must be paired there);
+- **Where to watch**: the streaming services, rent and buy offers of the country (tab Trailers and streaming, default: the country of the language) with a link to all offers on JustWatch. The data comes from TMDB, which takes it from JustWatch.
+
+The agents get the same through `trailer` and `whereToWatch`.
+
+### Lampa player
+
+The plugin also tells the adapter what the Lampa player does, for automations: dim the lights when a movie starts, switch them on during a pause. Settings: tab Lampa sync, section Player (on by default; the sync is not needed).
+
+- `lampa.player.playing` is `true` while any Lampa device plays; `lampa.player.device` is the device that played last.
+- `lampa.player.<device>.*` per device (the device name of Settings → MovieSwipe): `state` (`play`, `pause`, `stop`), `title`, `originalTitle`, `year`, `type` (`movie`, `tv`), `season`, `episode`, `poster`, `position` and `duration` (seconds, every 30 s while playing), `percent`, `tmdbId`, `movieId` (the title in the own database, empty when it is not there).
+- A device that plays and sends nothing for three minutes (switched off) goes to `stop`.
+- **Watched:** a movie played up to 90 % (settable) is marked watched in MovieSwipe, so the agent no longer suggests it. Series are not marked: one episode is not the series.
+- Lampa with an external player (Android: another app plays the video) reports no progress.
 
 ### Lampa sync
 
@@ -246,6 +287,17 @@ A device sends what changed a few seconds after the change and gets the changes 
 | `lampa.syncDevices` | string | R | Devices of the Lampa sync with last sync and settings (JSON) |
 | `lampa.syncLastChange` | string | R | Time of the last change of the sync copy |
 | `lampa.syncReset` | string | W | Reset the sync copy: name of the device whose data is taken, or `all` |
+| `lampa.player.playing` | boolean | R | A Lampa device is playing |
+| `lampa.player.device` | string | R | The Lampa device that played last |
+| `lampa.player.<device>.*` | | R | What the device plays, see [Lampa player](#lampa-player) |
+
+### household.*
+| State | Type | R/W | Description |
+|-------|------|-----|-------------|
+| `household.lastMatch` | string | R | The last match: id, title, year, poster, names, time (JSON) |
+| `household.matchText` | string | R | The last match as a sentence in the system language |
+| `household.profiles` | string | R | The names that swiped in the app (JSON) |
+| `household.digest` | string | R | The text of the last weekly digest |
 
 ## API Keys
 
@@ -273,6 +325,18 @@ A device sends what changed a few seconds after the change and gets the changes 
 - Verify URL in `server.url` state
 
 ## Changelog
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+
+### 1.11.0
+- (sadam6752-tech) PoiskKino: the sync script makes no more requests than the key has left today; before, with "Max requests per run" it went on past the daily limit, and the refusal of the API was taken for the page limit of the demo plan (a wrong warning "Raise minVotes"). A refusal before the 10th page of a query now counts as the daily limit of the key, and the log shows the answer of the API
+- (sadam6752-tech) Lampa player: states `lampa.player.*` show what each Lampa device plays (state, title, poster, position) for automations; a movie played to 90 % (settable) is marked watched in MovieSwipe; agent command `nowPlaying`
+- (sadam6752-tech) Household: the app sends the swipes with a name (Settings → Household); a title two or more people liked is a match, shown in the app, in the states `household.*` and sent to a messenger (telegram.0 with the poster)
+- (sadam6752-tech) Agents: `similar` (titles like one title), `tasteProfile` (what the household likes), `matches`, and `suggest` with `byTaste`
+- (sadam6752-tech) Trailers: the card in the app plays the YouTube trailer on the phone, in Lampa on a TV, or in the YouTube app of a TV through ioBroker.youtube-remote; "Where to watch" shows the streaming, rent and buy offers of the country (TMDB key needed); agent commands `trailer` and `whereToWatch`
+- (sadam6752-tech) Weekly digest of new titles to the messenger of the household, state `household.digest`, agent command `newTitles`; the language of match and digest notes is settable
 
 ### 1.10.1
 - (sadam6752-tech) PoiskKino keys no longer wait the sync interval after a run: a key is used while it has requests left today (200 by default, counted by the sync script), rows of a used-up key are skipped. Before, with a 24-hour interval a long run made the next one wait another day, and after a restart keys with requests left were not used
@@ -295,16 +359,6 @@ A device sends what changed a few seconds after the change and gets the changes 
 - (sadam6752-tech) Review fixes: `sync.reloadApp` is a read-only indicator (it was a writable button nothing handled); the sync interval is kept within 1-168 hours in the code; the daily sync at a fixed time starts up to 15 minutes later per installation, so not every installation asks TMDB or PoiskKino in the same minute; waits use the delay of the adapter
 - (sadam6752-tech) README: shorter Lampa sections, the app languages, how the app loads a new database, and the API keys of both sources; the PoiskKino key address in the settings and README is https://api.poiskkino.dev/documentation
 
-### 1.9.0
-- (sadam6752-tech) TMDB as a second data source, chosen in the settings: the movie database in the language of ioBroker or a chosen one, with a sync that keeps far below the TMDB rate limit and stops at a budget per run and per day; a run stopped by a budget says so in the log and in `sync.currentStep`
-- (sadam6752-tech) TMDB: a database per language (a language chosen again brings its database back; "Delete the database when the language changes" removes the others) and further languages: the same titles in more languages, the app shows the database of its language
-- (sadam6752-tech) TMDB online mode (checkbox): no own database, the app and AI agents ask TMDB on every request; slower than the cache of an own database
-- (sadam6752-tech) AI agents: argument `language` of suggest, search and getMovie (answers in the language they are asked in), a title search finds titles written in any language of the database, and a title not in the chosen source is looked up in the other one
-- (sadam6752-tech) The TMDB key is set in the adapter only: the app gets titles and descriptions in its language through the adapter (`/api/localize`); the data source block of the app shows the database of the adapter instead of the old IMDB/TMDB and Kinopoisk checkboxes (fixes "bulkAdd(): 7 of 1000 operations failed")
-- (sadam6752-tech) MovieSwipe app: card titles follow the language of the loaded catalog, the settings keep every field when the theme or language changes, the labels of the swipe buttons fit in every language, the buttons of the settings have their colours again
-- (sadam6752-tech) `sync.requestsUsed` / `sync.requestsRemaining` count the TMDB requests of today while the sync runs
-
-Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## Credits
 

@@ -209,10 +209,27 @@
         step(0);
     }
 
+    /** Plays a YouTube trailer as the trailer button of a card does: the YouTube app on Android, else the player */
+    function trailer(c) {
+        var url = 'https://www.youtube.com/watch?v=' + c.key;
+        try {
+            if (Lampa.Platform.is('android') && Lampa.Storage.field('player_launch_trailers') == 'youtube' && Lampa.Android) {
+                Lampa.Android.openYoutube(c.key);
+                report(c.cmd, 'youtube', c.title);
+                return;
+            }
+            Lampa.Player.play({ id: c.key, title: c.title || 'Trailer', url: url, youtube: true });
+            report(c.cmd, 'playing', c.title);
+        } catch (e) {
+            report(c.cmd, 'error', c.title, String((e && e.message) || e));
+        }
+    }
+
     function handle(commands) {
         for (var i = 0; i < commands.length; i++) {
             var c = commands[i];
             if (c && c.action === 'open') open(c);
+            if (c && c.action === 'trailer') trailer(c);
             // another device changed the synced data
             if (c && c.action === 'sync' && syncKey()) scheduleSync(300);
         }
@@ -975,6 +992,121 @@
         );
     }
 
+    /* What the player plays: the adapter keeps it in states (lampa.player.<device>.*) for automations */
+    var PROGRESS_MS = 30000;
+    /** Version of the player events: the adapter tells when a device still runs an older plugin */
+    var PLAYER_EVENTS = 2;
+    var playback = null;
+
+    function isCard(c) {
+        return !!(c && typeof c == 'object' && (c.title || c.name || c.original_title || c.original_name));
+    }
+
+    /** The card of what plays: online sources start the player without it, their page (activity) has it as movie */
+    function playCard(data) {
+        var list = [data && data.card, data && data.movie];
+        try {
+            var act = Lampa.Activity.active();
+            if (act) list.push(act.card, act.movie, act.object && act.object.card, act.object && act.object.movie);
+        } catch (e) {
+            // no activity
+        }
+        for (var i = 0; i < list.length; i++) if (isCard(list[i])) return list[i];
+        return null;
+    }
+
+    /** The TMDB id and type of the time code key of Lampa: movie_<id> or tv_<id> */
+    function timelineCard(tl) {
+        var m = /^(movie|tv)_(\d+)$/.exec(String((tl && tl.card) || ''));
+        return m ? { id: Number(m[2]), tv: m[1] == 'tv' } : null;
+    }
+
+    function posterOf(card) {
+        if (!card) return '';
+        if (card.poster_path) return 'https://image.tmdb.org/t/p/w500' + card.poster_path;
+        var img = card.img || card.poster || '';
+        return typeof img == 'string' && /^https?:/.test(img) ? img : '';
+    }
+
+    function sendPlayer(state) {
+        if (!playback) return;
+        var p = playback;
+        var c = p.card || {};
+        var key = p.key || null;
+        var date = String(c.release_date || c.first_air_date || '');
+        var q = {
+            id: deviceId(),
+            name: storage('movieswipe_device', '') || '',
+            state: state,
+            // never the title the player got: online sources put the name of the voice-over there
+            title: c.title || c.name || '',
+            original: c.original_title || c.original_name || '',
+            year: /^\d{4}/.test(date) ? date.slice(0, 4) : '',
+            type: c.original_name || c.first_air_date || p.season || (key && key.tv) ? 'tv' : 'movie',
+            season: p.season || '',
+            episode: p.episode || '',
+            tmdb: c.id && (!c.source || c.source == 'tmdb' || c.source == 'cub') ? c.id : key ? key.id : '',
+            poster: posterOf(c),
+            time: p.time >= 0 ? Math.round(p.time) : '',
+            duration: p.duration > 0 ? Math.round(p.duration) : '',
+            pv: PLAYER_EVENTS
+        };
+        var parts = [];
+        for (var k in q) if (hasOwn(q, k)) parts.push(k + '=' + encodeURIComponent(q[k]));
+        p.sent = Date.now();
+        get(BASE + '/lampa/player?' + parts.join('&'), 10000, function () {}, null);
+    }
+
+    function startPlayer() {
+        try {
+            Lampa.Player.listener.follow('start', function (data) {
+                // TV channels and YouTube trailers are no titles to follow
+                if (data && (data.iptv || data.tv || data.youtube || /youtube\.com|youtu\.be/.test(String(data.url || '')))) {
+                    playback = null;
+                    return;
+                }
+                var tl = (data && data.timeline) || {};
+                playback = {
+                    card: playCard(data),
+                    key: timelineCard(tl),
+                    season: (data && data.season) || tl.season || 0,
+                    episode: (data && data.episode) || tl.episode || 0,
+                    time: tl.time > 0 ? tl.time : -1,
+                    duration: tl.duration > 0 ? tl.duration : 0,
+                    sent: 0
+                };
+                sendPlayer('play');
+            });
+            Lampa.Player.listener.follow('destroy', function () {
+                sendPlayer('stop');
+                playback = null;
+            });
+        } catch (e) {
+            return;
+        }
+        try {
+            var video = Lampa.PlayerVideo.listener;
+            video.follow('timeupdate', function (e) {
+                if (!playback || !e) return;
+                if (e.duration > 0) playback.duration = e.duration;
+                if (e.current >= 0) playback.time = e.current;
+                if (Date.now() - playback.sent > PROGRESS_MS) sendPlayer('play');
+            });
+            video.follow('pause', function () {
+                sendPlayer('pause');
+            });
+            video.follow('play', function () {
+                sendPlayer('play');
+            });
+            video.follow('ended', function () {
+                if (playback && playback.duration > 0) playback.time = playback.duration;
+                sendPlayer('stop');
+            });
+        } catch (e) {
+            // without the video events the start and the stop are still sent
+        }
+    }
+
     function settings() {
         if (!Lampa.SettingsApi) return;
         Lampa.SettingsApi.addComponent({
@@ -1033,6 +1165,7 @@
             // settings are optional
         }
         poll();
+        startPlayer();
         startSync();
     }
 
