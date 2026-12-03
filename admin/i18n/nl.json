@@ -128,7 +128,7 @@
   "Household": "Huishouden",
   "household_intro": "Iedereen vult in de MovieSwipe-app zijn naam in (Instellingen → Je naam). De app stuurt dan de swipes naar de adapter, en een titel die twee of meer mensen leuk vinden is een match: de app toont hem onder Favorieten, de statussen household.* bevatten hem en het bericht gaat naar de messenger hieronder. AI-agenten vinden de matches en stellen titels voor naar de smaak van het huishouden.",
   "Send matches to": "Matches sturen naar",
-  "help_householdNotify": "Instantie van een messenger, bijv. telegram.0 (met de poster), pushover.0, whatsapp-cmb.0, signal-cmb.0 of email.0. Leeg: alleen de statussen household.*.",
+  "help_householdNotify": "Telegram krijgt elke poster met een knop \"Openen in Lampa\". Uit: alleen de statussen household.*",
   "Language of the notes": "Taal van de berichten",
   "System language": "Systeemtaal",
   "Weekly digest of new titles": "Wekelijks overzicht van nieuwe titels",
@@ -146,5 +146,10 @@
   "extras_intro": "Trailers en waar te kijken komen van TMDB (de TMDB-API-sleutel van de adapter is nodig). Een trailer speelt in Lampa op een tv of in de YouTube-app van een tv via de adapter ioBroker.youtube-remote; de kaart van de MovieSwipe-app en de AI-agenten bieden beide aan.",
   "youtube-remote instance": "youtube-remote-instantie",
   "Country for where to watch": "Land voor waar te kijken",
-  "help_watchCountry": "Twee letters, bijv. NL; leeg: het land van de TMDB-taal"
+  "help_watchCountry": "Twee letters, bijv. NL; leeg: het land van de TMDB-taal",
+  "Titles of the last days": "Titels van de laatste dagen",
+  "help_digestDays": "Het overzicht bevat de titels die in zoveel dagen in de database kwamen (en nog niet in een overzicht stonden)",
+  "Number of titles": "Aantal titels",
+  "help_digestCount": "De hoogst gewaardeerde nieuwe titels worden verzonden",
+  "help_youtubeRemote": "Speelt trailers af in de YouTube-app van een tv die in ioBroker.youtube-remote is gekoppeld"
 }

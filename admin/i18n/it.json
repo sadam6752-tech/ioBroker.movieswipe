@@ -128,7 +128,7 @@
   "Household": "Famiglia",
   "household_intro": "Ognuno inserisce il proprio nome nell'app MovieSwipe (Impostazioni → Il tuo nome). L'app invia poi gli swipe all'adattatore, e un titolo che piace a due o più persone è un match: l'app lo mostra nei Preferiti, gli stati household.* lo contengono e il messaggio va al messenger qui sotto. Gli agenti IA trovano i match e propongono titoli secondo il gusto della famiglia.",
   "Send matches to": "Invia i match a",
-  "help_householdNotify": "Istanza di un messenger, ad es. telegram.0 (con la locandina), pushover.0, whatsapp-cmb.0, signal-cmb.0 o email.0. Vuoto: solo gli stati household.*.",
+  "help_householdNotify": "Telegram riceve ogni locandina con un pulsante \"Apri in Lampa\". Spento: solo gli stati household.*",
   "Language of the notes": "Lingua dei messaggi",
   "System language": "Lingua di sistema",
   "Weekly digest of new titles": "Riepilogo settimanale dei nuovi titoli",
@@ -146,5 +146,10 @@
   "extras_intro": "Trailer e dove guardare arrivano da TMDB (serve la chiave API TMDB dell'adattatore). Un trailer si avvia in Lampa su una TV o nell'app YouTube di una TV tramite l'adattatore ioBroker.youtube-remote; la scheda dell'app MovieSwipe e gli agenti IA offrono entrambi.",
   "youtube-remote instance": "Istanza youtube-remote",
   "Country for where to watch": "Paese per dove guardare",
-  "help_watchCountry": "Due lettere, ad es. IT; vuoto: il paese della lingua TMDB"
+  "help_watchCountry": "Due lettere, ad es. IT; vuoto: il paese della lingua TMDB",
+  "Titles of the last days": "Titoli degli ultimi giorni",
+  "help_digestDays": "Il riepilogo contiene i titoli entrati nel database in questi giorni (e non ancora in un riepilogo)",
+  "Number of titles": "Numero di titoli",
+  "help_digestCount": "Vengono inviati i nuovi titoli con la valutazione più alta",
+  "help_youtubeRemote": "Riproduce i trailer nell’app YouTube di una TV associata in ioBroker.youtube-remote"
 }

@@ -250,7 +250,9 @@
         "digestDay": -1,
         "digestTime": "19:00",
         "youtubeRemote": "youtube-remote.0",
-        "watchCountry": ""
+        "watchCountry": "",
+        "digestDays": 7,
+        "digestCount": 5
     },
     "objects": [],
     "instanceObjects": [

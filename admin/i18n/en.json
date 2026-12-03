@@ -128,7 +128,7 @@
   "Household": "Household",
   "household_intro": "Everyone enters their name in the MovieSwipe app (Settings → Your name). The app then sends the swipes to the adapter, and a title that two or more people liked is a match: the app shows it under Favorites, the states household.* hold it, and the note goes to the messenger below. AI agents find the matches and suggest titles by the taste of the household.",
   "Send matches to": "Send matches to",
-  "help_householdNotify": "Instance of a messenger, e.g. telegram.0 (with the poster), pushover.0, whatsapp-cmb.0, signal-cmb.0 or email.0. Empty: only the states household.*.",
+  "help_householdNotify": "Telegram gets each poster with a button \"Open in Lampa\". Off: only the states household.*",
   "Language of the notes": "Language of the notes",
   "System language": "System language",
   "Weekly digest of new titles": "Weekly digest of new titles",
@@ -146,5 +146,10 @@
   "extras_intro": "Trailers and where to watch come from TMDB (the TMDB API key of the adapter is needed). A trailer plays in Lampa on a TV or in the YouTube app of a TV through the adapter ioBroker.youtube-remote; the card of the MovieSwipe app and the AI agents offer both.",
   "youtube-remote instance": "youtube-remote instance",
   "Country for where to watch": "Country for where to watch",
-  "help_watchCountry": "Two letters, e.g. DE; empty: the country of the TMDB language"
+  "help_watchCountry": "Two letters, e.g. DE; empty: the country of the TMDB language",
+  "Titles of the last days": "Titles of the last days",
+  "help_digestDays": "The digest has the titles that came into the database in this many days (and were not in a digest yet)",
+  "Number of titles": "Number of titles",
+  "help_digestCount": "The highest rated of the new titles are sent",
+  "help_youtubeRemote": "Plays trailers in the YouTube app of a TV paired in ioBroker.youtube-remote"
 }

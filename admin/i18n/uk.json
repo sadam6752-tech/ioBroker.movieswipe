@@ -128,7 +128,7 @@
   "Household": "Родина",
   "household_intro": "Кожен вводить своє імʼя в застосунку MovieSwipe (Налаштування → Ваше імʼя). Тоді застосунок надсилає свайпи адаптеру, і фільм, який сподобався двом або більше, стає збігом: застосунок показує його в Обраному, стани household.* зберігають його, а повідомлення йде в месенджер нижче. ШІ-агенти бачать збіги й добирають фільми за смаком родини.",
   "Send matches to": "Надсилати збіги в",
-  "help_householdNotify": "Інстанс месенджера, наприклад telegram.0 (з постером), pushover.0, whatsapp-cmb.0, signal-cmb.0 або email.0. Порожньо: лише стани household.*.",
+  "help_householdNotify": "У Telegram кожен постер приходить з кнопкою «Відкрити в Lampa». Вимкнено: лише стани household.*",
   "Language of the notes": "Мова повідомлень",
   "System language": "Мова системи",
   "Weekly digest of new titles": "Щотижнева добірка новинок",
@@ -146,5 +146,10 @@
   "extras_intro": "Трейлери та «де подивитися» беруться з TMDB (потрібен TMDB API-ключ адаптера). Трейлер запускається в Lampa на ТВ або в застосунку YouTube на ТВ через адаптер ioBroker.youtube-remote; картка в застосунку MovieSwipe та ШІ-агенти пропонують обидва варіанти.",
   "youtube-remote instance": "Інстанс youtube-remote",
   "Country for where to watch": "Країна для «де подивитися»",
-  "help_watchCountry": "Дві літери, наприклад UA; порожньо: країна мови TMDB"
+  "help_watchCountry": "Дві літери, наприклад UA; порожньо: країна мови TMDB",
+  "Titles of the last days": "Фільми за останні дні",
+  "help_digestDays": "До добірки потрапляють фільми, що з’явилися в базі за стільки днів (і ще не були в добірці)",
+  "Number of titles": "Скільки фільмів",
+  "help_digestCount": "Надсилаються новинки з найвищим рейтингом",
+  "help_youtubeRemote": "Запускає трейлери в застосунку YouTube на ТБ, сполученому в ioBroker.youtube-remote"
 }

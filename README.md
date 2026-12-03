@@ -147,7 +147,7 @@ watch from the movie database. All commands are sent with `sendTo("movieswipe.0"
 | `matches` | no | Titles two or more people of the household liked in the app (see [Household](#household)) |
 | `trailer` | yes | The YouTube trailers of a title with their links; with `on: "lampa"` or `on: "youtube"` it plays one on a TV (see [Trailers and where to watch](#trailers-and-where-to-watch)) |
 | `whereToWatch` | no | Where a title can be watched in a country: subscription, free, with ads, rent, buy, and a JustWatch link |
-| `newTitles` | no | The best titles that came into the database since the last weekly digest, by rating and the taste of the household |
+| `newTitles` | no | The highest rated titles that came into the database in the last days (`days`, `count`; default: the digest settings), not sent in a digest yet; `byTaste` puts the taste of the household first |
 | `markMovie` | history | Mark a title as `watched` or `skipped` (never suggested again), or `clear` the mark |
 | `history` | no | What was suggested, watched or skipped in a period (`days`, or `from` / `to`) |
 | `genres` | no | Genre and mood keys of the database |
@@ -207,13 +207,13 @@ Everyone of the household enters a name in the MovieSwipe app (Settings → Hous
 - titles that others liked and this name has not swiped yet come first on the swipe screen, marked "❤️ <name> liked it" (also across the PoiskKino and TMDB catalogs: same original title and year);
 - the person whose like made the match sees a note on the swipe screen, everyone sees the matches at the top of Favorites;
 - `household.lastMatch` (JSON with title, year, poster and names) and `household.matchText` hold the last one, for scripts;
-- with **Send matches to** (tab Household) the note goes to a messenger: `telegram.0` sends the poster with the text, other instances (`pushover.0`, `whatsapp-cmb.0`, `signal-cmb.0`, `email.0`) the text.
+- with **Send matches to** (tab Household, a list of the installed telegram, pushover, whatsapp-cmb, signal-cmb and email instances) the note goes to a messenger: Telegram gets the poster with the text and a button **📺 Open in Lampa**, which opens the card on a Lampa device that is online; the other messengers get the text.
 
 The likes also feed the taste of the household for the agents (`tasteProfile`, `suggest` with `byTaste`). The swipes live in the instance data directory and in `movieswipe.N.storage/household.json`.
 
 **Language of the notes** sets the language of the match and digest texts (default: the system language of ioBroker).
 
-**Weekly digest**: with a weekday and a time (tab Household) the adapter sends the best titles that came into the database since the last digest to the same messenger, best rated and closest to the taste of the household first, leaving out what was watched or skipped. The first digest has the best titles of the last two years. The text is also in `household.digest`.
+**Weekly digest**: with a weekday and a time (tab Household) the adapter sends the highest rated titles that came into the database in the last days (**Titles of the last days**, default 7) to the same messenger, as many as **Number of titles** (default 5), leaving out what was watched, skipped or already sent in a digest. Telegram gets a head line and each title as a poster with the button **📺 Open in Lampa**. The database has no date of addition, so the adapter looks every 6 hours which titles are new; until it has watched for the whole period and found nothing, a digest has the best titles of the last two years. The text is also in `household.digest`.
 
 ### Trailers and where to watch
 
@@ -332,6 +332,9 @@ A device sends what changed a few seconds after the change and gets the changes 
 
 ### **WORK IN PROGRESS**
 - (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
+- (sadam6752-tech) Telegram: matches and digest titles come with a button "📺 Open in Lampa" that opens the card on a Lampa device
+- (sadam6752-tech) Weekly digest: each title as a poster in Telegram; new settings "Titles of the last days" and "Number of titles" (highest rated first); titles already sent are not sent again
+- (sadam6752-tech) Settings: the messenger and the youtube-remote instance are chosen from a list of the installed instances
 - (sadam6752-tech) Development dependencies: @iobroker/dev-server removed (not used; it brought most of the reported vulnerabilities), the others updated within their ranges
 
 ### 1.11.0

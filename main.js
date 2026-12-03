@@ -23,6 +23,7 @@ const { LampaPlayer, findLocal } = require('./lib/lampa-player');
 const { Household } = require('./lib/household');
 const { Extras } = require('./lib/extras');
 const { Digest } = require('./lib/digest');
+const { Messenger } = require('./lib/messenger');
 const { decideTls } = require('./lib/tls');
 const { migrateSecrets } = require('./lib/secrets');
 const { checkTcpPort, registerTcpPort } = require('./lib/used-resources');
@@ -75,6 +76,12 @@ class MovieSwipe extends utils.Adapter {
         this.household = null;
         this.extras = null;
         this.digest = null;
+        this.messenger = new Messenger(this, {
+            target: () => this.config.householdNotify,
+            language: () => this.config.notifyLanguage || this.systemLanguage,
+            lampa: () => this.lampa,
+            search: () => this.movieSearch,
+        });
         this.lampaStatesTimer = null;
         this.lampaChanged = false;
 
@@ -194,10 +201,18 @@ class MovieSwipe extends utils.Adapter {
                 search: this.movieSearch,
                 excluded: () => this.history.excluded(),
                 tasteIds: () => tasteIds({ history: this.history, household: this.household }),
-                send: text => this.notify({ text }),
+                send: digest => this.messenger.sendDigest(digest, Digest.lineOf),
                 language: () => this.config.notifyLanguage || this.systemLanguage,
+                days: () => Number(this.config.digestDays) || 7,
+                count: () => Number(this.config.digestCount) || 5,
             });
-            this.digest.schedule(Number(this.config.digestDay ?? -1), String(this.config.digestTime || '19:00'));
+            const digestDay = Number(this.config.digestDay ?? -1);
+            this.digest.schedule(digestDay, String(this.config.digestTime || '19:00'));
+            if (digestDay >= 0) {
+                this.digest.watch();
+            }
+            // the button "Open in Lampa" under the notes in Telegram
+            this.messenger.watch();
         } catch (error) {
             this.log.error(`Error preparing database: ${error.message}`);
             this.terminate(11);
@@ -332,24 +347,11 @@ class MovieSwipe extends utils.Adapter {
      * @param {Record<string, unknown>} match match with text and poster
      */
     async notifyMatch(match) {
-        await this.notify({ text: String(match.text), poster: match.poster ? String(match.poster) : '' });
-    }
-
-    /**
-     * Sends a note to the messenger of the household settings; telegram gets a poster as a photo
-     *
-     * @param {{ text: string, poster?: string }} note text and poster URL
-     */
-    async notify(note) {
-        const target = String(this.config.householdNotify || '').trim();
-        if (!/^[\w-]+\.\d+$/.test(target)) {
-            return;
-        }
-        const message =
-            target.startsWith('telegram.') && note.poster
-                ? { text: note.poster, type: 'photo', caption: note.text }
-                : { text: note.text, message: note.text, subject: 'MovieSwipe' };
-        await this.sendToAsync(target, 'send', message);
+        await this.messenger.send({
+            text: String(match.text),
+            poster: match.poster ? String(match.poster) : '',
+            id: match.id ? String(match.id) : '',
+        });
     }
 
     /**
@@ -697,6 +699,11 @@ class MovieSwipe extends utils.Adapter {
     }
 
     async onStateChange(id, state) {
+        // the button "Open in Lampa" of a Telegram note (written by telegram.N with ack)
+        if (!id.startsWith(`${this.namespace}.`)) {
+            await this.messenger.onForeignState(id, state).catch(e => this.log.warn(`Telegram button: ${e.message}`));
+            return;
+        }
         if (!state || state.ack) {
             return;
         }
@@ -831,6 +838,7 @@ class MovieSwipe extends utils.Adapter {
                 this.lampa.stop();
             }
 
+            this.messenger.stop();
             if (this.digest) {
                 this.digest.stop();
                 this.digest = null;

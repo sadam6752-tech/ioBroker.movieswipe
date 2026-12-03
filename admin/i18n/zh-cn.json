@@ -128,7 +128,7 @@
   "Household": "家庭",
   "household_intro": "每个人在 MovieSwipe 应用中输入自己的名字（设置 → 你的名字）。应用随后把滑动发送给适配器，两人或以上都喜欢的标题即为匹配：应用在收藏中显示它，状态 household.* 保存它，消息发送到下方的通讯工具。AI 助手可找到匹配并按家庭口味推荐标题。",
   "Send matches to": "匹配发送到",
-  "help_householdNotify": "通讯工具实例，例如 telegram.0（带海报）、pushover.0、whatsapp-cmb.0、signal-cmb.0 或 email.0。留空：仅写入状态 household.*。",
+  "help_householdNotify": "Telegram 收到的每张海报都带有“在 Lampa 中打开”按钮。关闭：只写 household.* 状态",
   "Language of the notes": "消息语言",
   "System language": "系统语言",
   "Weekly digest of new titles": "每周新片摘要",
@@ -146,5 +146,10 @@
   "extras_intro": "预告片和观看渠道来自 TMDB（需要适配器的 TMDB API 密钥）。预告片可在电视上的 Lampa 中播放，或通过适配器 ioBroker.youtube-remote 在电视的 YouTube 应用中播放；MovieSwipe 应用的卡片和 AI 助手都提供这两种方式。",
   "youtube-remote instance": "youtube-remote 实例",
   "Country for where to watch": "观看渠道的国家",
-  "help_watchCountry": "两个字母，例如 CN；留空：TMDB 语言所在国家"
+  "help_watchCountry": "两个字母，例如 CN；留空：TMDB 语言所在国家",
+  "Titles of the last days": "最近几天的片子",
+  "help_digestDays": "摘要包含这些天内加入数据库（且尚未发送过）的片子",
+  "Number of titles": "片子数量",
+  "help_digestCount": "发送评分最高的新片",
+  "help_youtubeRemote": "在 ioBroker.youtube-remote 中配对的电视的 YouTube 应用里播放预告片"
 }

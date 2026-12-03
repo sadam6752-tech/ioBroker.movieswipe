@@ -128,7 +128,7 @@
   "Household": "Haushalt",
   "household_intro": "Jede Person trägt in der MovieSwipe-App ihren Namen ein (Einstellungen → Dein Name). Die App schickt dann die Swipes an den Adapter, und ein Titel, den zwei oder mehr Personen mögen, ist ein Treffer: die App zeigt ihn unter Favoriten, die Zustände household.* enthalten ihn, und die Nachricht geht an den Messenger unten. KI-Agenten finden die Treffer und schlagen Titel nach dem Geschmack des Haushalts vor.",
   "Send matches to": "Treffer senden an",
-  "help_householdNotify": "Instanz eines Messengers, z. B. telegram.0 (mit Poster), pushover.0, whatsapp-cmb.0, signal-cmb.0 oder email.0. Leer: nur die Zustände household.*.",
+  "help_householdNotify": "Telegram erhält jedes Poster mit einer Schaltfläche „In Lampa öffnen“. Aus: nur die Zustände household.*",
   "Language of the notes": "Sprache der Nachrichten",
   "System language": "Systemsprache",
   "Weekly digest of new titles": "Wöchentliche Übersicht neuer Titel",
@@ -146,5 +146,10 @@
   "extras_intro": "Trailer und Streaming-Angebote kommen von TMDB (der TMDB-API-Schlüssel des Adapters wird gebraucht). Ein Trailer läuft in Lampa auf einem TV oder in der YouTube-App eines TV über den Adapter ioBroker.youtube-remote; die Karte der MovieSwipe-App und die KI-Agenten bieten beides an.",
   "youtube-remote instance": "youtube-remote-Instanz",
   "Country for where to watch": "Land für Streaming-Angebote",
-  "help_watchCountry": "Zwei Buchstaben, z. B. DE; leer: das Land der TMDB-Sprache"
+  "help_watchCountry": "Zwei Buchstaben, z. B. DE; leer: das Land der TMDB-Sprache",
+  "Titles of the last days": "Titel der letzten Tage",
+  "help_digestDays": "Die Übersicht enthält die Titel, die in so vielen Tagen in die Datenbank kamen (und noch in keiner Übersicht waren)",
+  "Number of titles": "Anzahl der Titel",
+  "help_digestCount": "Die am besten bewerteten neuen Titel werden gesendet",
+  "help_youtubeRemote": "Spielt Trailer in der YouTube-App eines in ioBroker.youtube-remote gekoppelten Fernsehers ab"
 }

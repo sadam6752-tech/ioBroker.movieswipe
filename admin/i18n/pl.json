@@ -128,7 +128,7 @@
   "Household": "Dom",
   "household_intro": "Każdy wpisuje swoje imię w aplikacji MovieSwipe (Ustawienia → Twoje imię). Aplikacja wysyła wtedy przesunięcia do adaptera, a tytuł, który podoba się dwóm lub więcej osobom, jest dopasowaniem: aplikacja pokazuje go w Ulubionych, stany household.* go zawierają, a wiadomość trafia do komunikatora poniżej. Agenci AI znajdują dopasowania i proponują tytuły według gustu domowników.",
   "Send matches to": "Wysyłaj dopasowania do",
-  "help_householdNotify": "Instancja komunikatora, np. telegram.0 (z plakatem), pushover.0, whatsapp-cmb.0, signal-cmb.0 lub email.0. Puste: tylko stany household.*.",
+  "help_householdNotify": "Telegram dostaje każdy plakat z przyciskiem „Otwórz w Lampa”. Wyłączone: tylko stany household.*",
   "Language of the notes": "Język wiadomości",
   "System language": "Język systemu",
   "Weekly digest of new titles": "Cotygodniowe zestawienie nowych tytułów",
@@ -146,5 +146,10 @@
   "extras_intro": "Zwiastuny i gdzie obejrzeć pochodzą z TMDB (potrzebny jest klucz API TMDB adaptera). Zwiastun odtwarza się w Lampa na TV lub w aplikacji YouTube na TV przez adapter ioBroker.youtube-remote; karta aplikacji MovieSwipe i agenci AI oferują oba.",
   "youtube-remote instance": "Instancja youtube-remote",
   "Country for where to watch": "Kraj dla gdzie obejrzeć",
-  "help_watchCountry": "Dwie litery, np. PL; puste: kraj języka TMDB"
+  "help_watchCountry": "Dwie litery, np. PL; puste: kraj języka TMDB",
+  "Titles of the last days": "Tytuły z ostatnich dni",
+  "help_digestDays": "Zestawienie zawiera tytuły, które trafiły do bazy w tylu dniach (i nie były jeszcze w zestawieniu)",
+  "Number of titles": "Liczba tytułów",
+  "help_digestCount": "Wysyłane są najwyżej oceniane nowe tytuły",
+  "help_youtubeRemote": "Odtwarza zwiastuny w aplikacji YouTube telewizora sparowanego w ioBroker.youtube-remote"
 }

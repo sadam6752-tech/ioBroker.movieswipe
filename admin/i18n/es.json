@@ -128,7 +128,7 @@
   "Household": "Hogar",
   "household_intro": "Cada persona escribe su nombre en la app MovieSwipe (Ajustes → Tu nombre). La app envía entonces los swipes al adaptador, y un título que les gusta a dos o más personas es una coincidencia: la app lo muestra en Favoritos, los estados household.* lo guardan y el mensaje va al mensajero de abajo. Los agentes de IA encuentran las coincidencias y sugieren títulos según el gusto del hogar.",
   "Send matches to": "Enviar coincidencias a",
-  "help_householdNotify": "Instancia de un mensajero, p. ej. telegram.0 (con el póster), pushover.0, whatsapp-cmb.0, signal-cmb.0 o email.0. Vacío: solo los estados household.*.",
+  "help_householdNotify": "Telegram recibe cada póster con un botón \"Abrir en Lampa\". Desactivado: solo los estados household.*",
   "Language of the notes": "Idioma de los mensajes",
   "System language": "Idioma del sistema",
   "Weekly digest of new titles": "Resumen semanal de títulos nuevos",
@@ -146,5 +146,10 @@
   "extras_intro": "Los tráileres y dónde ver vienen de TMDB (se necesita la clave API de TMDB del adaptador). Un tráiler se reproduce en Lampa en una TV o en la app de YouTube de una TV mediante el adaptador ioBroker.youtube-remote; la ficha de la app MovieSwipe y los agentes de IA ofrecen ambos.",
   "youtube-remote instance": "Instancia de youtube-remote",
   "Country for where to watch": "País para dónde ver",
-  "help_watchCountry": "Dos letras, p. ej. ES; vacío: el país del idioma TMDB"
+  "help_watchCountry": "Dos letras, p. ej. ES; vacío: el país del idioma TMDB",
+  "Titles of the last days": "Títulos de los últimos días",
+  "help_digestDays": "El resumen tiene los títulos que entraron en la base de datos en estos días (y aún no estuvieron en un resumen)",
+  "Number of titles": "Número de títulos",
+  "help_digestCount": "Se envían los títulos nuevos con la mejor valoración",
+  "help_youtubeRemote": "Reproduce tráileres en la app de YouTube de una TV emparejada en ioBroker.youtube-remote"
 }

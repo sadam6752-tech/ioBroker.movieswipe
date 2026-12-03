@@ -128,7 +128,7 @@
   "Household": "Семья",
   "household_intro": "Каждый вводит своё имя в приложении MovieSwipe (Настройки → Ваше имя). Тогда приложение отправляет свайпы адаптеру, и фильм, который понравился двоим или больше, становится совпадением: приложение показывает его в Избранном, состояния household.* хранят его, а сообщение уходит в мессенджер ниже. ИИ-агенты видят совпадения и подбирают фильмы по вкусу семьи.",
   "Send matches to": "Отправлять совпадения в",
-  "help_householdNotify": "Инстанс мессенджера, например telegram.0 (с постером), pushover.0, whatsapp-cmb.0, signal-cmb.0 или email.0. Пусто: только состояния household.*.",
+  "help_householdNotify": "В Telegram каждый постер приходит с кнопкой «Открыть в Lampa». Выключено: только состояния household.*",
   "Language of the notes": "Язык сообщений",
   "System language": "Язык системы",
   "Weekly digest of new titles": "Еженедельная подборка новинок",
@@ -146,5 +146,10 @@
   "extras_intro": "Трейлеры и «где посмотреть» берутся из TMDB (нужен TMDB API-ключ адаптера). Трейлер запускается в Lampa на ТВ или в приложении YouTube на ТВ через адаптер ioBroker.youtube-remote; карточка в приложении MovieSwipe и ИИ-агенты предлагают оба варианта.",
   "youtube-remote instance": "Инстанс youtube-remote",
   "Country for where to watch": "Страна для «где посмотреть»",
-  "help_watchCountry": "Две буквы, например DE; пусто: страна языка TMDB"
+  "help_watchCountry": "Две буквы, например DE; пусто: страна языка TMDB",
+  "Titles of the last days": "Фильмы за последние дни",
+  "help_digestDays": "В подборку попадают фильмы, появившиеся в базе за столько дней (и ещё не бывшие в подборке)",
+  "Number of titles": "Сколько фильмов",
+  "help_digestCount": "Отправляются новинки с самым высоким рейтингом",
+  "help_youtubeRemote": "Запускает трейлеры в приложении YouTube на ТВ, сопряжённом в ioBroker.youtube-remote"
 }

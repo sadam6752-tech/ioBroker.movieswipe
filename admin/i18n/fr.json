@@ -128,7 +128,7 @@
   "Household": "Foyer",
   "household_intro": "Chacun saisit son nom dans l'app MovieSwipe (Paramètres → Votre nom). L'app envoie alors les swipes à l'adaptateur, et un titre aimé par deux personnes ou plus est un match : l'app l'affiche dans les Favoris, les états household.* le contiennent et le message part vers la messagerie ci-dessous. Les agents IA trouvent les matchs et proposent des titres selon le goût du foyer.",
   "Send matches to": "Envoyer les matchs à",
-  "help_householdNotify": "Instance d'une messagerie, p. ex. telegram.0 (avec l'affiche), pushover.0, whatsapp-cmb.0, signal-cmb.0 ou email.0. Vide : seulement les états household.*.",
+  "help_householdNotify": "Telegram reçoit chaque affiche avec un bouton « Ouvrir dans Lampa ». Désactivé : seulement les états household.*",
   "Language of the notes": "Langue des messages",
   "System language": "Langue du système",
   "Weekly digest of new titles": "Résumé hebdomadaire des nouveaux titres",
@@ -146,5 +146,10 @@
   "extras_intro": "Les bandes-annonces et où regarder viennent de TMDB (la clé API TMDB de l'adaptateur est nécessaire). Une bande-annonce est lue dans Lampa sur une TV ou dans l'app YouTube d'une TV via l'adaptateur ioBroker.youtube-remote ; la fiche de l'app MovieSwipe et les agents IA proposent les deux.",
   "youtube-remote instance": "Instance youtube-remote",
   "Country for where to watch": "Pays pour où regarder",
-  "help_watchCountry": "Deux lettres, p. ex. FR ; vide : le pays de la langue TMDB"
+  "help_watchCountry": "Deux lettres, p. ex. FR ; vide : le pays de la langue TMDB",
+  "Titles of the last days": "Titres des derniers jours",
+  "help_digestDays": "Le résumé contient les titres arrivés dans la base pendant ce nombre de jours (et pas encore envoyés)",
+  "Number of titles": "Nombre de titres",
+  "help_digestCount": "Les nouveaux titres les mieux notés sont envoyés",
+  "help_youtubeRemote": "Lit les bandes-annonces dans l’app YouTube d’une TV associée dans ioBroker.youtube-remote"
 }
