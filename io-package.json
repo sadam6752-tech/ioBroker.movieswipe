@@ -252,7 +252,12 @@
         "youtubeRemote": "youtube-remote.0",
         "watchCountry": "",
         "digestDays": 7,
-        "digestCount": 5
+        "digestCount": 5,
+        "digestMovies": true,
+        "digestSeries": true,
+        "digestCartoons": true,
+        "digestAnime": true,
+        "digestGenres": []
     },
     "objects": [],
     "instanceObjects": [

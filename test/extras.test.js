@@ -213,24 +213,32 @@ describe('Weekly digest', () => {
         assert.strictEqual(new Date(nextRun(5, '19:00', wed)).getDate(), 4);
     });
 
-    it('titles new in the last days, highest rated first; the best of the last years until it watched long enough', async () => {
+    it('titles new in the last days by section, highest rated first; the best of the last years until it watched long enough', async () => {
         let ids = ['a', 'b'];
+        const TYPE = { a: 'movie', b: 'series', c: 'movie', d: 'series', e: 'movie', f: 'anime' };
+        const GENRE = { a: 'drama', b: 'drama', c: 'comedy', d: 'drama', e: 'drama', f: 'fantasy' };
         const ranked = [];
+        const searched = [];
         const sent = [];
         const search = {
             run: async (op, args, exclude) => {
                 if (op === 'ids') return ids;
-                if (op === 'search') return { movies: [{ id: 'a' }, { id: 'b' }] };
+                if (op === 'search') {
+                    searched.push(args);
+                    return { movies: ['a', 'b'].filter(id => TYPE[id] === args.type).map(id => ({ id })) };
+                }
                 if (op === 'rank') {
-                    ranked.push({ ids: args.ids, count: args.count, exclude, taste: args.tasteIds });
+                    ranked.push({ ids: args.ids, count: args.count, exclude, taste: args.tasteIds, types: args.types });
                     const movies = args.ids
                         .filter(id => !exclude.includes(id))
+                        .filter(id => args.types.includes(TYPE[id]))
+                        .filter(id => !args.genres.length || args.genres.includes(GENRE[id]))
                         .map(id => ({
                             id,
                             title: `T${id}`,
                             year: 2026,
                             rating: 7.5,
-                            genres: ['drama'],
+                            genres: [GENRE[id]],
                             poster: `p-${id}`,
                         }));
                     return { total: movies.length, movies: movies.slice(0, args.count) };
@@ -238,6 +246,7 @@ describe('Weekly digest', () => {
             },
         };
         const adapter = fakeAdapter();
+        let types = ['movie', 'series'];
         const make = () =>
             new Digest(adapter, dir, {
                 search,
@@ -247,16 +256,28 @@ describe('Weekly digest', () => {
                 language: () => 'ru',
                 days: () => 7,
                 count: () => 2,
+                types: () => types,
+                genres: () => [],
             });
         const DAY = 24 * 60 * 60 * 1000;
         const t0 = Date.now() - 20 * DAY;
         const d = make();
-        // the first look: a and b were there before; nothing new yet: the best of the last years
+        // the first look: a and b were there before; nothing new yet: the best of the last years, per section
         const first = await d.newTitles({ now: t0 });
         assert.strictEqual(first.first, true);
-        assert.deepStrictEqual(ranked[1].ids, ['a', 'b']);
-        assert.strictEqual(ranked[1].taste, undefined);
-        assert.strictEqual(ranked[1].count, 2);
+        assert.deepStrictEqual(
+            searched.map(s => s.type),
+            ['movie', 'series'],
+        );
+        assert.deepStrictEqual(
+            first.sections.map(s => [s.type, s.movies.map(m => m.id)]),
+            [
+                ['movie', ['a']],
+                ['series', ['b']],
+            ],
+        );
+        assert.strictEqual(ranked[2].taste, undefined);
+        assert.strictEqual(ranked[2].count, 2);
 
         // c and d come one and ten days later
         ids = ['a', 'b', 'c'];
@@ -269,6 +290,11 @@ describe('Weekly digest', () => {
             fresh.movies.map(m => m.id),
             ['d'],
         );
+        assert.deepStrictEqual(
+            fresh.sections.map(s => s.type),
+            ['series'],
+            'empty sections are left out',
+        );
         assert.strictEqual(fresh.first, false);
         const wider = await again.newTitles({ now: t0 + 12 * DAY, days: 30 });
         assert.deepStrictEqual(
@@ -276,20 +302,31 @@ describe('Weekly digest', () => {
             ['c'],
             'd was sent already',
         );
+        const onlySeries = await again.newTitles({ now: t0 + 12 * DAY, days: 11, types: ['series'] });
+        assert.deepStrictEqual(onlySeries.movies, []);
+        const comedy = await again.newTitles({ now: t0 + 12 * DAY, days: 11, genres: ['drama'] });
+        assert.deepStrictEqual(comedy.movies, [], 'c is a comedy');
         const byTaste = await again.newTitles({ now: t0 + 12 * DAY, byTaste: true });
         assert.deepStrictEqual(ranked[ranked.length - 1].taste, ['w']);
         assert.strictEqual(byTaste.days, 7);
 
-        // run: the state and the messenger get the head and the titles
-        ids = ['a', 'b', 'c', 'd', 'e'];
+        // run: the state and the messenger get the head and the titles in sections
+        types = []; // none ticked: all sections
+        ids = ['a', 'b', 'c', 'd', 'e', 'f'];
         await again.observe(Date.now());
         await again.run();
         assert.strictEqual(sent[0].head, '🍿 Новое в MovieSwipe:');
         assert.deepStrictEqual(
-            sent[0].movies.map(m => m.id),
-            ['e'],
+            sent[0].sections.map(s => [s.title, s.movies.map(m => m.id)]),
+            [
+                ['🎬 Фильмы', ['e']],
+                ['🐉 Аниме', ['f']],
+            ],
         );
-        assert.strictEqual(adapter.states['household.digest'], '🍿 Новое в MovieSwipe:\n• Te (2026) ★ 7.5 · drama');
+        assert.strictEqual(
+            adapter.states['household.digest'],
+            '🍿 Новое в MovieSwipe:\n\n🎬 Фильмы\n• Te (2026) ★ 7.5 · drama\n\n🐉 Аниме\n• Tf (2026) ★ 7.5 · fantasy',
+        );
         again.stop();
     });
 
@@ -367,6 +404,21 @@ describe('Notes to the messenger', () => {
         const mail = setup('email.0', null);
         await mail.m.sendDigest(digest, x => x.title);
         assert.deepStrictEqual(mail.sent[0].message, { text: 'H\n• A', message: 'H\n• A', subject: 'MovieSwipe' });
+        const two = setup('telegram.0', null);
+        await two.m.sendDigest(
+            {
+                ...digest,
+                sections: [
+                    { title: '🎬 Фильмы', movies: [{ id: 'kp-1', title: 'A', poster: 'https://p/a' }] },
+                    { title: '📺 Сериалы', movies: [{ id: 'kp-2', title: 'B', poster: 'https://p/b' }] },
+                ],
+            },
+            x => x.title,
+        );
+        assert.deepStrictEqual(
+            two.sent.map(x => x.message.text),
+            ['H', '🎬 Фильмы', 'https://p/a', '📺 Сериалы', 'https://p/b'],
+        );
     });
 
     it('the button opens the title in Lampa and answers the press', async () => {

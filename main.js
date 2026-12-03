@@ -205,6 +205,17 @@ class MovieSwipe extends utils.Adapter {
                 language: () => this.config.notifyLanguage || this.systemLanguage,
                 days: () => Number(this.config.digestDays) || 7,
                 count: () => Number(this.config.digestCount) || 5,
+                // sections of the digest; none ticked counts as all
+                types: () =>
+                    [
+                        ['movie', this.config.digestMovies],
+                        ['series', this.config.digestSeries],
+                        ['cartoon', this.config.digestCartoons],
+                        ['anime', this.config.digestAnime],
+                    ]
+                        .filter(([, on]) => on !== false)
+                        .map(([type]) => String(type)),
+                genres: () => (Array.isArray(this.config.digestGenres) ? this.config.digestGenres.map(String) : []),
             });
             const digestDay = Number(this.config.digestDay ?? -1);
             this.digest.schedule(digestDay, String(this.config.digestTime || '19:00'));

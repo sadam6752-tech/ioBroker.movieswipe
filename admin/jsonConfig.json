@@ -1142,7 +1142,7 @@
         },
         "digestCount": {
           "type": "number",
-          "label": "Number of titles",
+          "label": "Titles per section",
           "help": "help_digestCount",
           "min": 1,
           "max": 20,
@@ -1153,6 +1153,197 @@
           "md": 3,
           "lg": 2,
           "xl": 2
+        },
+        "_digestTypes": {
+          "type": "staticText",
+          "text": "Sections of the digest",
+          "hidden": "data.digestDay === -1",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "digestMovies": {
+          "type": "checkbox",
+          "label": "Movies",
+          "default": true,
+          "hidden": "data.digestDay === -1",
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "digestSeries": {
+          "type": "checkbox",
+          "label": "Series",
+          "default": true,
+          "hidden": "data.digestDay === -1",
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "digestCartoons": {
+          "type": "checkbox",
+          "label": "Cartoons",
+          "default": true,
+          "hidden": "data.digestDay === -1",
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "digestAnime": {
+          "type": "checkbox",
+          "label": "Anime",
+          "default": true,
+          "hidden": "data.digestDay === -1",
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 2,
+          "xl": 2
+        },
+        "digestGenres": {
+          "type": "select",
+          "label": "Only these genres",
+          "help": "help_digestGenres",
+          "multiple": true,
+          "options": [
+            {
+              "label": "genre_action",
+              "value": "action"
+            },
+            {
+              "label": "genre_adventure",
+              "value": "adventure"
+            },
+            {
+              "label": "genre_biography",
+              "value": "biography"
+            },
+            {
+              "label": "genre_comedy",
+              "value": "comedy"
+            },
+            {
+              "label": "genre_concert",
+              "value": "concert"
+            },
+            {
+              "label": "genre_crime",
+              "value": "crime"
+            },
+            {
+              "label": "genre_detective",
+              "value": "detective"
+            },
+            {
+              "label": "genre_documentary",
+              "value": "documentary"
+            },
+            {
+              "label": "genre_drama",
+              "value": "drama"
+            },
+            {
+              "label": "genre_erotic",
+              "value": "erotic"
+            },
+            {
+              "label": "genre_family",
+              "value": "family"
+            },
+            {
+              "label": "genre_fantasy",
+              "value": "fantasy"
+            },
+            {
+              "label": "genre_historical",
+              "value": "historical"
+            },
+            {
+              "label": "genre_horror",
+              "value": "horror"
+            },
+            {
+              "label": "genre_kids",
+              "value": "kids"
+            },
+            {
+              "label": "genre_comic",
+              "value": "comic"
+            },
+            {
+              "label": "genre_melodrama",
+              "value": "melodrama"
+            },
+            {
+              "label": "genre_music",
+              "value": "music"
+            },
+            {
+              "label": "genre_musical",
+              "value": "musical"
+            },
+            {
+              "label": "genre_mystery",
+              "value": "mystery"
+            },
+            {
+              "label": "genre_noir",
+              "value": "noir"
+            },
+            {
+              "label": "genre_reality",
+              "value": "reality"
+            },
+            {
+              "label": "genre_romance",
+              "value": "romance"
+            },
+            {
+              "label": "genre_sci-fi",
+              "value": "sci-fi"
+            },
+            {
+              "label": "genre_short",
+              "value": "short"
+            },
+            {
+              "label": "genre_sport",
+              "value": "sport"
+            },
+            {
+              "label": "genre_talk-show",
+              "value": "talk-show"
+            },
+            {
+              "label": "genre_thriller",
+              "value": "thriller"
+            },
+            {
+              "label": "genre_war",
+              "value": "war"
+            },
+            {
+              "label": "genre_western",
+              "value": "western"
+            }
+          ],
+          "default": [],
+          "hidden": "data.digestDay === -1",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
         }
       }
     },

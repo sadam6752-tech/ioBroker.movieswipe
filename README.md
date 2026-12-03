@@ -147,7 +147,7 @@ watch from the movie database. All commands are sent with `sendTo("movieswipe.0"
 | `matches` | no | Titles two or more people of the household liked in the app (see [Household](#household)) |
 | `trailer` | yes | The YouTube trailers of a title with their links; with `on: "lampa"` or `on: "youtube"` it plays one on a TV (see [Trailers and where to watch](#trailers-and-where-to-watch)) |
 | `whereToWatch` | no | Where a title can be watched in a country: subscription, free, with ads, rent, buy, and a JustWatch link |
-| `newTitles` | no | The highest rated titles that came into the database in the last days (`days`, `count`; default: the digest settings), not sent in a digest yet; `byTaste` puts the taste of the household first |
+| `newTitles` | no | The highest rated titles that came into the database in the last days, not sent in a digest yet, in sections by type; `days`, `count` (per section), `types` (movie, series, cartoon, anime), `genres` (any of them) default to the digest settings; `byTaste` puts the taste of the household first |
 | `markMovie` | history | Mark a title as `watched` or `skipped` (never suggested again), or `clear` the mark |
 | `history` | no | What was suggested, watched or skipped in a period (`days`, or `from` / `to`) |
 | `genres` | no | Genre and mood keys of the database |
@@ -213,7 +213,7 @@ The likes also feed the taste of the household for the agents (`tasteProfile`, `
 
 **Language of the notes** sets the language of the match and digest texts (default: the system language of ioBroker).
 
-**Weekly digest**: with a weekday and a time (tab Household) the adapter sends the highest rated titles that came into the database in the last days (**Titles of the last days**, default 7) to the same messenger, as many as **Number of titles** (default 5), leaving out what was watched, skipped or already sent in a digest. Telegram gets a head line and each title as a poster with the button **📺 Open in Lampa**. The database has no date of addition, so the adapter looks every 6 hours which titles are new; until it has watched for the whole period and found nothing, a digest has the best titles of the last two years. The text is also in `household.digest`.
+**Weekly digest**: with a weekday and a time (tab Household) the adapter sends the highest rated titles that came into the database in the last days (**Titles of the last days**, default 7) to the same messenger in sections **Movies**, **Series**, **Cartoons** and **Anime** (each can be switched off), as many per section as **Titles per section** (default 5); **Only these genres** limits the digest to titles of any of the chosen genres (empty: all). It leaves out what was watched, skipped or already sent in a digest. Telegram gets a head line, the title of each section and each title as a poster with the button **📺 Open in Lampa**. The database has no date of addition, so the adapter looks every 6 hours which titles are new; until it has watched for the whole period and found nothing, a digest has the best titles of the last two years. The text is also in `household.digest`.
 
 ### Trailers and where to watch
 
@@ -333,7 +333,7 @@ A device sends what changed a few seconds after the change and gets the changes 
 ### **WORK IN PROGRESS**
 - (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
 - (sadam6752-tech) Telegram: matches and digest titles come with a button "📺 Open in Lampa" that opens the card on a Lampa device
-- (sadam6752-tech) Weekly digest: each title as a poster in Telegram; new settings "Titles of the last days" and "Number of titles" (highest rated first); titles already sent are not sent again
+- (sadam6752-tech) Weekly digest: sections Movies, Series, Cartoons and Anime with the highest rated new titles of each; settings for the sections, "Only these genres", "Titles of the last days" and "Titles per section"; each title as a poster in Telegram; titles already sent are not sent again; agent command `newTitles` takes `types` and `genres`
 - (sadam6752-tech) Settings: the messenger and the youtube-remote instance are chosen from a list of the installed instances
 - (sadam6752-tech) Development dependencies: @iobroker/dev-server removed (not used; it brought most of the reported vulnerabilities), the others updated within their ranges
 
