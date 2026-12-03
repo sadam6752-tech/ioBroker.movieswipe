@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "movieswipe",
-    "version": "1.9.2",
+    "version": "1.10.0",
     "news": {
+      "1.10.0": {
+        "en": "Both databases: PoiskKino and TMDB can be kept and synced side by side, the MovieSwipe app chooses the catalog, AI agents search both; own settings tabs and sync intervals per source; the PoiskKino database is saved once per run; TMDB languages given as full codes (de-DE) are synced correctly",
+        "de": "Beide Datenbanken: PoiskKino und TMDB können nebeneinander gehalten und synchronisiert werden, die MovieSwipe-App wählt den Katalog, KI-Agenten suchen in beiden; eigene Einstellungs-Tabs und Synchronisationsintervalle je Quelle; die PoiskKino-Datenbank wird einmal pro Lauf gespeichert; TMDB-Sprachen als vollständiger Code (de-DE) werden richtig synchronisiert",
+        "ru": "Обе базы: ПоискКино и TMDB можно держать и синхронизировать одновременно, приложение MovieSwipe выбирает каталог, ИИ-агенты ищут в обеих; отдельные вкладки настроек и интервалы синхронизации для каждого источника; база ПоискКино сохраняется один раз за прогон; языки TMDB с полным кодом (de-DE) синхронизируются правильно",
+        "pt": "Ambas as bases: PoiskKino e TMDB podem ser mantidas e sincronizadas lado a lado, a app MovieSwipe escolhe o catálogo, os agentes de IA pesquisam em ambas; separadores de definições e intervalos de sincronização próprios por fonte; a base PoiskKino é guardada uma vez por execução; idiomas TMDB com código completo (de-DE) são sincronizados corretamente",
+        "nl": "Beide databases: PoiskKino en TMDB kunnen naast elkaar worden bewaard en gesynchroniseerd, de MovieSwipe-app kiest de catalogus, AI-agenten zoeken in beide; eigen instellingentabbladen en synchronisatie-intervallen per bron; de PoiskKino-database wordt één keer per run opgeslagen; TMDB-talen als volledige code (de-DE) worden correct gesynchroniseerd",
+        "fr": "Les deux bases : PoiskKino et TMDB peuvent être conservées et synchronisées côte à côte, l’application MovieSwipe choisit le catalogue, les agents IA cherchent dans les deux ; onglets de réglages et intervalles de synchronisation propres à chaque source ; la base PoiskKino est enregistrée une fois par exécution ; les langues TMDB en code complet (de-DE) sont synchronisées correctement",
+        "it": "Entrambi i database: PoiskKino e TMDB possono essere mantenuti e sincronizzati insieme, l’app MovieSwipe sceglie il catalogo, gli agenti IA cercano in entrambi; schede di impostazioni e intervalli di sincronizzazione propri per ogni fonte; il database PoiskKino viene salvato una volta per esecuzione; le lingue TMDB con codice completo (de-DE) vengono sincronizzate correttamente",
+        "es": "Ambas bases de datos: PoiskKino y TMDB pueden mantenerse y sincronizarse a la vez, la app MovieSwipe elige el catálogo, los agentes de IA buscan en ambas; pestañas de ajustes e intervalos de sincronización propios por fuente; la base de PoiskKino se guarda una vez por ejecución; los idiomas de TMDB con código completo (de-DE) se sincronizan correctamente",
+        "pl": "Obie bazy: PoiskKino i TMDB można trzymać i synchronizować równolegle, aplikacja MovieSwipe wybiera katalog, agenci AI szukają w obu; własne karty ustawień i interwały synchronizacji dla każdego źródła; baza PoiskKino jest zapisywana raz na przebieg; języki TMDB z pełnym kodem (de-DE) są synchronizowane poprawnie",
+        "uk": "Обидві бази: ПоискКино і TMDB можна тримати й синхронізувати одночасно, застосунок MovieSwipe вибирає каталог, ШІ-агенти шукають в обох; окремі вкладки налаштувань та інтервали синхронізації для кожного джерела; база ПоискКино зберігається один раз за прогін; мови TMDB з повним кодом (de-DE) синхронізуються правильно",
+        "zh-cn": "两个数据库：PoiskKino 和 TMDB 可同时保留和同步，MovieSwipe 应用选择目录，AI 助手在两者中搜索；每个来源有自己的设置标签页和同步间隔；PoiskKino 数据库每次运行只保存一次；以完整代码（de-DE）指定的 TMDB 语言现在能正确同步"
+      },
       "1.9.2": {
         "en": "MovieSwipe app: an open card of a TMDB title no longer repeats requests to TMDB with a key saved in the browser",
         "de": "MovieSwipe-App: Eine geöffnete Karte eines TMDB-Titels wiederholt keine Anfragen an TMDB mehr mit einem im Browser gespeicherten Schlüssel",
@@ -80,19 +93,6 @@
         "pl": "Dokumentacja kodu: lint ioBroker przechodzi bez ostrzeżeń. Bez zmian w działaniu.",
         "uk": "Документація коду: перевірка lint від ioBroker проходить без попереджень. Поведінка не змінилася.",
         "zh-cn": "代码文档：ioBroker 的 lint 检查无任何警告。功能行为没有变化。"
-      },
-      "1.7.0": {
-        "en": "The MovieSwipe app speaks the eleven languages of ioBroker, the Lampa plugin the languages of Lampa; countries are stored as language-neutral codes.",
-        "de": "Die MovieSwipe-App spricht die elf Sprachen von ioBroker, das Lampa-Plugin die Sprachen von Lampa; Länder werden als sprachneutrale Codes gespeichert.",
-        "ru": "Приложение MovieSwipe говорит на одиннадцати языках ioBroker, плагин Lampa — на языках Lampa; страны хранятся в виде кодов, не зависящих от языка.",
-        "pt": "A app MovieSwipe fala os onze idiomas do ioBroker e o plugin Lampa os idiomas do Lampa; os países são guardados como códigos neutros.",
-        "nl": "De MovieSwipe-app spreekt de elf talen van ioBroker, de Lampa-plug-in de talen van Lampa; landen worden als taalneutrale codes opgeslagen.",
-        "fr": "L’application MovieSwipe parle les onze langues d’ioBroker, le plugin Lampa les langues de Lampa ; les pays sont enregistrés sous forme de codes neutres.",
-        "it": "L’app MovieSwipe parla le undici lingue di ioBroker, il plugin Lampa le lingue di Lampa; i paesi sono salvati come codici neutri.",
-        "es": "La app MovieSwipe habla los once idiomas de ioBroker y el plugin de Lampa los idiomas de Lampa; los países se guardan como códigos neutros.",
-        "pl": "Aplikacja MovieSwipe mówi w jedenastu językach ioBroker, wtyczka Lampa w językach Lampa; kraje są zapisywane jako neutralne kody.",
-        "uk": "Застосунок MovieSwipe розмовляє одинадцятьма мовами ioBroker, плагін Lampa — мовами Lampa; країни зберігаються як незалежні від мови коди.",
-        "zh-cn": "MovieSwipe 应用支持 ioBroker 的十一种语言，Lampa 插件支持 Lampa 的语言；国家以与语言无关的代码保存。"
       }
     },
     "titleLang": {
@@ -206,6 +206,7 @@
     "certPrivate": "",
     "certChained": "",
     "dataSource": "poiskkino",
+    "bothSources": false,
     "tmdbApiKey": "",
     "tmdbLanguage": "",
     "tmdbExtraLanguages": [],
@@ -224,6 +225,7 @@
     "syncScheduled": false,
     "syncScheduledTime": "03:00",
     "syncInterval": 24,
+    "tmdbSyncInterval": 24,
     "maxRequestsPerRun": 250,
     "dailyRequestLimit": 200,
     "preserveSyncProgress": true,

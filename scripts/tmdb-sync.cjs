@@ -639,7 +639,16 @@ function tmdbFiles(language) {
  * @returns {string} TMDB language (de-DE …)
  */
 function tmdbLanguage(lang) {
-    return LANGUAGES[String(lang || 'en').toLowerCase()] || LANGUAGES.en;
+    const s = String(lang || 'en')
+        .trim()
+        .toLowerCase()
+        .replace('_', '-');
+    // a key (de) or a TMDB code (de-DE): the adapter passes TMDB codes to the script
+    const full = Object.values(LANGUAGES).find(code => code.toLowerCase() === s);
+    if (full) {
+        return full;
+    }
+    return LANGUAGES[s] || LANGUAGES[s.startsWith('zh') ? 'zh-cn' : s.split('-')[0]] || LANGUAGES.en;
 }
 
 /**

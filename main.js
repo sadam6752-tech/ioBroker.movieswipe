@@ -60,6 +60,8 @@ class MovieSwipe extends utils.Adapter {
         this.unloading = false;
         this.syncManager = null;
         this.dbStore = null;
+        // the databases by source (both when bothSources is set)
+        this.stores = {};
         this.movieSearch = null;
         this.tmdbOnline = null;
         this.history = null;
@@ -132,49 +134,49 @@ class MovieSwipe extends utils.Adapter {
         // the lasting copy in the ioBroker file storage
         try {
             const dataDir = utils.getAbsoluteInstanceDataDir(this);
-            this.dbStore = new DbStore(
-                this,
-                dataDir,
-                path.join(__dirname, 'www/data/movies-poiskkino.json'),
-                path.join(utils.getAbsoluteDefaultDataDir(), this.namespace, 'movies-poiskkino.backup.json'),
-                path.join(__dirname, 'scripts/.sync-progress.json'),
-                this.config.dataSource,
-                tmdbLanguage(this.config.tmdbLanguage || this.systemLanguage),
-                this.config.tmdbOnline === true ? [] : this.extraLanguages().map(tmdbLanguage),
-            );
-            await this.dbStore.init();
-            // TMDB online mode: no own database, every request asks TMDB (slower than the cache of an own database)
-            this.tmdbOnline =
-                this.config.dataSource === 'tmdb' && this.config.tmdbOnline === true
-                    ? new TmdbOnline(this, {
-                          apiKey: String(this.config.tmdbApiKey || '').trim(),
-                          language: this.config.tmdbLanguage || this.systemLanguage,
-                          dailyLimit: this.config.tmdbDailyLimit,
-                          filters: {
-                              minVotes: this.config.tmdbMinVotes,
-                              minRating: this.config.tmdbMinRating,
-                              yearStart: this.config.tmdbYearStart,
-                              yearEnd: this.config.tmdbYearEnd,
-                              series: this.config.tmdbSeries,
-                          },
-                          dataDir,
-                      })
-                    : null;
+            const mainSource = this.config.dataSource === 'tmdb' ? 'tmdb' : 'poiskkino';
+            const otherSource = mainSource === 'tmdb' ? 'poiskkino' : 'tmdb';
+            // TMDB online mode: no own database, every request asks TMDB (slower than the cache of an own database);
+            // not with both databases kept
+            const online = mainSource === 'tmdb' && this.config.tmdbOnline === true && !this.bothSources();
+            // the database of the chosen source and, when both are kept, the one of the other source
+            this.stores = {};
+            for (const source of this.bothSources() ? [mainSource, otherSource] : [mainSource]) {
+                const store = new DbStore(
+                    this,
+                    dataDir,
+                    path.join(__dirname, 'www/data/movies-poiskkino.json'),
+                    path.join(utils.getAbsoluteDefaultDataDir(), this.namespace, 'movies-poiskkino.backup.json'),
+                    path.join(__dirname, 'scripts/.sync-progress.json'),
+                    source,
+                    tmdbLanguage(this.config.tmdbLanguage || this.systemLanguage),
+                    online ? [] : this.extraLanguages().map(tmdbLanguage),
+                );
+                await store.init();
+                this.stores[source] = store;
+            }
+            this.dbStore = this.stores[mainSource];
+            this.tmdbOnline = online
+                ? new TmdbOnline(this, {
+                      apiKey: String(this.config.tmdbApiKey || '').trim(),
+                      language: this.config.tmdbLanguage || this.systemLanguage,
+                      dailyLimit: this.config.tmdbDailyLimit,
+                      filters: {
+                          minVotes: this.config.tmdbMinVotes,
+                          minRating: this.config.tmdbMinRating,
+                          yearStart: this.config.tmdbYearStart,
+                          yearEnd: this.config.tmdbYearEnd,
+                          series: this.config.tmdbSeries,
+                      },
+                      dataDir,
+                  })
+                : null;
             if (this.tmdbOnline) {
                 this.log.info('TMDB online mode: no own database, every request asks TMDB');
             }
-            // the databases of the further languages: agents get titles and descriptions in the language they ask in
-            const extras = new Map(
-                this.dbStore.extraLanguages.map(l => [
-                    languageKey(l),
-                    new MovieSearch(this, this.dbStore.fileOf(l) || ''),
-                ]),
-            );
-            this.languageSearch = new LanguageSearch(
-                this.tmdbOnline || new MovieSearch(this, this.dbStore.dbFile),
-                this.config.dataSource === 'tmdb' ? languageKey(this.dbStore.language) : 'ru',
-                extras,
-            );
+            this.languageSearch = this.searchOf(this.dbStore);
+            // the other database, when both are kept: the agents search it before asking a service online
+            this.secondSearch = this.stores[otherSource] ? this.searchOf(this.stores[otherSource]) : null;
             this.movieSearch = this.searchWithFallbacks(this.languageSearch, dataDir);
             this.history = new AgentHistory(this, dataDir);
             await this.history.init();
@@ -233,7 +235,7 @@ class MovieSwipe extends utils.Adapter {
 
         // Sync manager
         try {
-            this.syncManager = new SyncManager(this, this.dbStore);
+            this.syncManager = new SyncManager(this, this.dbStore, this.stores);
         } catch (error) {
             this.log.error(`Failed to initialize sync manager: ${error.message}`);
         }
@@ -483,12 +485,42 @@ class MovieSwipe extends utils.Adapter {
      * @returns {string[]} language keys
      */
     extraLanguages() {
-        if (this.config.dataSource !== 'tmdb') {
+        if (this.config.dataSource !== 'tmdb' && !this.bothSources()) {
             return [];
         }
         const main = languageKey(this.config.tmdbLanguage || this.systemLanguage);
         const list = Array.isArray(this.config.tmdbExtraLanguages) ? this.config.tmdbExtraLanguages : [];
         return [...new Set(list.map(languageKey).filter(l => l && l !== main))];
+    }
+
+    /**
+     * Whether the databases of both sources are kept (setting bothSources)
+     *
+     * @returns {boolean} true when both are kept
+     */
+    bothSources() {
+        return this.config.bothSources === true;
+    }
+
+    /**
+     * The search of the agents in a database; TMDB with its further languages (agents get titles and descriptions in
+     * the language they ask in)
+     *
+     * @param {DbStore} store database
+     * @returns {LanguageSearch} search
+     */
+    searchOf(store) {
+        if (store.source !== 'tmdb') {
+            return new LanguageSearch(new MovieSearch(this, store.dbFile), 'ru');
+        }
+        const extras = new Map(
+            store.extraLanguages.map(l => [languageKey(l), new MovieSearch(this, store.fileOf(l) || '')]),
+        );
+        return new LanguageSearch(
+            this.tmdbOnline || new MovieSearch(this, store.dbFile),
+            languageKey(store.language),
+            extras,
+        );
     }
 
     /**
@@ -518,6 +550,14 @@ class MovieSwipe extends utils.Adapter {
         this.localizer = this.tmdbLookup
             ? new TmdbLocalize(this.tmdbLookup, tmdbSource ? this.dbStore.language : 'ru-RU')
             : null;
+        // the database of the other source, when both are kept
+        if (this.secondSearch) {
+            fallbacks.push(
+                tmdbSource
+                    ? { name: 'PoiskKino', ids: /^kp-/, search: this.secondSearch }
+                    : { name: 'TMDB', ids: /^tmdb-/, search: this.secondSearch },
+            );
+        }
         // TMDB online: with the PoiskKino source, and for a TMDB database that is not complete yet
         if (this.tmdbLookup && !this.tmdbOnline) {
             fallbacks.push({ name: 'TMDB', ids: /^tmdb-/, search: this.tmdbLookup });
@@ -528,7 +568,7 @@ class MovieSwipe extends utils.Adapter {
             .map(k => (typeof k === 'string' ? k : k && k.key) || '')
             .map(k => String(k).trim())
             .find(Boolean);
-        if (tmdbSource && kpKey && lookups > 0) {
+        if (tmdbSource && kpKey && lookups > 0 && !this.secondSearch) {
             fallbacks.push({
                 name: 'PoiskKino',
                 ids: /^kp-/,
@@ -606,53 +646,14 @@ class MovieSwipe extends utils.Adapter {
                     return;
                 }
 
-                if (this.config.dataSource === 'tmdb') {
-                    try {
-                        await this.syncManager.start(this.config);
-                    } catch (error) {
-                        this.log.error(error.message);
-                        await this.setStateAsync('sync.status', 'error', true);
-                        await this.setStateAsync('sync.error', error.message, true);
-                    }
-                    await this.setStateAsync('sync.start', false, true);
-                    return;
-                }
-
-                // API keys configured?
-                const apiKeys = this.config.apiKeys || [];
-                const validKeys = apiKeys.filter(item => {
-                    if (!item) {
-                        return false;
-                    }
-                    if (typeof item === 'string') {
-                        return item.trim();
-                    }
-                    return item.key && item.key.trim();
-                });
-
-                if (validKeys.length === 0) {
-                    this.log.error('No API keys configured');
+                // the chosen source and, when both databases are kept, the other one after it
+                try {
+                    await this.syncManager.syncAll(this.config);
+                } catch (error) {
+                    this.log.error(error.message);
                     await this.setStateAsync('sync.status', 'error', true);
-                    await this.setStateAsync('sync.error', 'No API keys configured', true);
-                    return;
+                    await this.setStateAsync('sync.error', error.message, true);
                 }
-
-                // Start the sync with the converted keys
-                const configWithKeys = { ...this.config, apiKeys: validKeys };
-
-                // Find a key that is not on cooldown
-                const syncIntervalHours = SyncManager.intervalHours(this.config.syncInterval);
-                const availableKey = this.syncManager.findAvailableApiKey(validKeys, syncIntervalHours);
-
-                if (!availableKey) {
-                    this.log.warn('All API keys are on cooldown. Please wait or add more keys.');
-                    await this.setStateAsync('sync.status', 'error', true);
-                    await this.setStateAsync('sync.error', 'All API keys are on cooldown', true);
-                    return;
-                }
-
-                this.log.info(`Using API key ${availableKey.index + 1}/${validKeys.length}`);
-                await this.syncManager.start(configWithKeys, availableKey.index);
 
                 // Release the button
                 await this.setStateAsync('sync.start', false, true);

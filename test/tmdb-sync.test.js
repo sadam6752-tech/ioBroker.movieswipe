@@ -318,6 +318,12 @@ describe('TMDB sync', () => {
         ]);
         assert.strictEqual(tmdbLanguage('zh-cn'), 'zh-CN');
         assert.strictEqual(tmdbLanguage(''), 'en-US');
+        // the adapter passes TMDB codes (--extra-languages de-DE): they must stay, not turn into English
+        assert.strictEqual(tmdbLanguage('de-DE'), 'de-DE');
+        assert.strictEqual(tmdbLanguage('zh-CN'), 'zh-CN');
+        assert.strictEqual(tmdbLanguage('ru_RU'), 'ru-RU');
+        assert.strictEqual(tmdbLanguage('de-AT'), 'de-DE');
+        assert.strictEqual(tmdbLanguage('xx'), 'en-US');
     });
     it('loads the titles of the main database in further languages and shares the budget of the run', async () => {
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tmdb-'));

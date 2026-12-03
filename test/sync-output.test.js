@@ -135,4 +135,172 @@ describe('automatic sync timing (AI pre-check)', () => {
             assert.ok(main.includes(`subscribeStates('${w._id}')`), `${w._id} is writable but not subscribed`);
         }
     });
+
+    describe('both databases', () => {
+        const os = require('node:os');
+        let dir;
+        beforeEach(() => {
+            dir = fs.mkdtempSync(path.join(os.tmpdir(), 'movieswipe-both-sync-'));
+        });
+        afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+        /**
+         * A manager whose scripts only record that they started
+         *
+         * @param {Record<string, unknown>} states states written
+         * @returns {{ manager: SyncManager, started: string[], pushed: string[] }} manager and records
+         */
+        function make(states) {
+            const started = [];
+            const pushed = [];
+            const store = source => ({ source, dataDir: dir, pushToStorage: async () => pushed.push(source) });
+            const adapter = {
+                log: { debug() {}, info() {}, warn() {}, error() {} },
+                setStateAsync: async (id, val) => {
+                    states[id] = val;
+                },
+                updateMovieCount: async () => {},
+            };
+            const stores = { tmdb: store('tmdb'), poiskkino: store('poiskkino') };
+            const manager = new SyncManager(adapter, stores.tmdb, stores);
+            manager.pause = 0;
+            manager.startTmdb = async () => {
+                manager.source = 'tmdb';
+                started.push('tmdb');
+            };
+            manager.startPoiskkino = async (config, index) => {
+                manager.source = 'poiskkino';
+                manager.currentApiKeyIndex = index;
+                started.push(`poiskkino:${index}`);
+            };
+            return { manager, started, pushed };
+        }
+
+        it('syncs the chosen source first, then the other one', async () => {
+            const states = {};
+            const { manager, started, pushed } = make(states);
+            const config = { dataSource: 'tmdb', bothSources: true, apiKeys: [{ key: 'a' }], syncInterval: 24 };
+            assert.strictEqual(await manager.syncAll(config), true);
+            assert.deepStrictEqual(started, ['tmdb']);
+            await manager.onClose(0, config, 'k');
+            assert.deepStrictEqual(started, ['tmdb', 'poiskkino:0']);
+            assert.strictEqual(states['sync.currentStep'], 'TMDB: Completed');
+            await manager.onClose(0, { ...config, apiKeys: [{ key: 'a' }] }, 'a');
+            assert.deepStrictEqual(pushed, ['tmdb', 'poiskkino']);
+            assert.strictEqual(states['sync.status'], 'completed');
+            assert.strictEqual(states['sync.currentStep'], 'PoiskKino: Completed');
+            // without bothSources only the chosen source
+            const one = make({});
+            await one.manager.syncAll({ ...config, bothSources: false });
+            await one.manager.onClose(0, config, 'k');
+            assert.deepStrictEqual(one.started, ['tmdb']);
+        });
+
+        it('saves the PoiskKino database once, after the last key of a run', async () => {
+            const states = {};
+            const { manager, started, pushed } = make(states);
+            manager.adapter.setStateAsync = async (id, val) => {
+                states[id] = val;
+            };
+            const keys = [{ key: 'a' }, { key: 'b' }, { key: 'c' }];
+            const config = { dataSource: 'poiskkino', bothSources: false, apiKeys: keys, syncInterval: 24 };
+            await manager.syncAll(config);
+            assert.deepStrictEqual(started, ['poiskkino:0']);
+            // key 1 done: the next key, nothing copied yet (onClose waits 2 s before the next key)
+            await manager.onClose(0, config, 'a');
+            assert.deepStrictEqual(started, ['poiskkino:0', 'poiskkino:1']);
+            assert.deepStrictEqual(pushed, []);
+            await manager.onClose(0, config, 'b');
+            assert.deepStrictEqual(pushed, []);
+            // the last key: one copy
+            await manager.onClose(0, config, 'c');
+            assert.deepStrictEqual(pushed, ['poiskkino']);
+            assert.strictEqual(states['sync.reloadApp'], true);
+            assert.strictEqual(states['sync.status'], 'completed');
+            // a stop after a key: the copy is made too
+            const stopped = make({});
+            await stopped.manager.syncAll(config);
+            await stopped.manager.onClose(0, config, 'a');
+            await stopped.manager.onClose(null, config, 'b');
+            assert.deepStrictEqual(stopped.pushed, ['poiskkino']);
+        }).timeout(20000);
+
+        it('a source that cannot start is skipped, a stop ends the run', async () => {
+            const states = {};
+            const { manager, started } = make(states);
+            // PoiskKino first, without keys: TMDB still runs, no error state
+            const config = { dataSource: 'poiskkino', bothSources: true, apiKeys: [], syncInterval: 24 };
+            assert.strictEqual(await manager.syncAll(config), true);
+            assert.deepStrictEqual(started, ['tmdb']);
+            assert.strictEqual(states['sync.status'], undefined);
+            // nothing can start: an error state
+            const none = make(states);
+            none.manager.startTmdb = async () => {
+                throw new Error('No TMDB API key configured');
+            };
+            assert.strictEqual(await none.manager.syncAll(config), false);
+            assert.strictEqual(states['sync.status'], 'error');
+            assert.match(String(states['sync.error']), /PoiskKino: No API keys configured; TMDB: No TMDB API key/);
+            // a stop after the first source: the second does not start
+            const stopped = make({});
+            await stopped.manager.syncAll({ ...config, apiKeys: [{ key: 'a' }] });
+            stopped.manager.stopRequested = true;
+            await stopped.manager.onClose(0, { ...config, apiKeys: [{ key: 'a' }] }, 'a');
+            assert.deepStrictEqual(stopped.started, ['poiskkino:0']);
+        });
+
+        it('each source has its own interval; TMDB falls back to the PoiskKino interval', () => {
+            assert.strictEqual(SyncManager.intervalOf({ syncInterval: 24, tmdbSyncInterval: 2 }, 'tmdb'), 2);
+            assert.strictEqual(SyncManager.intervalOf({ syncInterval: 24, tmdbSyncInterval: 2 }, 'poiskkino'), 24);
+            for (const unset of [undefined, '', 0, -1, 'x']) {
+                assert.strictEqual(SyncManager.intervalOf({ syncInterval: 12, tmdbSyncInterval: unset }, 'tmdb'), 12);
+            }
+            assert.strictEqual(SyncManager.intervalOf({ syncInterval: 24, tmdbSyncInterval: 500 }, 'tmdb'), 168);
+        });
+
+        it('one timer per source; a timer that fires during a sync queues its source behind it', async () => {
+            const states = {};
+            const { manager, started } = make(states);
+            const timers = [];
+            manager.adapter.setInterval = (fn, ms) => {
+                const t = { fn, ms };
+                timers.push(t);
+                return t;
+            };
+            manager.adapter.clearInterval = t => (t.cleared = true);
+            const config = {
+                dataSource: 'poiskkino',
+                bothSources: true,
+                apiKeys: [{ key: 'a' }],
+                syncInterval: 24,
+                tmdbSyncInterval: 2,
+            };
+            manager.startAutoSync(config);
+            assert.deepStrictEqual(
+                timers.map(t => t.ms / 3600000),
+                [24, 2],
+            );
+            await new Promise(resolve => setImmediate(resolve));
+            // the first run at once: PoiskKino, TMDB waits in the queue
+            assert.deepStrictEqual(started, ['poiskkino:0']);
+            // the TMDB timer fires while PoiskKino runs: not twice in the queue
+            await manager.performAutoSync(config, ['tmdb']);
+            assert.deepStrictEqual(manager.queue, ['tmdb']);
+            await manager.onClose(0, config, 'a');
+            assert.deepStrictEqual(started, ['poiskkino:0', 'tmdb']);
+            await manager.onClose(0, config, 'k');
+            // later the TMDB timer alone: only TMDB runs
+            timers[1].fn();
+            await new Promise(resolve => setImmediate(resolve));
+            assert.deepStrictEqual(started, ['poiskkino:0', 'tmdb', 'tmdb']);
+            await manager.onClose(0, config, 'k');
+            // TMDB timer during a TMDB-only run, the PoiskKino timer fires: PoiskKino queued behind it
+            timers[1].fn();
+            await new Promise(resolve => setImmediate(resolve));
+            await manager.performAutoSync(config, ['poiskkino']);
+            assert.deepStrictEqual(manager.queue, ['poiskkino']);
+            manager.stopAutoSync();
+            assert.ok(timers.every(t => t.cleared));
+        });
+    });
 });

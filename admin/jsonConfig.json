@@ -130,6 +130,157 @@
           "lg": 4,
           "xl": 4
         },
+        "bothSources": {
+          "type": "checkbox",
+          "label": "Keep both databases",
+          "help": "help_bothSources",
+          "default": false,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        }
+      }
+    },
+    "poiskkino": {
+      "type": "panel",
+      "label": "PoiskKino database",
+      "items": {
+        "_apiKeys": {
+          "type": "header",
+          "text": "API Configuration",
+          "size": 3
+        },
+        "apiKeys": {
+          "type": "table",
+          "label": "API Keys",
+          "help": "help_apiKeys",
+          "items": [
+            {
+              "type": "text",
+              "title": "API Key",
+              "attr": "key",
+              "width": "40%"
+            },
+            {
+              "type": "number",
+              "title": "Year From",
+              "attr": "yearStart",
+              "width": "15%",
+              "default": 2020
+            },
+            {
+              "type": "number",
+              "title": "Year To",
+              "attr": "yearEnd",
+              "width": "15%"
+            },
+            {
+              "type": "number",
+              "title": "Min Votes",
+              "attr": "minVotes",
+              "width": "15%",
+              "default": 1000
+            },
+            {
+              "type": "number",
+              "title": "Min Rating",
+              "attr": "minRating",
+              "width": "15%",
+              "default": 5
+            }
+          ],
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "_info": {
+          "type": "staticText",
+          "text": "Get your API key at: https://api.poiskkino.dev/documentation",
+          "style": {
+            "fontSize": "12px",
+            "fontStyle": "italic",
+            "color": "#888"
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "useEuServer": {
+          "type": "checkbox",
+          "label": "label_useEuServer",
+          "help": "help_useEuServer",
+          "default": false,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "_kpLimits": {
+          "type": "header",
+          "text": "Request limits",
+          "size": 3,
+          "hidden": "data.dataSource === 'tmdb' && !data.bothSources"
+        },
+        "maxRequestsPerRun": {
+          "type": "number",
+          "label": "Max Requests per Run",
+          "min": 1,
+          "max": 1000,
+          "default": 250,
+          "help": "Maximum API requests per synchronization run (default: 250 for free tier, up to 1000 for premium)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6,
+          "hidden": "data.dataSource === 'tmdb' && !data.bothSources"
+        },
+        "dailyRequestLimit": {
+          "type": "number",
+          "label": "Daily Request Limit",
+          "min": 1,
+          "max": 10000,
+          "default": 200,
+          "help": "Total API requests allowed per day (default: 200 for free tier, higher for premium keys)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6,
+          "hidden": "data.dataSource === 'tmdb' && !data.bothSources"
+        },
+        "poiskkinoLookups": {
+          "type": "number",
+          "label": "PoiskKino lookups per day",
+          "help": "help_poiskkinoLookups",
+          "min": 0,
+          "max": 50,
+          "default": 20,
+          "hidden": "data.dataSource !== 'tmdb' || data.bothSources",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        }
+      }
+    },
+    "tmdb": {
+      "type": "panel",
+      "label": "TMDB database",
+      "items": {
+        "_tmdbHeader": {
+          "type": "header",
+          "text": "API Configuration",
+          "size": 3
+        },
         "tmdbApiKey": {
           "type": "password",
           "label": "TMDB API key",
@@ -518,7 +669,7 @@
             }
           ],
           "default": [],
-          "hidden": "data.dataSource !== 'tmdb' || data.tmdbOnline === true",
+          "hidden": "!(data.bothSources || (data.dataSource === 'tmdb' && data.tmdbOnline !== true))",
           "xs": 12,
           "sm": 12,
           "md": 6,
@@ -530,7 +681,7 @@
           "label": "Delete the database when the language changes",
           "help": "help_tmdbDeleteOnLanguageChange",
           "default": false,
-          "hidden": "data.dataSource !== 'tmdb' || data.tmdbOnline === true",
+          "hidden": "!(data.bothSources || (data.dataSource === 'tmdb' && data.tmdbOnline !== true))",
           "xs": 12,
           "sm": 12,
           "md": 6,
@@ -542,7 +693,7 @@
           "label": "Online mode (no own database)",
           "help": "help_tmdbOnline",
           "default": false,
-          "hidden": "!(data.dataSource === 'tmdb')",
+          "hidden": "!(data.dataSource === 'tmdb') || data.bothSources",
           "newLine": true,
           "xs": 12,
           "sm": 12,
@@ -556,7 +707,7 @@
           "min": 1900,
           "max": 2100,
           "default": 2006,
-          "hidden": "!(data.dataSource === 'tmdb')",
+          "hidden": "!(data.dataSource === 'tmdb' || data.bothSources)",
           "newLine": true,
           "xs": 12,
           "sm": 6,
@@ -571,7 +722,7 @@
           "min": 0,
           "max": 2100,
           "default": 0,
-          "hidden": "!(data.dataSource === 'tmdb')",
+          "hidden": "!(data.dataSource === 'tmdb' || data.bothSources)",
           "xs": 12,
           "sm": 6,
           "md": 3,
@@ -584,7 +735,7 @@
           "min": 0,
           "max": 100000,
           "default": 300,
-          "hidden": "!(data.dataSource === 'tmdb')",
+          "hidden": "!(data.dataSource === 'tmdb' || data.bothSources)",
           "xs": 12,
           "sm": 6,
           "md": 3,
@@ -598,7 +749,7 @@
           "max": 10,
           "step": 0.1,
           "default": 6,
-          "hidden": "!(data.dataSource === 'tmdb')",
+          "hidden": "!(data.dataSource === 'tmdb' || data.bothSources)",
           "xs": 12,
           "sm": 6,
           "md": 3,
@@ -609,7 +760,7 @@
           "type": "checkbox",
           "label": "Load series too",
           "default": true,
-          "hidden": "!(data.dataSource === 'tmdb')",
+          "hidden": "!(data.dataSource === 'tmdb' || data.bothSources)",
           "xs": 12,
           "sm": 12,
           "md": 6,
@@ -619,7 +770,7 @@
         "_tmdbInfo": {
           "type": "staticText",
           "text": "tmdb_info",
-          "hidden": "!(data.dataSource === 'tmdb')",
+          "hidden": "!(data.dataSource === 'tmdb' || data.bothSources)",
           "style": {
             "fontSize": "12px",
             "fontStyle": "italic",
@@ -631,123 +782,10 @@
           "lg": 12,
           "xl": 12
         },
-        "_apiKeys": {
+        "_tmdbLimits": {
           "type": "header",
-          "text": "API Configuration",
-          "size": 3,
-          "hidden": "data.dataSource === 'tmdb'"
-        },
-        "apiKeys": {
-          "type": "table",
-          "label": "API Keys",
-          "help": "help_apiKeys",
-          "items": [
-            {
-              "type": "text",
-              "title": "API Key",
-              "attr": "key",
-              "width": "40%"
-            },
-            {
-              "type": "number",
-              "title": "Year From",
-              "attr": "yearStart",
-              "width": "15%",
-              "default": 2020
-            },
-            {
-              "type": "number",
-              "title": "Year To",
-              "attr": "yearEnd",
-              "width": "15%"
-            },
-            {
-              "type": "number",
-              "title": "Min Votes",
-              "attr": "minVotes",
-              "width": "15%",
-              "default": 1000
-            },
-            {
-              "type": "number",
-              "title": "Min Rating",
-              "attr": "minRating",
-              "width": "15%",
-              "default": 5
-            }
-          ],
-          "xs": 12,
-          "sm": 12,
-          "md": 12,
-          "lg": 12,
-          "xl": 12,
-          "hidden": "data.dataSource === 'tmdb'"
-        },
-        "_info": {
-          "type": "staticText",
-          "text": "Get your API key at: https://api.poiskkino.dev/documentation",
-          "style": {
-            "fontSize": "12px",
-            "fontStyle": "italic",
-            "color": "#888"
-          },
-          "xs": 12,
-          "sm": 12,
-          "md": 12,
-          "lg": 12,
-          "xl": 12,
-          "hidden": "data.dataSource === 'tmdb'"
-        },
-        "useEuServer": {
-          "type": "checkbox",
-          "label": "label_useEuServer",
-          "help": "help_useEuServer",
-          "default": false,
-          "xs": 12,
-          "sm": 12,
-          "md": 12,
-          "lg": 12,
-          "xl": 12,
-          "hidden": "data.dataSource === 'tmdb'"
-        }
-      }
-    },
-    "sync": {
-      "type": "panel",
-      "label": "Synchronization",
-      "items": {
-        "_advanced": {
-          "type": "header",
-          "text": "Advanced Settings",
+          "text": "Request limits",
           "size": 3
-        },
-        "maxRequestsPerRun": {
-          "type": "number",
-          "label": "Max Requests per Run",
-          "min": 1,
-          "max": 1000,
-          "default": 250,
-          "help": "Maximum API requests per synchronization run (default: 250 for free tier, up to 1000 for premium)",
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 6,
-          "xl": 6,
-          "hidden": "data.dataSource === 'tmdb'"
-        },
-        "dailyRequestLimit": {
-          "type": "number",
-          "label": "Daily Request Limit",
-          "min": 1,
-          "max": 10000,
-          "default": 200,
-          "help": "Total API requests allowed per day (default: 200 for free tier, higher for premium keys)",
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 6,
-          "xl": 6,
-          "hidden": "data.dataSource === 'tmdb'"
         },
         "tmdbRequestsPerRun": {
           "type": "number",
@@ -756,7 +794,7 @@
           "min": 50,
           "max": 5000,
           "default": 2000,
-          "hidden": "!(data.dataSource === 'tmdb') || data.tmdbOnline === true",
+          "hidden": "!(data.bothSources || (data.dataSource === 'tmdb' && data.tmdbOnline !== true))",
           "xs": 12,
           "sm": 12,
           "md": 6,
@@ -770,26 +808,23 @@
           "min": 100,
           "max": 20000,
           "default": 10000,
-          "hidden": "!data.tmdbApiKey && data.dataSource !== 'tmdb'",
+          "hidden": "!data.tmdbApiKey && data.dataSource !== 'tmdb' && !data.bothSources",
           "xs": 12,
           "sm": 12,
           "md": 6,
           "lg": 6,
           "xl": 6
-        },
-        "poiskkinoLookups": {
-          "type": "number",
-          "label": "PoiskKino lookups per day",
-          "help": "help_poiskkinoLookups",
-          "min": 0,
-          "max": 50,
-          "default": 20,
-          "hidden": "data.dataSource !== 'tmdb'",
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 6,
-          "xl": 6
+        }
+      }
+    },
+    "sync": {
+      "type": "panel",
+      "label": "Synchronization",
+      "items": {
+        "_advanced": {
+          "type": "header",
+          "text": "Advanced Settings",
+          "size": 3
         },
         "autoSync": {
           "type": "checkbox",
@@ -816,13 +851,28 @@
         },
         "syncInterval": {
           "type": "number",
-          "label": "Sync Interval",
+          "label": "PoiskKino sync interval",
           "min": 1,
           "max": 168,
           "default": 24,
           "unit": "hours",
-          "help": "Interval between automatic synchronizations (if Auto Sync is enabled)",
-          "hidden": "!data.autoSync || data.syncScheduled",
+          "help": "help_syncIntervalPoiskkino",
+          "hidden": "!data.autoSync || data.syncScheduled || (data.dataSource === 'tmdb' && !data.bothSources)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "tmdbSyncInterval": {
+          "type": "number",
+          "label": "TMDB sync interval",
+          "min": 1,
+          "max": 168,
+          "default": 24,
+          "unit": "hours",
+          "help": "help_tmdbSyncInterval",
+          "hidden": "!data.autoSync || data.syncScheduled || !(data.dataSource === 'tmdb' || data.bothSources) || (data.tmdbOnline === true && !data.bothSources)",
           "xs": 12,
           "sm": 12,
           "md": 6,
