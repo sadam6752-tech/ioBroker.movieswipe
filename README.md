@@ -76,7 +76,7 @@ The settings of each source have a tab of their own:
 
 | Tab | Settings | Defaults |
 |-----|----------|----------|
-| **PoiskKino database** | API keys (one or more), each with its own start and end year, minimum votes and minimum rating; EU mirror; requests per run and per day; lookups per day for AI agents | year from 2020, 1000 votes, rating 5 |
+| **PoiskKino database** | API keys (one or more), each with its own start and end year, minimum votes and minimum rating, or *Year ranges automatically*; EU mirror; requests per run and per day; lookups per day for AI agents | year from 2020, 1000 votes, rating 5 |
 | **TMDB database** | API key (v3), language and further languages, online mode, start and end year, minimum votes, minimum rating, series; requests per run and per day | from 2006, 300 votes, rating 6, series on |
 
 ### HTTPS
@@ -96,7 +96,7 @@ port is taken), the HTTPS port stays closed and the log says why; HTTP keeps wor
 | Setting | Description | Default |
 |---------|-------------|---------|
 | **Auto Sync** | Enable automatic synchronization | false |
-| **PoiskKino sync interval** | Hours between two automatic PoiskKino syncs; each API key also waits this long before it is used again | 24 |
+| **PoiskKino sync interval** | Hours between two automatic PoiskKino syncs | 24 |
 | **TMDB sync interval** | Hours between two automatic TMDB syncs (e.g. 2 to fill a large database sooner; the request limits per run and per day still apply) | 24 |
 
 ## Usage
@@ -177,7 +177,7 @@ Each language has a TMDB database of its own (`movies-tmdb-de-DE.json`, `movies-
 
 **Second source for AI agents.** When an agent looks for a title by name and the database of the chosen source does not have it, the adapter looks in the other source; such answers carry `source`. With PoiskKino as source this needs a TMDB API key (optional field). With TMDB as source, TMDB online is asked first (an own TMDB database may not be complete yet), then PoiskKino with its first API key and a budget of its own (*PoiskKino lookups per day*, 0-50, default 20), because the sync shares the 200 requests per day of that key. Suggestions always come from the chosen source only. The online mode exists for TMDB only: with 200 requests per day per key, PoiskKino can not answer every request of an agent.
 
-**Both databases.** With *Keep both databases* the adapter keeps and syncs the database of the other source too: a sync (by hand or automatic) loads the chosen source first and the other one after it; a source that cannot start (no key, every key on cooldown) is skipped and the other one still runs. In the MovieSwipe app, **Settings → Catalog** chooses between them (for example *PoiskKino · Russian* or *TMDB · German, Russian*) and loads the chosen database at once; the TMDB catalog follows the language of the app as described above. Favourites and marks of both catalogs are kept (PoiskKino ids start with `kp-`, TMDB ids with `tmdb-`); a favourite shows while its catalog is loaded. AI agents search the second database locally before asking a service online, and the PoiskKino lookups per day are not used. The online mode of TMDB is not available with both databases. `sync.totalMovies` counts the database of the chosen source.
+**Both databases.** With *Keep both databases* the adapter keeps and syncs the database of the other source too: a sync (by hand or automatic) loads the chosen source first and the other one after it; a source that cannot start (no key, every key used up today) is skipped and the other one still runs. In the MovieSwipe app, **Settings → Catalog** chooses between them (for example *PoiskKino · Russian* or *TMDB · German, Russian*) and loads the chosen database at once; the TMDB catalog follows the language of the app as described above. Favourites and marks of both catalogs are kept (PoiskKino ids start with `kp-`, TMDB ids with `tmdb-`); a favourite shows while its catalog is loaded. AI agents search the second database locally before asking a service online, and the PoiskKino lookups per day are not used. The online mode of TMDB is not available with both databases. `sync.totalMovies` counts the database of the chosen source.
 
 ### Languages
 
@@ -250,6 +250,8 @@ A device sends what changed a few seconds after the change and gets the changes 
 ## API Keys
 
 - **PoiskKino** (source PoiskKino): get a key at https://api.poiskkino.dev/documentation and add it in the settings. The free tier allows 200 requests per day per key; several keys are used in turn.
+
+  A sync run goes through the rows of the key table one after the other; a key may appear in several rows (for example with different years), its 200 requests per day count for all its rows together. With **Year ranges automatically** each key is entered once and the adapter builds the rows itself: from the *Last year* (0 = this year) back to the *First year* in steps of *Years per row*, the keys taking turns (4 keys, 1990 to 2026, 2 years per row: 19 rows, key 1 for 2025-2026, key 2 for 2023-2024 ...). Minimum votes and rating come from the row of the key. A run uses every key that still has requests left today; the count starts again at midnight UTC.
 - **TMDB**: create a free account at [themoviedb.org](https://www.themoviedb.org/), request an API key under *Settings → API* and enter the **API key (v3)**, not the read access token. It is needed for the source TMDB and optional with PoiskKino: then the app shows titles and descriptions in the language of the user and AI agents also look in TMDB for titles the database does not have. The key is set in the adapter only; the app needs no key of its own.
 
 ## Troubleshooting
@@ -272,6 +274,14 @@ A device sends what changed a few seconds after the change and gets the changes 
 
 ## Changelog
 
+### 1.10.1
+- (sadam6752-tech) PoiskKino keys no longer wait the sync interval after a run: a key is used while it has requests left today (200 by default, counted by the sync script), rows of a used-up key are skipped. Before, with a 24-hour interval a long run made the next one wait another day, and after a restart keys with requests left were not used
+- (sadam6752-tech) PoiskKino: *Year ranges automatically* builds the rows of the key table from each key entered once, a first and last year and the years per row
+- (sadam6752-tech) The log names the row of the key table and its key ("PoiskKino row 5/19 (key 1/4): years 2017-2018") and after each row its result (new movies, total, requests, requests of the key today); a run ends with a summary (rows, new movies, total, requests, rows skipped), and when every key is used up the log says from when new requests are possible
+- (sadam6752-tech) `sync.newMovies` counts the new movies of the whole PoiskKino run, not only of its last row
+- (sadam6752-tech) PoiskKino: a row whose key synced other years before starts its own year range from the beginning; before, it took over the position or the "completed" mark of the other range and could end without loading anything
+- (sadam6752-tech) PoiskKino: a row whose years have more than 2500 movies (the demo plan serves 10 pages per query) goes on with the movies below the fewest votes loaded so far, so the whole year range is loaded; before, the row stopped after 2500 movies and the log showed 0 requests for it. Every early end of the sync script now reports its requests
+
 ### 1.10.0
 - (sadam6752-tech) Both databases: with the new option *Keep both databases* the adapter keeps and syncs PoiskKino and TMDB, the MovieSwipe app chooses the catalog in its settings, and AI agents search the second database locally; the settings of PoiskKino and TMDB have tabs of their own
 - (sadam6752-tech) Separate sync intervals for PoiskKino and TMDB; a source whose time comes while the other one syncs waits behind it
@@ -293,9 +303,6 @@ A device sends what changed a few seconds after the change and gets the changes 
 - (sadam6752-tech) The TMDB key is set in the adapter only: the app gets titles and descriptions in its language through the adapter (`/api/localize`); the data source block of the app shows the database of the adapter instead of the old IMDB/TMDB and Kinopoisk checkboxes (fixes "bulkAdd(): 7 of 1000 operations failed")
 - (sadam6752-tech) MovieSwipe app: card titles follow the language of the loaded catalog, the settings keep every field when the theme or language changes, the labels of the swipe buttons fit in every language, the buttons of the settings have their colours again
 - (sadam6752-tech) `sync.requestsUsed` / `sync.requestsRemaining` count the TMDB requests of today while the sync runs
-
-### 1.8.1
-- (sadam6752-tech) TMDB in the MovieSwipe app: when TMDB has no description in the app language, the English one is shown instead of the Russian one; director and cast come from TMDB in Latin script; the note under the description says exactly what came from TMDB
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

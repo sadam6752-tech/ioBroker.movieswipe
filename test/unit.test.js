@@ -69,17 +69,32 @@ describe('SyncManager', () => {
         assert.strictEqual(manager.getKeyString(null), '');
     });
 
-    it('findAvailableApiKey skips keys on cooldown and persists the cooldown', () => {
-        const keys = [{ key: 'one' }, { key: 'two' }];
-        assert.strictEqual(manager.findAvailableApiKey(keys, 24).index, 0);
-        manager.updateApiKeyTimestamp(keys[0]);
-        assert.strictEqual(manager.findAvailableApiKey(keys, 24).index, 1);
-        manager.updateApiKeyTimestamp(keys[1]);
-        assert.strictEqual(manager.findAvailableApiKey(keys, 24), null);
-
-        // neuer Manager (= Adapter-Neustart) kennt die Cooldowns noch
-        const restarted = new SyncManager({ log }, { dataDir: dir });
-        assert.strictEqual(restarted.findAvailableApiKey(keys, 24), null);
+    it('findAvailableApiKey takes the first row whose key has requests left today', () => {
+        const keys = [{ key: 'one' }, { key: 'two' }, { key: 'one' }];
+        // nothing counted yet: the first row
+        assert.strictEqual(manager.findAvailableApiKey(keys, 200).index, 0);
+        const today = new Date().toISOString().split('T')[0];
+        const write = stats =>
+            fs.writeFileSync(path.join(dir, '.sync-progress.json'), JSON.stringify({ keyStats: stats }));
+        // key one used up today: its rows are skipped
+        write({ [manager.hashApiKey('one')]: { requestsToday: 200, lastRequestDate: today } });
+        assert.strictEqual(manager.findAvailableApiKey(keys, 200).index, 1);
+        assert.strictEqual(manager.findAvailableApiKey(keys, 250).index, 0);
+        // both used up: none
+        write({
+            [manager.hashApiKey('one')]: { requestsToday: 200, lastRequestDate: today },
+            [manager.hashApiKey('two')]: { requestsToday: 230, lastRequestDate: today },
+        });
+        assert.strictEqual(manager.findAvailableApiKey(keys, 200), null);
+        // a count of yesterday does not count
+        write({ [manager.hashApiKey('one')]: { requestsToday: 200, lastRequestDate: '2000-01-01' } });
+        assert.strictEqual(manager.requestsToday('one'), 0);
+        assert.strictEqual(manager.findAvailableApiKey(keys, 200).index, 0);
+        // the hash is the one of the sync script
+        const script = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'poiskkino-sync.cjs'), 'utf8');
+        assert.ok(script.includes("createHash('md5').update(apiKey).digest('hex').substring(0, 8)"));
+        assert.ok(script.includes("new Date().toISOString().split('T')[0]"));
+        assert.ok(SyncManager.nextDay() > new Date());
     });
 });
 

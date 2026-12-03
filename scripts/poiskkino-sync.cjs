@@ -405,7 +405,8 @@ async function fetchMovies(apiKey, progress) {
     const params = {
         // filters
         'rating.kp': `${CONFIG.MIN_RATING}-10`,
-        'votes.kp': `${CONFIG.MIN_VOTES}-10000000`,
+        // after the page limit of the demo plan a row goes on below the fewest votes loaded so far
+        'votes.kp': `${CONFIG.MIN_VOTES}-${progress.votesMax || 10000000}`,
         year: `${progress.yearRange.start}-${progress.yearRange.end}`,
         // no 'type' filter: every content type is loaded
         notNullFields: ['poster.url', 'name'],
@@ -428,6 +429,7 @@ async function fetchMovies(apiKey, progress) {
             'persons',
             'type',
             'isSeries',
+            'votes',
         ],
 
         // paging
@@ -624,6 +626,17 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
         progress.yearRange.end = yearOverride.end;
     }
 
+    // the cursor and "completed" belong to one year range and filter: a row with other years starts from the beginning
+    const rangeKey = `${progress.yearRange.start}-${progress.yearRange.end}|${CONFIG.MIN_VOTES}|${CONFIG.MIN_RATING}`;
+    if (progress.rangeKey !== rangeKey) {
+        progress.lastCursor = null;
+        progress.completed = false;
+        progress.rangeKey = rangeKey;
+        progress.votesMax = null;
+        progress.lowestVotes = null;
+        saveProgress(progress);
+    }
+
     const keyStats = getKeyStats(progress, keyHash);
 
     console.log(`Progress:`);
@@ -650,16 +663,50 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
 
     let requestCount = 0;
     let totalNewMovies = 0;
+    // the counts of this run, also when the script ends early: the adapter reads them for the row log
+    const printCounts = () => {
+        console.log(`  New movies: ${totalNewMovies}`);
+        console.log(`  Requests used: ${requestCount}`);
+        console.log(`  Requests today [key ${keyHash}]: ${keyStats.requestsToday}/${CONFIG.MAX_REQUESTS_PER_DAY}`);
+    };
 
     try {
         while (requestCount < requestsLimit) {
             // load a page of movies
-            const result = await fetchMovies(apiKey, progress);
+            let result;
+            try {
+                result = await fetchMovies(apiKey, progress);
+            } catch (error) {
+                // the demo plan serves 10 pages per query (sorted by votes): go on with the movies that have fewer votes
+                const lowest = progress.lowestVotes;
+                if (
+                    !error.isPageLimit ||
+                    !lowest ||
+                    lowest < CONFIG.MIN_VOTES ||
+                    lowest >= (progress.votesMax || Infinity)
+                ) {
+                    throw error;
+                }
+                progress.votesMax = lowest;
+                progress.lastCursor = null;
+                saveProgress(progress);
+                console.log(
+                    `↪ Page limit of the demo plan, going on with votes ${CONFIG.MIN_VOTES}-${lowest} for years ${progress.yearRange.start}-${progress.yearRange.end}`,
+                );
+                continue;
+            }
             requestCount++;
             keyStats.requestsToday++;
             keyStats.lastRequestDate = new Date().toISOString().split('T')[0];
 
             console.log(`Received ${result.movies.length} movies`);
+            // the fewest votes of the row so far: where the next query starts after the page limit
+            for (const movie of result.movies) {
+                const votes = movie.votes && movie.votes.kp;
+                if (typeof votes === 'number' && votes > 0 && (!progress.lowestVotes || votes < progress.lowestVotes)) {
+                    progress.lowestVotes = votes;
+                }
+            }
 
             // convert and save
             const convertedMovies = result.movies.map(convertMovie);
@@ -679,6 +726,8 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
                 console.log('\n✓ All movies of the year range are loaded');
                 progress.completed = true;
                 progress.lastCursor = null;
+                progress.votesMax = null;
+                progress.lowestVotes = null;
                 saveProgress(progress);
                 console.log('✓ Sync for this key completed');
                 break;
@@ -701,10 +750,8 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
         console.log('\n================================');
         console.log(`✓ Sync completed`);
         console.log(`  Date and time: ${endTimeStr}`);
-        console.log(`  New movies: ${totalNewMovies}`);
         console.log(`  Total movies: ${progress.totalMovies}`);
-        console.log(`  Requests used: ${requestCount}`);
-        console.log(`  Requests today [key ${keyHash}]: ${keyStats.requestsToday}/${CONFIG.MAX_REQUESTS_PER_DAY}`);
+        printCounts();
         console.log(`  Requests left today: ${CONFIG.MAX_REQUESTS_PER_DAY - keyStats.requestsToday}`);
         console.log('================================\n');
     } catch (error) {
@@ -729,36 +776,32 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
             errorMessage.includes('socket');
 
         if (error.isPageLimit) {
-            console.log('\n⚠️  Page limit of the demo plan reached (10 pages × 250 = 2500 movies per run)');
-            console.log('Resetting the cursor and changing the parameters for the next run...\n');
-            // reset the cursor and change the filters a little for another selection
+            // the votes cannot be split further (2500 movies with the same votes): the rest stays out of reach
+            console.log(
+                `\n⚠️  Page limit of the demo plan reached: years ${progress.yearRange.start}-${progress.yearRange.end} have more than 2500 movies with minVotes ${CONFIG.MIN_VOTES} and minRating ${CONFIG.MIN_RATING}`,
+            );
+            printCounts();
             progress.lastCursor = null;
-            // more votes needed: another set of movies
-            if (CONFIG.MIN_VOTES < 50000) {
-                CONFIG.MIN_VOTES = Math.round(CONFIG.MIN_VOTES * 1.5);
-                console.log(`New minimum of votes: ${CONFIG.MIN_VOTES}`);
-            } else {
-                // extend the years backwards
-                if (progress.yearRange.start > 1900) {
-                    progress.yearRange.start -= 5;
-                    console.log(`Extending the years: ${progress.yearRange.start}-${progress.yearRange.end}`);
-                }
-            }
+            progress.votesMax = null;
+            progress.lowestVotes = null;
             saveProgress(progress);
-            process.exit(0); // code 0: the adapter switches to the next key
+            process.exit(0); // code 0: the adapter switches to the next row
         } else if (isRateLimit) {
             console.log('\n⚠️  Daily API limit reached');
             console.log('Progress saved. The sync goes on tomorrow or with another API key.\n');
+            printCounts();
             saveProgress(progress);
             process.exit(0); // code 0 (success)
         } else if (isNetworkError) {
             console.error('\n⚠️  Network error after all attempts:', error.message);
             console.error('Progress saved. The sync goes on at the next run.\n');
+            printCounts();
             saveProgress(progress);
             process.exit(0); // code 0: a temporary network failure, not an adapter error
         } else {
             console.error('\n❌ Sync error:', error.message);
             console.error('Progress saved. Run the script again to go on.\n');
+            printCounts();
             saveProgress(progress);
             process.exit(1);
         }

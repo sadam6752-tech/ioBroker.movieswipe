@@ -1,5 +1,8 @@
 # Older Changelog
 
+### 1.8.1
+- (sadam6752-tech) TMDB in the MovieSwipe app: when TMDB has no description in the app language, the English one is shown instead of the Russian one; director and cast come from TMDB in Latin script; the note under the description says exactly what came from TMDB
+
 ### 1.8.0
 - (sadam6752-tech) Titles and descriptions in the language of the user: with a TMDB API key in the settings of the MovieSwipe app, the card of a movie shows its title and description from TMDB in the app language (cached in the browser); without a key the cards show the original title and a hint. The movie database itself stays Russian (Kinopoisk)
 

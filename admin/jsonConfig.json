@@ -197,6 +197,58 @@
           "lg": 12,
           "xl": 12
         },
+        "poiskkinoAutoYears": {
+          "type": "checkbox",
+          "label": "Year ranges automatically",
+          "help": "help_poiskkinoAutoYears",
+          "default": false,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "poiskkinoYearFrom": {
+          "type": "number",
+          "label": "First year",
+          "min": 1900,
+          "max": 2100,
+          "default": 1990,
+          "hidden": "!data.poiskkinoAutoYears",
+          "xs": 12,
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
+        },
+        "poiskkinoYearTo": {
+          "type": "number",
+          "label": "Last year",
+          "help": "help_poiskkinoYearTo",
+          "min": 0,
+          "max": 2100,
+          "default": 0,
+          "hidden": "!data.poiskkinoAutoYears",
+          "xs": 12,
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
+        },
+        "poiskkinoYearStep": {
+          "type": "number",
+          "label": "Years per row",
+          "help": "help_poiskkinoYearStep",
+          "min": 1,
+          "max": 50,
+          "default": 2,
+          "hidden": "!data.poiskkinoAutoYears",
+          "xs": 12,
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
+        },
         "_info": {
           "type": "staticText",
           "text": "Get your API key at: https://api.poiskkino.dev/documentation",

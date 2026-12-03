@@ -1,897 +1,901 @@
 {
-  "common": {
-    "name": "movieswipe",
-    "version": "1.10.0",
-    "news": {
-      "1.10.0": {
-        "en": "Both databases: PoiskKino and TMDB can be kept and synced side by side, the MovieSwipe app chooses the catalog, AI agents search both; own settings tabs and sync intervals per source; the PoiskKino database is saved once per run; TMDB languages given as full codes (de-DE) are synced correctly",
-        "de": "Beide Datenbanken: PoiskKino und TMDB können nebeneinander gehalten und synchronisiert werden, die MovieSwipe-App wählt den Katalog, KI-Agenten suchen in beiden; eigene Einstellungs-Tabs und Synchronisationsintervalle je Quelle; die PoiskKino-Datenbank wird einmal pro Lauf gespeichert; TMDB-Sprachen als vollständiger Code (de-DE) werden richtig synchronisiert",
-        "ru": "Обе базы: ПоискКино и TMDB можно держать и синхронизировать одновременно, приложение MovieSwipe выбирает каталог, ИИ-агенты ищут в обеих; отдельные вкладки настроек и интервалы синхронизации для каждого источника; база ПоискКино сохраняется один раз за прогон; языки TMDB с полным кодом (de-DE) синхронизируются правильно",
-        "pt": "Ambas as bases: PoiskKino e TMDB podem ser mantidas e sincronizadas lado a lado, a app MovieSwipe escolhe o catálogo, os agentes de IA pesquisam em ambas; separadores de definições e intervalos de sincronização próprios por fonte; a base PoiskKino é guardada uma vez por execução; idiomas TMDB com código completo (de-DE) são sincronizados corretamente",
-        "nl": "Beide databases: PoiskKino en TMDB kunnen naast elkaar worden bewaard en gesynchroniseerd, de MovieSwipe-app kiest de catalogus, AI-agenten zoeken in beide; eigen instellingentabbladen en synchronisatie-intervallen per bron; de PoiskKino-database wordt één keer per run opgeslagen; TMDB-talen als volledige code (de-DE) worden correct gesynchroniseerd",
-        "fr": "Les deux bases : PoiskKino et TMDB peuvent être conservées et synchronisées côte à côte, l’application MovieSwipe choisit le catalogue, les agents IA cherchent dans les deux ; onglets de réglages et intervalles de synchronisation propres à chaque source ; la base PoiskKino est enregistrée une fois par exécution ; les langues TMDB en code complet (de-DE) sont synchronisées correctement",
-        "it": "Entrambi i database: PoiskKino e TMDB possono essere mantenuti e sincronizzati insieme, l’app MovieSwipe sceglie il catalogo, gli agenti IA cercano in entrambi; schede di impostazioni e intervalli di sincronizzazione propri per ogni fonte; il database PoiskKino viene salvato una volta per esecuzione; le lingue TMDB con codice completo (de-DE) vengono sincronizzate correttamente",
-        "es": "Ambas bases de datos: PoiskKino y TMDB pueden mantenerse y sincronizarse a la vez, la app MovieSwipe elige el catálogo, los agentes de IA buscan en ambas; pestañas de ajustes e intervalos de sincronización propios por fuente; la base de PoiskKino se guarda una vez por ejecución; los idiomas de TMDB con código completo (de-DE) se sincronizan correctamente",
-        "pl": "Obie bazy: PoiskKino i TMDB można trzymać i synchronizować równolegle, aplikacja MovieSwipe wybiera katalog, agenci AI szukają w obu; własne karty ustawień i interwały synchronizacji dla każdego źródła; baza PoiskKino jest zapisywana raz na przebieg; języki TMDB z pełnym kodem (de-DE) są synchronizowane poprawnie",
-        "uk": "Обидві бази: ПоискКино і TMDB можна тримати й синхронізувати одночасно, застосунок MovieSwipe вибирає каталог, ШІ-агенти шукають в обох; окремі вкладки налаштувань та інтервали синхронізації для кожного джерела; база ПоискКино зберігається один раз за прогін; мови TMDB з повним кодом (de-DE) синхронізуються правильно",
-        "zh-cn": "两个数据库：PoiskKino 和 TMDB 可同时保留和同步，MovieSwipe 应用选择目录，AI 助手在两者中搜索；每个来源有自己的设置标签页和同步间隔；PoiskKino 数据库每次运行只保存一次；以完整代码（de-DE）指定的 TMDB 语言现在能正确同步"
-      },
-      "1.9.2": {
-        "en": "MovieSwipe app: an open card of a TMDB title no longer repeats requests to TMDB with a key saved in the browser",
-        "de": "MovieSwipe-App: Eine geöffnete Karte eines TMDB-Titels wiederholt keine Anfragen an TMDB mehr mit einem im Browser gespeicherten Schlüssel",
-        "ru": "Приложение MovieSwipe: открытая карточка фильма из TMDB больше не повторяет запросы к TMDB по ключу, сохранённому в браузере",
-        "pt": "App MovieSwipe: um cartão aberto de um título TMDB já não repete pedidos ao TMDB com uma chave guardada no navegador",
-        "nl": "MovieSwipe-app: een geopende kaart van een TMDB-titel herhaalt geen verzoeken aan TMDB meer met een in de browser opgeslagen sleutel",
-        "fr": "Application MovieSwipe : une fiche ouverte d’un titre TMDB ne répète plus les requêtes à TMDB avec une clé enregistrée dans le navigateur",
-        "it": "App MovieSwipe: una scheda aperta di un titolo TMDB non ripete più le richieste a TMDB con una chiave salvata nel browser",
-        "es": "App MovieSwipe: una ficha abierta de un título de TMDB ya no repite solicitudes a TMDB con una clave guardada en el navegador",
-        "pl": "Aplikacja MovieSwipe: otwarta karta tytułu z TMDB nie powtarza już zapytań do TMDB z kluczem zapisanym w przeglądarce",
-        "uk": "Застосунок MovieSwipe: відкрита картка фільму з TMDB більше не повторює запити до TMDB за ключем, збереженим у браузері",
-        "zh-cn": "MovieSwipe 应用：打开的 TMDB 影片卡片不再使用浏览器中保存的密钥反复请求 TMDB"
-      },
-      "1.9.1": {
-        "en": "Review fixes: sync.reloadApp is a read-only indicator, the sync interval is bounded in code, the daily sync starts up to 15 minutes later per installation; shorter README",
-        "de": "Korrekturen aus dem Review: sync.reloadApp ist ein reiner Anzeigewert, das Sync-Intervall wird im Code begrenzt, die tägliche Synchronisation startet je Installation bis zu 15 Minuten später; kürzere README",
-        "ru": "Исправления по ревью: sync.reloadApp стал индикатором только для чтения, интервал синхронизации ограничен в коде, ежедневная синхронизация стартует до 15 минут позже в каждой установке; README короче",
-        "pt": "Correções da revisão: sync.reloadApp é um indicador só de leitura, o intervalo de sincronização é limitado no código, a sincronização diária começa até 15 minutos depois por instalação; README mais curto",
-        "nl": "Correcties uit de review: sync.reloadApp is een alleen-lezen indicator, het synchronisatie-interval wordt in de code begrensd, de dagelijkse synchronisatie start per installatie tot 15 minuten later; kortere README",
-        "fr": "Corrections de la revue : sync.reloadApp est un indicateur en lecture seule, l’intervalle de synchronisation est borné dans le code, la synchronisation quotidienne démarre jusqu’à 15 minutes plus tard selon l’installation ; README plus court",
-        "it": "Correzioni dalla revisione: sync.reloadApp è un indicatore di sola lettura, l’intervallo di sincronizzazione è limitato nel codice, la sincronizzazione giornaliera parte fino a 15 minuti dopo per installazione; README più corto",
-        "es": "Correcciones de la revisión: sync.reloadApp es un indicador de solo lectura, el intervalo de sincronización se limita en el código, la sincronización diaria empieza hasta 15 minutos después por instalación; README más corto",
-        "pl": "Poprawki z przeglądu: sync.reloadApp jest wskaźnikiem tylko do odczytu, interwał synchronizacji jest ograniczony w kodzie, codzienna synchronizacja startuje do 15 minut później w każdej instalacji; krótszy README",
-        "uk": "Виправлення за рев’ю: sync.reloadApp став індикатором лише для читання, інтервал синхронізації обмежено в коді, щоденна синхронізація стартує до 15 хвилин пізніше в кожній установці; README коротший",
-        "zh-cn": "审查修复：sync.reloadApp 改为只读指示器，同步间隔在代码中加以限制，每日同步在每个安装中最多延后 15 分钟启动；README 更简洁"
-      },
-      "1.9.0": {
-        "en": "TMDB as second data source with safe request limits, online mode and a database per language; further languages for the app and AI agents (argument language); the TMDB key is set in the adapter only, the app translates cards through it; app fixes",
-        "de": "TMDB als zweite Datenquelle mit sicheren Anfragelimits, Online-Modus und einer Datenbank pro Sprache; weitere Sprachen für die App und KI-Agenten (Argument language); der TMDB-Schlüssel wird nur im Adapter eingetragen, die App übersetzt Karten darüber; Korrekturen der App",
-        "ru": "TMDB как второй источник с безопасными лимитами запросов, онлайн-режим и своя база для каждого языка; дополнительные языки для приложения и ИИ-агентов (аргумент language); ключ TMDB задаётся только в адаптере, приложение переводит карточки через него; исправления приложения",
-        "pt": "TMDB como segunda fonte de dados com limites de pedidos seguros, modo online e uma base por idioma; idiomas adicionais para a app e agentes de IA (argumento language); a chave TMDB fica só no adaptador, a app traduz os cartões através dele; correções da app",
-        "nl": "TMDB als tweede gegevensbron met veilige verzoeklimieten, onlinemodus en een database per taal; extra talen voor de app en AI-agenten (argument language); de TMDB-sleutel staat alleen in de adapter, de app vertaalt kaarten via de adapter; correcties in de app",
-        "fr": "TMDB comme seconde source de données avec des limites de requêtes sûres, mode en ligne et une base par langue ; langues supplémentaires pour l’application et les agents IA (argument language) ; la clé TMDB se règle uniquement dans l’adaptateur, l’application traduit les fiches par lui ; corrections de l’application",
-        "it": "TMDB come seconda fonte dati con limiti di richieste sicuri, modalità online e un database per lingua; lingue aggiuntive per l’app e gli agenti IA (argomento language); la chiave TMDB si imposta solo nell’adattatore, l’app traduce le schede tramite esso; correzioni dell’app",
-        "es": "TMDB como segunda fuente de datos con límites de solicitudes seguros, modo en línea y una base por idioma; idiomas adicionales para la app y los agentes de IA (argumento language); la clave TMDB se configura solo en el adaptador, la app traduce las fichas a través de él; correcciones de la app",
-        "pl": "TMDB jako drugie źródło danych z bezpiecznymi limitami zapytań, tryb online i baza dla każdego języka; dodatkowe języki dla aplikacji i agentów AI (argument language); klucz TMDB ustawia się tylko w adapterze, aplikacja tłumaczy karty przez niego; poprawki aplikacji",
-        "uk": "TMDB як друге джерело з безпечними лімітами запитів, онлайн-режим і окрема база для кожної мови; додаткові мови для застосунку й ШІ-агентів (аргумент language); ключ TMDB задається лише в адаптері, застосунок перекладає картки через нього; виправлення застосунку",
-        "zh-cn": "TMDB 作为第二个数据源，具有安全的请求限制、在线模式和每种语言的独立数据库；应用和 AI 助手的附加语言（参数 language）；TMDB 密钥只在适配器中设置，应用通过它翻译卡片；应用修复"
-      },
-      "1.8.1": {
-        "en": "TMDB in the MovieSwipe app: English description when there is none in the app language, director and cast in Latin script, an exact source note.",
-        "de": "TMDB in der MovieSwipe-App: englische Beschreibung, wenn es keine in der App-Sprache gibt, Regie und Besetzung in lateinischer Schrift, genauer Quellenhinweis.",
-        "ru": "TMDB в приложении MovieSwipe: английское описание, если нет описания на языке приложения, режиссёр и актёры латиницей, точная подпись об источнике.",
-        "pt": "TMDB na app MovieSwipe: descrição em inglês quando não existe no idioma da app, realização e elenco em escrita latina, indicação exata da fonte.",
-        "nl": "TMDB in de MovieSwipe-app: Engelse beschrijving als er geen in de app-taal is, regie en cast in Latijns schrift, precieze bronvermelding.",
-        "fr": "TMDB dans l’application MovieSwipe : description en anglais s’il n’y en a pas dans la langue de l’application, réalisation et distribution en écriture latine, mention exacte de la source.",
-        "it": "TMDB nell’app MovieSwipe: descrizione in inglese se manca nella lingua dell’app, regia e cast in caratteri latini, indicazione esatta della fonte.",
-        "es": "TMDB en la app MovieSwipe: descripción en inglés cuando no la hay en el idioma de la app, dirección y reparto en escritura latina, indicación exacta de la fuente.",
-        "pl": "TMDB w aplikacji MovieSwipe: opis po angielsku, gdy brak go w języku aplikacji, reżyseria i obsada w alfabecie łacińskim, dokładna informacja o źródle.",
-        "uk": "TMDB у застосунку MovieSwipe: англійський опис, якщо немає опису мовою застосунку, режисер і актори латиницею, точний підпис про джерело.",
-        "zh-cn": "MovieSwipe 应用中的 TMDB：没有应用语言的简介时显示英文简介，导演和演员使用拉丁字母，来源说明更准确。"
-      },
-      "1.8.0": {
-        "en": "With a TMDB API key, the MovieSwipe app shows titles and descriptions in the language of the app; without one, cards show the original title.",
-        "de": "Mit einem TMDB-API-Schlüssel zeigt die MovieSwipe-App Titel und Beschreibungen in der Sprache der App; ohne Schlüssel zeigen die Karten den Originaltitel.",
-        "ru": "С ключом API TMDB приложение MovieSwipe показывает названия и описания на языке приложения; без ключа карточки показывают оригинальное название.",
-        "pt": "Com uma chave API do TMDB, a app MovieSwipe mostra títulos e descrições no idioma da app; sem ela, os cartões mostram o título original.",
-        "nl": "Met een TMDB-API-sleutel toont de MovieSwipe-app titels en beschrijvingen in de taal van de app; zonder sleutel tonen de kaarten de originele titel.",
-        "fr": "Avec une clé API TMDB, l’application MovieSwipe affiche les titres et descriptions dans la langue de l’application ; sans clé, les cartes affichent le titre original.",
-        "it": "Con una chiave API TMDB, l’app MovieSwipe mostra titoli e descrizioni nella lingua dell’app; senza chiave, le schede mostrano il titolo originale.",
-        "es": "Con una clave API de TMDB, la app MovieSwipe muestra títulos y descripciones en el idioma de la app; sin ella, las fichas muestran el título original.",
-        "pl": "Z kluczem API TMDB aplikacja MovieSwipe pokazuje tytuły i opisy w języku aplikacji; bez klucza karty pokazują tytuł oryginalny.",
-        "uk": "З ключем API TMDB застосунок MovieSwipe показує назви й описи мовою застосунку; без ключа картки показують оригінальну назву.",
-        "zh-cn": "配置 TMDB API 密钥后，MovieSwipe 应用以应用语言显示标题和简介；未配置时，卡片显示原始标题。"
-      },
-      "1.7.1": {
-        "en": "Code documentation: the lint of ioBroker runs without warnings. No change in behaviour.",
-        "de": "Code-Dokumentation: Der Lint von ioBroker läuft ohne Warnungen. Keine Änderung im Verhalten.",
-        "ru": "Документация кода: проверка lint от ioBroker проходит без предупреждений. Поведение не изменилось.",
-        "pt": "Documentação do código: o lint do ioBroker corre sem avisos. Sem alterações de comportamento.",
-        "nl": "Codedocumentatie: de lint van ioBroker draait zonder waarschuwingen. Geen wijziging in het gedrag.",
-        "fr": "Documentation du code : le lint d’ioBroker passe sans avertissement. Aucun changement de comportement.",
-        "it": "Documentazione del codice: il lint di ioBroker gira senza avvisi. Nessuna modifica del comportamento.",
-        "es": "Documentación del código: el lint de ioBroker se ejecuta sin advertencias. Sin cambios de comportamiento.",
-        "pl": "Dokumentacja kodu: lint ioBroker przechodzi bez ostrzeżeń. Bez zmian w działaniu.",
-        "uk": "Документація коду: перевірка lint від ioBroker проходить без попереджень. Поведінка не змінилася.",
-        "zh-cn": "代码文档：ioBroker 的 lint 检查无任何警告。功能行为没有变化。"
-      }
-    },
-    "titleLang": {
-      "en": "MovieSwipe PWA",
-      "de": "MovieSwipe PWA",
-      "ru": "MovieSwipe PWA",
-      "fr": "MovieSwipe PWA",
-      "it": "MovieSwipe PWA",
-      "es": "MovieSwipe PWA",
-      "pl": "MovieSwipe PWA",
-      "pt": "MovieSwipe PWA",
-      "nl": "MovieSwipe PWA",
-      "uk": "MovieSwipe PWA",
-      "zh-cn": "MovieSwipe PWA"
-    },
-    "desc": {
-      "en": "Movie discovery PWA with Kinopoisk API integration",
-      "de": "Film-Entdeckungs-PWA mit Kinopoisk-API-Integration",
-      "ru": "PWA для поиска фильмов с интеграцией Kinopoisk API",
-      "fr": "PWA de decouverte de films avec integration de l'API Kinopoisk",
-      "it": "PWA per la scoperta di film con integrazione API Kinopoisk",
-      "es": "PWA de descubrimiento de peliculas con integracion de API Kinopoisk",
-      "pl": "PWA do odkrywania filmow z integracja API Kinopoisk",
-      "pt": "PWA de descoberta de filmes com integracao da API Kinopoisk",
-      "nl": "PWA voor filmontdekking met Kinopoisk API-integratie",
-      "uk": "PWA для пошуку фільмів з інтеграцією Kinopoisk API",
-      "zh-cn": "电影发现PWA与Kinopoisk API集成"
-    },
-    "authors": [
-      "sadam6752-tech <sadam6752@gmail.com>"
-    ],
-    "keywords": [
-      "movieswipe",
-      "movies",
-      "pwa",
-      "kinopoisk",
-      "multimedia"
-    ],
-    "localLinks": {
-      "_default": {
-        "link": "%protocol%://%ip%:%port%/",
-        "name": {
-          "en": "Open MovieSwipe",
-          "de": "MovieSwipe oeffnen",
-          "ru": "Открыть MovieSwipe",
-          "pt": "Abrir MovieSwipe",
-          "nl": "MovieSwipe openen",
-          "fr": "Ouvrir MovieSwipe",
-          "it": "Apri MovieSwipe",
-          "es": "Abrir MovieSwipe",
-          "pl": "Otworz MovieSwipe",
-          "uk": "Відкрити MovieSwipe",
-          "zh-cn": "打开 MovieSwipe"
+    "common": {
+        "name": "movieswipe",
+        "version": "1.10.1",
+        "news": {
+            "1.10.1": {
+                "en": "PoiskKino: a key is used while it has requests left today instead of waiting the sync interval; year ranges of the key table can be built automatically; the log shows each row and a run summary; years with more than 2500 movies are loaded completely; a row with other years no longer takes over the position of an earlier range",
+                "de": "PoiskKino: ein Schlüssel wird genutzt, solange er heute noch Anfragen hat, statt das Synchronisationsintervall abzuwarten; die Jahresbereiche der Schlüsseltabelle können automatisch erstellt werden; das Protokoll zeigt jede Zeile und eine Zusammenfassung des Laufs; Jahre mit mehr als 2500 Filmen werden vollständig geladen; eine Zeile mit anderen Jahren übernimmt nicht mehr die Position eines früheren Bereichs",
+                "ru": "ПоискКино: ключ используется, пока у него остались запросы на сегодня, без ожидания интервала синхронизации; диапазоны лет в таблице ключей можно строить автоматически; в логе видна каждая строка и итог прогона; годы, где больше 2500 фильмов, загружаются полностью; строка с другими годами больше не перенимает позицию прежнего диапазона",
+                "pt": "PoiskKino: uma chave é usada enquanto ainda tem pedidos hoje, em vez de esperar o intervalo de sincronização; os intervalos de anos da tabela de chaves podem ser criados automaticamente; o registo mostra cada linha e um resumo da execução; anos com mais de 2500 filmes são carregados por completo; uma linha com outros anos já não assume a posição de um intervalo anterior",
+                "nl": "PoiskKino: een sleutel wordt gebruikt zolang hij vandaag nog verzoeken over heeft, in plaats van het synchronisatie-interval af te wachten; de jaarbereiken van de sleuteltabel kunnen automatisch worden gemaakt; het logboek toont elke rij en een samenvatting van de run; jaren met meer dan 2500 films worden volledig geladen; een rij met andere jaren neemt niet langer de positie van een eerder bereik over",
+                "fr": "PoiskKino : une clé est utilisée tant qu’il lui reste des requêtes aujourd’hui, au lieu d’attendre l’intervalle de synchronisation ; les plages d’années du tableau des clés peuvent être créées automatiquement ; le journal affiche chaque ligne et un résumé de l’exécution ; les années de plus de 2500 films sont chargées entièrement ; une ligne avec d’autres années ne reprend plus la position d’une plage précédente",
+                "it": "PoiskKino: una chiave viene usata finché oggi ha ancora richieste, invece di attendere l’intervallo di sincronizzazione; gli intervalli di anni della tabella delle chiavi possono essere creati automaticamente; il log mostra ogni riga e un riepilogo dell’esecuzione; gli anni con più di 2500 film vengono caricati completamente; una riga con altri anni non riprende più la posizione di un intervallo precedente",
+                "es": "PoiskKino: una clave se usa mientras le queden solicitudes hoy, en lugar de esperar el intervalo de sincronización; los rangos de años de la tabla de claves pueden crearse automáticamente; el registro muestra cada fila y un resumen de la ejecución; los años con más de 2500 películas se cargan por completo; una fila con otros años ya no toma la posición de un rango anterior",
+                "pl": "PoiskKino: klucz jest używany, dopóki ma dziś jeszcze zapytania, zamiast czekać na interwał synchronizacji; zakresy lat w tabeli kluczy mogą być tworzone automatycznie; log pokazuje każdy wiersz i podsumowanie przebiegu; lata z ponad 2500 filmami są ładowane w całości; wiersz z innymi latami nie przejmuje już pozycji wcześniejszego zakresu",
+                "uk": "ПоискКино: ключ використовується, поки в нього залишилися запити на сьогодні, без очікування інтервалу синхронізації; діапазони років у таблиці ключів можна будувати автоматично; у журналі видно кожен рядок і підсумок прогону; роки, де понад 2500 фільмів, завантажуються повністю; рядок з іншими роками більше не переймає позицію попереднього діапазону",
+                "zh-cn": "PoiskKino：只要密钥今天还有剩余请求就会使用，不再等待同步间隔；密钥表的年份范围可以自动生成；日志显示每一行和整次运行的总结；超过 2500 部电影的年份会被完整加载；年份不同的行不再沿用之前范围的位置"
+            },
+            "1.10.0": {
+                "en": "Both databases: PoiskKino and TMDB can be kept and synced side by side, the MovieSwipe app chooses the catalog, AI agents search both; own settings tabs and sync intervals per source; the PoiskKino database is saved once per run; TMDB languages given as full codes (de-DE) are synced correctly",
+                "de": "Beide Datenbanken: PoiskKino und TMDB können nebeneinander gehalten und synchronisiert werden, die MovieSwipe-App wählt den Katalog, KI-Agenten suchen in beiden; eigene Einstellungs-Tabs und Synchronisationsintervalle je Quelle; die PoiskKino-Datenbank wird einmal pro Lauf gespeichert; TMDB-Sprachen als vollständiger Code (de-DE) werden richtig synchronisiert",
+                "ru": "Обе базы: ПоискКино и TMDB можно держать и синхронизировать одновременно, приложение MovieSwipe выбирает каталог, ИИ-агенты ищут в обеих; отдельные вкладки настроек и интервалы синхронизации для каждого источника; база ПоискКино сохраняется один раз за прогон; языки TMDB с полным кодом (de-DE) синхронизируются правильно",
+                "pt": "Ambas as bases: PoiskKino e TMDB podem ser mantidas e sincronizadas lado a lado, a app MovieSwipe escolhe o catálogo, os agentes de IA pesquisam em ambas; separadores de definições e intervalos de sincronização próprios por fonte; a base PoiskKino é guardada uma vez por execução; idiomas TMDB com código completo (de-DE) são sincronizados corretamente",
+                "nl": "Beide databases: PoiskKino en TMDB kunnen naast elkaar worden bewaard en gesynchroniseerd, de MovieSwipe-app kiest de catalogus, AI-agenten zoeken in beide; eigen instellingentabbladen en synchronisatie-intervallen per bron; de PoiskKino-database wordt één keer per run opgeslagen; TMDB-talen als volledige code (de-DE) worden correct gesynchroniseerd",
+                "fr": "Les deux bases : PoiskKino et TMDB peuvent être conservées et synchronisées côte à côte, l’application MovieSwipe choisit le catalogue, les agents IA cherchent dans les deux ; onglets de réglages et intervalles de synchronisation propres à chaque source ; la base PoiskKino est enregistrée une fois par exécution ; les langues TMDB en code complet (de-DE) sont synchronisées correctement",
+                "it": "Entrambi i database: PoiskKino e TMDB possono essere mantenuti e sincronizzati insieme, l’app MovieSwipe sceglie il catalogo, gli agenti IA cercano in entrambi; schede di impostazioni e intervalli di sincronizzazione propri per ogni fonte; il database PoiskKino viene salvato una volta per esecuzione; le lingue TMDB con codice completo (de-DE) vengono sincronizzate correttamente",
+                "es": "Ambas bases de datos: PoiskKino y TMDB pueden mantenerse y sincronizarse a la vez, la app MovieSwipe elige el catálogo, los agentes de IA buscan en ambas; pestañas de ajustes e intervalos de sincronización propios por fuente; la base de PoiskKino se guarda una vez por ejecución; los idiomas de TMDB con código completo (de-DE) se sincronizan correctamente",
+                "pl": "Obie bazy: PoiskKino i TMDB można trzymać i synchronizować równolegle, aplikacja MovieSwipe wybiera katalog, agenci AI szukają w obu; własne karty ustawień i interwały synchronizacji dla każdego źródła; baza PoiskKino jest zapisywana raz na przebieg; języki TMDB z pełnym kodem (de-DE) są synchronizowane poprawnie",
+                "uk": "Обидві бази: ПоискКино і TMDB можна тримати й синхронізувати одночасно, застосунок MovieSwipe вибирає каталог, ШІ-агенти шукають в обох; окремі вкладки налаштувань та інтервали синхронізації для кожного джерела; база ПоискКино зберігається один раз за прогін; мови TMDB з повним кодом (de-DE) синхронізуються правильно",
+                "zh-cn": "两个数据库：PoiskKino 和 TMDB 可同时保留和同步，MovieSwipe 应用选择目录，AI 助手在两者中搜索；每个来源有自己的设置标签页和同步间隔；PoiskKino 数据库每次运行只保存一次；以完整代码（de-DE）指定的 TMDB 语言现在能正确同步"
+            },
+            "1.9.2": {
+                "en": "MovieSwipe app: an open card of a TMDB title no longer repeats requests to TMDB with a key saved in the browser",
+                "de": "MovieSwipe-App: Eine geöffnete Karte eines TMDB-Titels wiederholt keine Anfragen an TMDB mehr mit einem im Browser gespeicherten Schlüssel",
+                "ru": "Приложение MovieSwipe: открытая карточка фильма из TMDB больше не повторяет запросы к TMDB по ключу, сохранённому в браузере",
+                "pt": "App MovieSwipe: um cartão aberto de um título TMDB já não repete pedidos ao TMDB com uma chave guardada no navegador",
+                "nl": "MovieSwipe-app: een geopende kaart van een TMDB-titel herhaalt geen verzoeken aan TMDB meer met een in de browser opgeslagen sleutel",
+                "fr": "Application MovieSwipe : une fiche ouverte d’un titre TMDB ne répète plus les requêtes à TMDB avec une clé enregistrée dans le navigateur",
+                "it": "App MovieSwipe: una scheda aperta di un titolo TMDB non ripete più le richieste a TMDB con una chiave salvata nel browser",
+                "es": "App MovieSwipe: una ficha abierta de un título de TMDB ya no repite solicitudes a TMDB con una clave guardada en el navegador",
+                "pl": "Aplikacja MovieSwipe: otwarta karta tytułu z TMDB nie powtarza już zapytań do TMDB z kluczem zapisanym w przeglądarce",
+                "uk": "Застосунок MovieSwipe: відкрита картка фільму з TMDB більше не повторює запити до TMDB за ключем, збереженим у браузері",
+                "zh-cn": "MovieSwipe 应用：打开的 TMDB 影片卡片不再使用浏览器中保存的密钥反复请求 TMDB"
+            },
+            "1.9.1": {
+                "en": "Review fixes: sync.reloadApp is a read-only indicator, the sync interval is bounded in code, the daily sync starts up to 15 minutes later per installation; shorter README",
+                "de": "Korrekturen aus dem Review: sync.reloadApp ist ein reiner Anzeigewert, das Sync-Intervall wird im Code begrenzt, die tägliche Synchronisation startet je Installation bis zu 15 Minuten später; kürzere README",
+                "ru": "Исправления по ревью: sync.reloadApp стал индикатором только для чтения, интервал синхронизации ограничен в коде, ежедневная синхронизация стартует до 15 минут позже в каждой установке; README короче",
+                "pt": "Correções da revisão: sync.reloadApp é um indicador só de leitura, o intervalo de sincronização é limitado no código, a sincronização diária começa até 15 minutos depois por instalação; README mais curto",
+                "nl": "Correcties uit de review: sync.reloadApp is een alleen-lezen indicator, het synchronisatie-interval wordt in de code begrensd, de dagelijkse synchronisatie start per installatie tot 15 minuten later; kortere README",
+                "fr": "Corrections de la revue : sync.reloadApp est un indicateur en lecture seule, l’intervalle de synchronisation est borné dans le code, la synchronisation quotidienne démarre jusqu’à 15 minutes plus tard selon l’installation ; README plus court",
+                "it": "Correzioni dalla revisione: sync.reloadApp è un indicatore di sola lettura, l’intervallo di sincronizzazione è limitato nel codice, la sincronizzazione giornaliera parte fino a 15 minuti dopo per installazione; README più corto",
+                "es": "Correcciones de la revisión: sync.reloadApp es un indicador de solo lectura, el intervalo de sincronización se limita en el código, la sincronización diaria empieza hasta 15 minutos después por instalación; README más corto",
+                "pl": "Poprawki z przeglądu: sync.reloadApp jest wskaźnikiem tylko do odczytu, interwał synchronizacji jest ograniczony w kodzie, codzienna synchronizacja startuje do 15 minut później w każdej instalacji; krótszy README",
+                "uk": "Виправлення за рев’ю: sync.reloadApp став індикатором лише для читання, інтервал синхронізації обмежено в коді, щоденна синхронізація стартує до 15 хвилин пізніше в кожній установці; README коротший",
+                "zh-cn": "审查修复：sync.reloadApp 改为只读指示器，同步间隔在代码中加以限制，每日同步在每个安装中最多延后 15 分钟启动；README 更简洁"
+            },
+            "1.9.0": {
+                "en": "TMDB as second data source with safe request limits, online mode and a database per language; further languages for the app and AI agents (argument language); the TMDB key is set in the adapter only, the app translates cards through it; app fixes",
+                "de": "TMDB als zweite Datenquelle mit sicheren Anfragelimits, Online-Modus und einer Datenbank pro Sprache; weitere Sprachen für die App und KI-Agenten (Argument language); der TMDB-Schlüssel wird nur im Adapter eingetragen, die App übersetzt Karten darüber; Korrekturen der App",
+                "ru": "TMDB как второй источник с безопасными лимитами запросов, онлайн-режим и своя база для каждого языка; дополнительные языки для приложения и ИИ-агентов (аргумент language); ключ TMDB задаётся только в адаптере, приложение переводит карточки через него; исправления приложения",
+                "pt": "TMDB como segunda fonte de dados com limites de pedidos seguros, modo online e uma base por idioma; idiomas adicionais para a app e agentes de IA (argumento language); a chave TMDB fica só no adaptador, a app traduz os cartões através dele; correções da app",
+                "nl": "TMDB als tweede gegevensbron met veilige verzoeklimieten, onlinemodus en een database per taal; extra talen voor de app en AI-agenten (argument language); de TMDB-sleutel staat alleen in de adapter, de app vertaalt kaarten via de adapter; correcties in de app",
+                "fr": "TMDB comme seconde source de données avec des limites de requêtes sûres, mode en ligne et une base par langue ; langues supplémentaires pour l’application et les agents IA (argument language) ; la clé TMDB se règle uniquement dans l’adaptateur, l’application traduit les fiches par lui ; corrections de l’application",
+                "it": "TMDB come seconda fonte dati con limiti di richieste sicuri, modalità online e un database per lingua; lingue aggiuntive per l’app e gli agenti IA (argomento language); la chiave TMDB si imposta solo nell’adattatore, l’app traduce le schede tramite esso; correzioni dell’app",
+                "es": "TMDB como segunda fuente de datos con límites de solicitudes seguros, modo en línea y una base por idioma; idiomas adicionales para la app y los agentes de IA (argumento language); la clave TMDB se configura solo en el adaptador, la app traduce las fichas a través de él; correcciones de la app",
+                "pl": "TMDB jako drugie źródło danych z bezpiecznymi limitami zapytań, tryb online i baza dla każdego języka; dodatkowe języki dla aplikacji i agentów AI (argument language); klucz TMDB ustawia się tylko w adapterze, aplikacja tłumaczy karty przez niego; poprawki aplikacji",
+                "uk": "TMDB як друге джерело з безпечними лімітами запитів, онлайн-режим і окрема база для кожної мови; додаткові мови для застосунку й ШІ-агентів (аргумент language); ключ TMDB задається лише в адаптері, застосунок перекладає картки через нього; виправлення застосунку",
+                "zh-cn": "TMDB 作为第二个数据源，具有安全的请求限制、在线模式和每种语言的独立数据库；应用和 AI 助手的附加语言（参数 language）；TMDB 密钥只在适配器中设置，应用通过它翻译卡片；应用修复"
+            },
+            "1.8.1": {
+                "en": "TMDB in the MovieSwipe app: English description when there is none in the app language, director and cast in Latin script, an exact source note.",
+                "de": "TMDB in der MovieSwipe-App: englische Beschreibung, wenn es keine in der App-Sprache gibt, Regie und Besetzung in lateinischer Schrift, genauer Quellenhinweis.",
+                "ru": "TMDB в приложении MovieSwipe: английское описание, если нет описания на языке приложения, режиссёр и актёры латиницей, точная подпись об источнике.",
+                "pt": "TMDB na app MovieSwipe: descrição em inglês quando não existe no idioma da app, realização e elenco em escrita latina, indicação exata da fonte.",
+                "nl": "TMDB in de MovieSwipe-app: Engelse beschrijving als er geen in de app-taal is, regie en cast in Latijns schrift, precieze bronvermelding.",
+                "fr": "TMDB dans l’application MovieSwipe : description en anglais s’il n’y en a pas dans la langue de l’application, réalisation et distribution en écriture latine, mention exacte de la source.",
+                "it": "TMDB nell’app MovieSwipe: descrizione in inglese se manca nella lingua dell’app, regia e cast in caratteri latini, indicazione esatta della fonte.",
+                "es": "TMDB en la app MovieSwipe: descripción en inglés cuando no la hay en el idioma de la app, dirección y reparto en escritura latina, indicación exacta de la fuente.",
+                "pl": "TMDB w aplikacji MovieSwipe: opis po angielsku, gdy brak go w języku aplikacji, reżyseria i obsada w alfabecie łacińskim, dokładna informacja o źródle.",
+                "uk": "TMDB у застосунку MovieSwipe: англійський опис, якщо немає опису мовою застосунку, режисер і актори латиницею, точний підпис про джерело.",
+                "zh-cn": "MovieSwipe 应用中的 TMDB：没有应用语言的简介时显示英文简介，导演和演员使用拉丁字母，来源说明更准确。"
+            },
+            "1.8.0": {
+                "en": "With a TMDB API key, the MovieSwipe app shows titles and descriptions in the language of the app; without one, cards show the original title.",
+                "de": "Mit einem TMDB-API-Schlüssel zeigt die MovieSwipe-App Titel und Beschreibungen in der Sprache der App; ohne Schlüssel zeigen die Karten den Originaltitel.",
+                "ru": "С ключом API TMDB приложение MovieSwipe показывает названия и описания на языке приложения; без ключа карточки показывают оригинальное название.",
+                "pt": "Com uma chave API do TMDB, a app MovieSwipe mostra títulos e descrições no idioma da app; sem ela, os cartões mostram o título original.",
+                "nl": "Met een TMDB-API-sleutel toont de MovieSwipe-app titels en beschrijvingen in de taal van de app; zonder sleutel tonen de kaarten de originele titel.",
+                "fr": "Avec une clé API TMDB, l’application MovieSwipe affiche les titres et descriptions dans la langue de l’application ; sans clé, les cartes affichent le titre original.",
+                "it": "Con una chiave API TMDB, l’app MovieSwipe mostra titoli e descrizioni nella lingua dell’app; senza chiave, le schede mostrano il titolo originale.",
+                "es": "Con una clave API de TMDB, la app MovieSwipe muestra títulos y descripciones en el idioma de la app; sin ella, las fichas muestran el título original.",
+                "pl": "Z kluczem API TMDB aplikacja MovieSwipe pokazuje tytuły i opisy w języku aplikacji; bez klucza karty pokazują tytuł oryginalny.",
+                "uk": "З ключем API TMDB застосунок MovieSwipe показує назви й описи мовою застосунку; без ключа картки показують оригінальну назву.",
+                "zh-cn": "配置 TMDB API 密钥后，MovieSwipe 应用以应用语言显示标题和简介；未配置时，卡片显示原始标题。"
+            }
         },
-        "order": 5
-      }
-    },
-    "licenseInformation": {
-      "license": "MIT",
-      "type": "free"
-    },
-    "platform": "Javascript/Node.js",
-    "icon": "movieswipe.png",
-    "enabled": true,
-    "extIcon": "https://raw.githubusercontent.com/sadam6752-tech/ioBroker.movieswipe/main/admin/movieswipe.png",
-    "readme": "https://github.com/sadam6752-tech/ioBroker.movieswipe/blob/main/README.md",
-    "loglevel": "info",
-    "mode": "daemon",
-    "type": "multimedia",
-    "compact": true,
-    "messagebox": true,
-    "supportedMessages": {
-      "help": true
-    },
-    "connectionType": "local",
-    "dataSource": "push",
-    "adminUI": {
-      "config": "json"
-    },
-    "dependencies": [
-      {
-        "js-controller": ">=6.0.11"
-      }
-    ],
-    "globalDependencies": [
-      {
-        "admin": ">=7.6.20"
-      }
-    ],
-    "tier": 3,
-    "declareUsedResources": true
-  },
-  "encryptedNative": [
-    "dbToken",
-    "lampaSyncKey",
-    "tmdbApiKey"
-  ],
-  "protectedNative": [
-    "apiKeys",
-    "dbToken",
-    "lampaSyncKey",
-    "tmdbApiKey"
-  ],
-  "native": {
-    "dbToken": "",
-    "port": 3000,
-    "bind": "",
-    "https": false,
-    "httpsPort": 3443,
-    "certPublic": "",
-    "certPrivate": "",
-    "certChained": "",
-    "dataSource": "poiskkino",
-    "bothSources": false,
-    "tmdbApiKey": "",
-    "tmdbLanguage": "",
-    "tmdbExtraLanguages": [],
-    "tmdbDeleteOnLanguageChange": false,
-    "tmdbOnline": false,
-    "tmdbYearStart": 2006,
-    "tmdbYearEnd": 0,
-    "tmdbMinVotes": 300,
-    "tmdbMinRating": 6,
-    "tmdbSeries": true,
-    "tmdbRequestsPerRun": 2000,
-    "tmdbDailyLimit": 10000,
-    "poiskkinoLookups": 20,
-    "apiKeys": [],
-    "autoSync": false,
-    "syncScheduled": false,
-    "syncScheduledTime": "03:00",
-    "syncInterval": 24,
-    "tmdbSyncInterval": 24,
-    "maxRequestsPerRun": 250,
-    "dailyRequestLimit": 200,
-    "preserveSyncProgress": true,
-    "preserveDatabase": true,
-    "useEuServer": false,
-    "lampaSync": false,
-    "lampaSyncKey": "",
-    "lampaSyncTimeline": true,
-    "lampaSyncFavorite": true,
-    "lampaSyncViewed": true,
-    "lampaSyncSearch": true,
-    "lampaSyncPlugins": false
-  },
-  "objects": [],
-  "instanceObjects": [
-    {
-      "_id": "info",
-      "type": "channel",
-      "common": {
-        "name": {
-          "en": "Information",
-          "de": "Informationen",
-          "ru": "Информация",
-          "pt": "Informação",
-          "nl": "Informatie",
-          "fr": "Informations",
-          "it": "Informazioni",
-          "es": "Información",
-          "pl": "Informacje",
-          "uk": "Інформація",
-          "zh-cn": "信息"
-        }
-      },
-      "native": {}
-    },
-    {
-      "_id": "info.connection",
-      "type": "state",
-      "common": {
-        "role": "indicator.connected",
-        "name": {
-          "en": "Connection status",
-          "de": "Verbindungsstatus",
-          "ru": "Состояние подключения",
-          "pt": "Estado da ligação",
-          "nl": "Verbindingsstatus",
-          "fr": "État de la connexion",
-          "it": "Stato della connessione",
-          "es": "Estado de la conexión",
-          "pl": "Stan połączenia",
-          "uk": "Стан підключення",
-          "zh-cn": "连接状态"
-        },
-        "type": "boolean",
-        "read": true,
-        "write": false,
-        "def": false
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync",
-      "type": "channel",
-      "common": {
-        "name": {
-          "en": "Synchronization",
-          "de": "Synchronisation",
-          "ru": "Синхронизация",
-          "pt": "Sincronização",
-          "nl": "Synchronisatie",
-          "fr": "Synchronisation des films",
-          "it": "Sincronizzazione",
-          "es": "Sincronización",
-          "pl": "Synchronizacja",
-          "uk": "Синхронізація",
-          "zh-cn": "同步"
-        }
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.start",
-      "type": "state",
-      "common": {
-        "role": "button.start",
-        "name": {
-          "en": "Start synchronization",
-          "de": "Synchronisation starten",
-          "ru": "Запустить синхронизацию",
-          "pt": "Iniciar sincronização",
-          "nl": "Synchronisatie starten",
-          "fr": "Démarrer la synchronisation",
-          "it": "Avvia sincronizzazione",
-          "es": "Iniciar sincronización",
-          "pl": "Rozpocznij synchronizację",
-          "uk": "Запустити синхронізацію",
-          "zh-cn": "开始同步"
-        },
-        "type": "boolean",
-        "read": false,
-        "write": true,
-        "def": false
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.stop",
-      "type": "state",
-      "common": {
-        "role": "button.stop",
-        "name": {
-          "en": "Stop synchronization",
-          "de": "Synchronisation stoppen",
-          "ru": "Остановить синхронизацию",
-          "pt": "Parar sincronização",
-          "nl": "Synchronisatie stoppen",
-          "fr": "Arrêter la synchronisation",
-          "it": "Ferma sincronizzazione",
-          "es": "Detener sincronización",
-          "pl": "Zatrzymaj synchronizację",
-          "uk": "Зупинити синхронізацію",
-          "zh-cn": "停止同步"
-        },
-        "type": "boolean",
-        "read": false,
-        "write": true,
-        "def": false
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.status",
-      "type": "state",
-      "common": {
-        "role": "text",
-        "name": {
-          "en": "Synchronization status",
-          "de": "Synchronisationsstatus",
-          "ru": "Состояние синхронизации",
-          "pt": "Estado da sincronização",
-          "nl": "Synchronisatiestatus",
-          "fr": "État de la synchronisation",
-          "it": "Stato della sincronizzazione",
-          "es": "Estado de la sincronización",
-          "pl": "Stan synchronizacji",
-          "uk": "Стан синхронізації",
-          "zh-cn": "同步状态"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": "idle",
-        "states": {
-          "idle": "Idle",
-          "running": "Running",
-          "error": "Error",
-          "completed": "Completed"
-        }
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.progress",
-      "type": "state",
-      "common": {
-        "role": "value",
-        "name": {
-          "en": "Synchronization progress",
-          "de": "Synchronisationsfortschritt",
-          "ru": "Ход синхронизации",
-          "pt": "Progresso da sincronização",
-          "nl": "Voortgang van de synchronisatie",
-          "fr": "Progression de la synchronisation",
-          "it": "Avanzamento della sincronizzazione",
-          "es": "Progreso de la sincronización",
-          "pl": "Postęp synchronizacji",
-          "uk": "Хід синхронізації",
-          "zh-cn": "同步进度"
-        },
-        "type": "number",
-        "read": true,
-        "write": false,
-        "def": 0,
-        "min": 0,
-        "max": 100,
-        "unit": "%"
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.currentStep",
-      "type": "state",
-      "common": {
-        "role": "text",
-        "name": {
-          "en": "Current step",
-          "de": "Aktueller Schritt",
-          "ru": "Текущий шаг",
-          "pt": "Passo atual",
-          "nl": "Huidige stap",
-          "fr": "Étape actuelle",
-          "it": "Passo attuale",
-          "es": "Paso actual",
-          "pl": "Bieżący krok",
-          "uk": "Поточний крок",
-          "zh-cn": "当前步骤"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.totalMovies",
-      "type": "state",
-      "common": {
-        "role": "value",
-        "name": {
-          "en": "Total movies in database",
-          "de": "Filme in der Datenbank",
-          "ru": "Всего фильмов в базе",
-          "pt": "Total de filmes na base de dados",
-          "nl": "Films in de database",
-          "fr": "Films dans la base de données",
-          "it": "Film nel database",
-          "es": "Películas en la base de datos",
-          "pl": "Filmy w bazie danych",
-          "uk": "Фільмів у базі",
-          "zh-cn": "数据库中的电影总数"
-        },
-        "type": "number",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.newMovies",
-      "type": "state",
-      "common": {
-        "role": "value",
-        "name": {
-          "en": "New movies added",
-          "de": "Neue Filme hinzugefügt",
-          "ru": "Добавлено новых фильмов",
-          "pt": "Novos filmes adicionados",
-          "nl": "Nieuwe films toegevoegd",
-          "fr": "Nouveaux films ajoutés",
-          "it": "Nuovi film aggiunti",
-          "es": "Películas nuevas añadidas",
-          "pl": "Dodane nowe filmy",
-          "uk": "Додано нових фільмів",
-          "zh-cn": "新增电影"
-        },
-        "type": "number",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.foundMovies",
-      "type": "state",
-      "common": {
-        "role": "value",
-        "name": {
-          "en": "Movies found in current sync",
-          "de": "In dieser Synchronisation gefundene Filme",
-          "ru": "Фильмов найдено в текущей синхронизации",
-          "pt": "Filmes encontrados nesta sincronização",
-          "nl": "Films gevonden in deze synchronisatie",
-          "fr": "Films trouvés pendant cette synchronisation",
-          "it": "Film trovati in questa sincronizzazione",
-          "es": "Películas encontradas en esta sincronización",
-          "pl": "Filmy znalezione w tej synchronizacji",
-          "uk": "Фільмів знайдено в поточній синхронізації",
-          "zh-cn": "本次同步找到的电影"
-        },
-        "type": "number",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.requestsUsed",
-      "type": "state",
-      "common": {
-        "role": "value",
-        "name": {
-          "en": "API requests used",
-          "de": "Verbrauchte API-Anfragen",
-          "ru": "Использовано запросов API",
-          "pt": "Pedidos de API usados",
-          "nl": "Gebruikte API-verzoeken",
-          "fr": "Requêtes API utilisées",
-          "it": "Richieste API usate",
-          "es": "Solicitudes de API usadas",
-          "pl": "Wykorzystane zapytania API",
-          "uk": "Використано запитів API",
-          "zh-cn": "已用 API 请求"
-        },
-        "type": "number",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.requestsRemaining",
-      "type": "state",
-      "common": {
-        "role": "value",
-        "name": {
-          "en": "API requests remaining",
-          "de": "Verbleibende API-Anfragen",
-          "ru": "Осталось запросов API",
-          "pt": "Pedidos de API restantes",
-          "nl": "Resterende API-verzoeken",
-          "fr": "Requêtes API restantes",
-          "it": "Richieste API rimanenti",
-          "es": "Solicitudes de API restantes",
-          "pl": "Pozostałe zapytania API",
-          "uk": "Залишилось запитів API",
-          "zh-cn": "剩余 API 请求"
-        },
-        "type": "number",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.lastSync",
-      "type": "state",
-      "common": {
-        "role": "date",
-        "name": {
-          "en": "Last synchronization",
-          "de": "Letzte Synchronisation",
-          "ru": "Последняя синхронизация",
-          "pt": "Última sincronização",
-          "nl": "Laatste synchronisatie",
-          "fr": "Dernière synchronisation",
-          "it": "Ultima sincronizzazione",
-          "es": "Última sincronización",
-          "pl": "Ostatnia synchronizacja",
-          "uk": "Остання синхронізація",
-          "zh-cn": "上次同步"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.error",
-      "type": "state",
-      "common": {
-        "role": "text",
-        "name": {
-          "en": "Error message",
-          "de": "Fehlermeldung",
-          "ru": "Сообщение об ошибке",
-          "pt": "Mensagem de erro",
-          "nl": "Foutmelding",
-          "fr": "Message d'erreur",
-          "it": "Messaggio di errore",
-          "es": "Mensaje de error",
-          "pl": "Komunikat o błędzie",
-          "uk": "Повідомлення про помилку",
-          "zh-cn": "错误信息"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "sync.reloadApp",
-      "type": "state",
-      "common": {
-        "role": "indicator",
-        "name": {
-          "en": "New database for the app",
-          "de": "Neue Datenbank für die App",
-          "ru": "Новая база для приложения",
-          "pt": "Nova base de dados para a app",
-          "nl": "Nieuwe database voor de app",
-          "fr": "Nouvelle base de données pour l’application",
-          "it": "Nuovo database per l’app",
-          "es": "Nueva base de datos para la app",
-          "pl": "Nowa baza danych dla aplikacji",
-          "uk": "Нова база для застосунку",
-          "zh-cn": "应用的新数据库"
+        "titleLang": {
+            "en": "MovieSwipe PWA",
+            "de": "MovieSwipe PWA",
+            "ru": "MovieSwipe PWA",
+            "fr": "MovieSwipe PWA",
+            "it": "MovieSwipe PWA",
+            "es": "MovieSwipe PWA",
+            "pl": "MovieSwipe PWA",
+            "pt": "MovieSwipe PWA",
+            "nl": "MovieSwipe PWA",
+            "uk": "MovieSwipe PWA",
+            "zh-cn": "MovieSwipe PWA"
         },
         "desc": {
-          "en": "true after a sync: the app loads the new database with \"Update catalog\"",
-          "de": "true nach einer Synchronisation: die App lädt die neue Datenbank mit „Katalog aktualisieren“",
-          "ru": "true после синхронизации: приложение загружает новую базу кнопкой «Обновить каталог»",
-          "pt": "true após uma sincronização: a app carrega a nova base com \"Atualizar catálogo\"",
-          "nl": "true na een synchronisatie: de app laadt de nieuwe database met \"Catalogus bijwerken\"",
-          "fr": "true après une synchronisation : l’application charge la nouvelle base avec « Mettre à jour le catalogue »",
-          "it": "true dopo una sincronizzazione: l’app carica il nuovo database con \"Aggiorna catalogo\"",
-          "es": "true tras una sincronización: la app carga la nueva base con \"Actualizar catálogo\"",
-          "pl": "true po synchronizacji: aplikacja wczytuje nową bazę przyciskiem „Aktualizuj katalog”",
-          "uk": "true після синхронізації: застосунок завантажує нову базу кнопкою «Оновити каталог»",
-          "zh-cn": "同步后为 true：应用通过“更新片库”加载新数据库"
+            "en": "Movie discovery PWA with Kinopoisk API integration",
+            "de": "Film-Entdeckungs-PWA mit Kinopoisk-API-Integration",
+            "ru": "PWA для поиска фильмов с интеграцией Kinopoisk API",
+            "fr": "PWA de decouverte de films avec integration de l'API Kinopoisk",
+            "it": "PWA per la scoperta di film con integrazione API Kinopoisk",
+            "es": "PWA de descubrimiento de peliculas con integracion de API Kinopoisk",
+            "pl": "PWA do odkrywania filmow z integracja API Kinopoisk",
+            "pt": "PWA de descoberta de filmes com integracao da API Kinopoisk",
+            "nl": "PWA voor filmontdekking met Kinopoisk API-integratie",
+            "uk": "PWA для пошуку фільмів з інтеграцією Kinopoisk API",
+            "zh-cn": "电影发现PWA与Kinopoisk API集成"
         },
-        "type": "boolean",
-        "read": true,
-        "write": false,
-        "def": false
-      },
-      "native": {}
+        "authors": [
+            "sadam6752-tech <sadam6752@gmail.com>"
+        ],
+        "keywords": [
+            "movieswipe",
+            "movies",
+            "pwa",
+            "kinopoisk",
+            "multimedia"
+        ],
+        "localLinks": {
+            "_default": {
+                "link": "%protocol%://%ip%:%port%/",
+                "name": {
+                    "en": "Open MovieSwipe",
+                    "de": "MovieSwipe oeffnen",
+                    "ru": "Открыть MovieSwipe",
+                    "pt": "Abrir MovieSwipe",
+                    "nl": "MovieSwipe openen",
+                    "fr": "Ouvrir MovieSwipe",
+                    "it": "Apri MovieSwipe",
+                    "es": "Abrir MovieSwipe",
+                    "pl": "Otworz MovieSwipe",
+                    "uk": "Відкрити MovieSwipe",
+                    "zh-cn": "打开 MovieSwipe"
+                },
+                "order": 5
+            }
+        },
+        "licenseInformation": {
+            "license": "MIT",
+            "type": "free"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "movieswipe.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/sadam6752-tech/ioBroker.movieswipe/main/admin/movieswipe.png",
+        "readme": "https://github.com/sadam6752-tech/ioBroker.movieswipe/blob/main/README.md",
+        "loglevel": "info",
+        "mode": "daemon",
+        "type": "multimedia",
+        "compact": true,
+        "messagebox": true,
+        "supportedMessages": {
+            "help": true
+        },
+        "connectionType": "local",
+        "dataSource": "push",
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.20"
+            }
+        ],
+        "tier": 3,
+        "declareUsedResources": true
     },
-    {
-      "_id": "server",
-      "type": "channel",
-      "common": {
-        "name": {
-          "en": "Web Server",
-          "de": "Webserver",
-          "ru": "Веб-сервер",
-          "pt": "Servidor web",
-          "nl": "Webserver van de app",
-          "fr": "Serveur web",
-          "it": "Server web",
-          "es": "Servidor web de la app",
-          "pl": "Serwer WWW",
-          "uk": "Вебсервер",
-          "zh-cn": "网页服务器"
+    "encryptedNative": [
+        "dbToken",
+        "lampaSyncKey",
+        "tmdbApiKey"
+    ],
+    "protectedNative": [
+        "apiKeys",
+        "dbToken",
+        "lampaSyncKey",
+        "tmdbApiKey"
+    ],
+    "native": {
+        "dbToken": "",
+        "port": 3000,
+        "bind": "",
+        "https": false,
+        "httpsPort": 3443,
+        "certPublic": "",
+        "certPrivate": "",
+        "certChained": "",
+        "dataSource": "poiskkino",
+        "bothSources": false,
+        "tmdbApiKey": "",
+        "tmdbLanguage": "",
+        "tmdbExtraLanguages": [],
+        "tmdbDeleteOnLanguageChange": false,
+        "tmdbOnline": false,
+        "tmdbYearStart": 2006,
+        "tmdbYearEnd": 0,
+        "tmdbMinVotes": 300,
+        "tmdbMinRating": 6,
+        "tmdbSeries": true,
+        "tmdbRequestsPerRun": 2000,
+        "tmdbDailyLimit": 10000,
+        "poiskkinoLookups": 20,
+        "apiKeys": [],
+        "poiskkinoAutoYears": false,
+        "poiskkinoYearFrom": 1990,
+        "poiskkinoYearTo": 0,
+        "poiskkinoYearStep": 2,
+        "autoSync": false,
+        "syncScheduled": false,
+        "syncScheduledTime": "03:00",
+        "syncInterval": 24,
+        "tmdbSyncInterval": 24,
+        "maxRequestsPerRun": 250,
+        "dailyRequestLimit": 200,
+        "preserveSyncProgress": true,
+        "preserveDatabase": true,
+        "useEuServer": false,
+        "lampaSync": false,
+        "lampaSyncKey": "",
+        "lampaSyncTimeline": true,
+        "lampaSyncFavorite": true,
+        "lampaSyncViewed": true,
+        "lampaSyncSearch": true,
+        "lampaSyncPlugins": false
+    },
+    "objects": [],
+    "instanceObjects": [
+        {
+            "_id": "info",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Information",
+                    "de": "Informationen",
+                    "ru": "Информация",
+                    "pt": "Informação",
+                    "nl": "Informatie",
+                    "fr": "Informations",
+                    "it": "Informazioni",
+                    "es": "Información",
+                    "pl": "Informacje",
+                    "uk": "Інформація",
+                    "zh-cn": "信息"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.connection",
+            "type": "state",
+            "common": {
+                "role": "indicator.connected",
+                "name": {
+                    "en": "Connection status",
+                    "de": "Verbindungsstatus",
+                    "ru": "Состояние подключения",
+                    "pt": "Estado da ligação",
+                    "nl": "Verbindingsstatus",
+                    "fr": "État de la connexion",
+                    "it": "Stato della connessione",
+                    "es": "Estado de la conexión",
+                    "pl": "Stan połączenia",
+                    "uk": "Стан підключення",
+                    "zh-cn": "连接状态"
+                },
+                "type": "boolean",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Synchronization",
+                    "de": "Synchronisation",
+                    "ru": "Синхронизация",
+                    "pt": "Sincronização",
+                    "nl": "Synchronisatie",
+                    "fr": "Synchronisation des films",
+                    "it": "Sincronizzazione",
+                    "es": "Sincronización",
+                    "pl": "Synchronizacja",
+                    "uk": "Синхронізація",
+                    "zh-cn": "同步"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.start",
+            "type": "state",
+            "common": {
+                "role": "button.start",
+                "name": {
+                    "en": "Start synchronization",
+                    "de": "Synchronisation starten",
+                    "ru": "Запустить синхронизацию",
+                    "pt": "Iniciar sincronização",
+                    "nl": "Synchronisatie starten",
+                    "fr": "Démarrer la synchronisation",
+                    "it": "Avvia sincronizzazione",
+                    "es": "Iniciar sincronización",
+                    "pl": "Rozpocznij synchronizację",
+                    "uk": "Запустити синхронізацію",
+                    "zh-cn": "开始同步"
+                },
+                "type": "boolean",
+                "read": false,
+                "write": true,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.stop",
+            "type": "state",
+            "common": {
+                "role": "button.stop",
+                "name": {
+                    "en": "Stop synchronization",
+                    "de": "Synchronisation stoppen",
+                    "ru": "Остановить синхронизацию",
+                    "pt": "Parar sincronização",
+                    "nl": "Synchronisatie stoppen",
+                    "fr": "Arrêter la synchronisation",
+                    "it": "Ferma sincronizzazione",
+                    "es": "Detener sincronización",
+                    "pl": "Zatrzymaj synchronizację",
+                    "uk": "Зупинити синхронізацію",
+                    "zh-cn": "停止同步"
+                },
+                "type": "boolean",
+                "read": false,
+                "write": true,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.status",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": {
+                    "en": "Synchronization status",
+                    "de": "Synchronisationsstatus",
+                    "ru": "Состояние синхронизации",
+                    "pt": "Estado da sincronização",
+                    "nl": "Synchronisatiestatus",
+                    "fr": "État de la synchronisation",
+                    "it": "Stato della sincronizzazione",
+                    "es": "Estado de la sincronización",
+                    "pl": "Stan synchronizacji",
+                    "uk": "Стан синхронізації",
+                    "zh-cn": "同步状态"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": "idle",
+                "states": {
+                    "idle": "Idle",
+                    "running": "Running",
+                    "error": "Error",
+                    "completed": "Completed"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.progress",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "Synchronization progress",
+                    "de": "Synchronisationsfortschritt",
+                    "ru": "Ход синхронизации",
+                    "pt": "Progresso da sincronização",
+                    "nl": "Voortgang van de synchronisatie",
+                    "fr": "Progression de la synchronisation",
+                    "it": "Avanzamento della sincronizzazione",
+                    "es": "Progreso de la sincronización",
+                    "pl": "Postęp synchronizacji",
+                    "uk": "Хід синхронізації",
+                    "zh-cn": "同步进度"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0,
+                "min": 0,
+                "max": 100,
+                "unit": "%"
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.currentStep",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": {
+                    "en": "Current step",
+                    "de": "Aktueller Schritt",
+                    "ru": "Текущий шаг",
+                    "pt": "Passo atual",
+                    "nl": "Huidige stap",
+                    "fr": "Étape actuelle",
+                    "it": "Passo attuale",
+                    "es": "Paso actual",
+                    "pl": "Bieżący krok",
+                    "uk": "Поточний крок",
+                    "zh-cn": "当前步骤"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.totalMovies",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "Total movies in database",
+                    "de": "Filme in der Datenbank",
+                    "ru": "Всего фильмов в базе",
+                    "pt": "Total de filmes na base de dados",
+                    "nl": "Films in de database",
+                    "fr": "Films dans la base de données",
+                    "it": "Film nel database",
+                    "es": "Películas en la base de datos",
+                    "pl": "Filmy w bazie danych",
+                    "uk": "Фільмів у базі",
+                    "zh-cn": "数据库中的电影总数"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.newMovies",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "New movies added",
+                    "de": "Neue Filme hinzugefügt",
+                    "ru": "Добавлено новых фильмов",
+                    "pt": "Novos filmes adicionados",
+                    "nl": "Nieuwe films toegevoegd",
+                    "fr": "Nouveaux films ajoutés",
+                    "it": "Nuovi film aggiunti",
+                    "es": "Películas nuevas añadidas",
+                    "pl": "Dodane nowe filmy",
+                    "uk": "Додано нових фільмів",
+                    "zh-cn": "新增电影"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.foundMovies",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "Movies found in current sync",
+                    "de": "In dieser Synchronisation gefundene Filme",
+                    "ru": "Фильмов найдено в текущей синхронизации",
+                    "pt": "Filmes encontrados nesta sincronização",
+                    "nl": "Films gevonden in deze synchronisatie",
+                    "fr": "Films trouvés pendant cette synchronisation",
+                    "it": "Film trovati in questa sincronizzazione",
+                    "es": "Películas encontradas en esta sincronización",
+                    "pl": "Filmy znalezione w tej synchronizacji",
+                    "uk": "Фільмів знайдено в поточній синхронізації",
+                    "zh-cn": "本次同步找到的电影"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.requestsUsed",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "API requests used",
+                    "de": "Verbrauchte API-Anfragen",
+                    "ru": "Использовано запросов API",
+                    "pt": "Pedidos de API usados",
+                    "nl": "Gebruikte API-verzoeken",
+                    "fr": "Requêtes API utilisées",
+                    "it": "Richieste API usate",
+                    "es": "Solicitudes de API usadas",
+                    "pl": "Wykorzystane zapytania API",
+                    "uk": "Використано запитів API",
+                    "zh-cn": "已用 API 请求"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.requestsRemaining",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "API requests remaining",
+                    "de": "Verbleibende API-Anfragen",
+                    "ru": "Осталось запросов API",
+                    "pt": "Pedidos de API restantes",
+                    "nl": "Resterende API-verzoeken",
+                    "fr": "Requêtes API restantes",
+                    "it": "Richieste API rimanenti",
+                    "es": "Solicitudes de API restantes",
+                    "pl": "Pozostałe zapytania API",
+                    "uk": "Залишилось запитів API",
+                    "zh-cn": "剩余 API 请求"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.lastSync",
+            "type": "state",
+            "common": {
+                "role": "date",
+                "name": {
+                    "en": "Last synchronization",
+                    "de": "Letzte Synchronisation",
+                    "ru": "Последняя синхронизация",
+                    "pt": "Última sincronização",
+                    "nl": "Laatste synchronisatie",
+                    "fr": "Dernière synchronisation",
+                    "it": "Ultima sincronizzazione",
+                    "es": "Última sincronización",
+                    "pl": "Ostatnia synchronizacja",
+                    "uk": "Остання синхронізація",
+                    "zh-cn": "上次同步"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.error",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": {
+                    "en": "Error message",
+                    "de": "Fehlermeldung",
+                    "ru": "Сообщение об ошибке",
+                    "pt": "Mensagem de erro",
+                    "nl": "Foutmelding",
+                    "fr": "Message d'erreur",
+                    "it": "Messaggio di errore",
+                    "es": "Mensaje de error",
+                    "pl": "Komunikat o błędzie",
+                    "uk": "Повідомлення про помилку",
+                    "zh-cn": "错误信息"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.reloadApp",
+            "type": "state",
+            "common": {
+                "role": "indicator",
+                "name": {
+                    "en": "New database for the app",
+                    "de": "Neue Datenbank für die App",
+                    "ru": "Новая база для приложения",
+                    "pt": "Nova base de dados para a app",
+                    "nl": "Nieuwe database voor de app",
+                    "fr": "Nouvelle base de données pour l’application",
+                    "it": "Nuovo database per l’app",
+                    "es": "Nueva base de datos para la app",
+                    "pl": "Nowa baza danych dla aplikacji",
+                    "uk": "Нова база для застосунку",
+                    "zh-cn": "应用的新数据库"
+                },
+                "desc": {
+                    "en": "true after a sync: the app loads the new database with \"Update catalog\"",
+                    "de": "true nach einer Synchronisation: die App lädt die neue Datenbank mit „Katalog aktualisieren“",
+                    "ru": "true после синхронизации: приложение загружает новую базу кнопкой «Обновить каталог»",
+                    "pt": "true após uma sincronização: a app carrega a nova base com \"Atualizar catálogo\"",
+                    "nl": "true na een synchronisatie: de app laadt de nieuwe database met \"Catalogus bijwerken\"",
+                    "fr": "true après une synchronisation : l’application charge la nouvelle base avec « Mettre à jour le catalogue »",
+                    "it": "true dopo una sincronizzazione: l’app carica il nuovo database con \"Aggiorna catalogo\"",
+                    "es": "true tras una sincronización: la app carga la nueva base con \"Actualizar catálogo\"",
+                    "pl": "true po synchronizacji: aplikacja wczytuje nową bazę przyciskiem „Aktualizuj katalog”",
+                    "uk": "true після синхронізації: застосунок завантажує нову базу кнопкою «Оновити каталог»",
+                    "zh-cn": "同步后为 true：应用通过“更新片库”加载新数据库"
+                },
+                "type": "boolean",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "server",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Web Server",
+                    "de": "Webserver",
+                    "ru": "Веб-сервер",
+                    "pt": "Servidor web",
+                    "nl": "Webserver van de app",
+                    "fr": "Serveur web",
+                    "it": "Server web",
+                    "es": "Servidor web de la app",
+                    "pl": "Serwer WWW",
+                    "uk": "Вебсервер",
+                    "zh-cn": "网页服务器"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "server.url",
+            "type": "state",
+            "common": {
+                "role": "text.url",
+                "name": {
+                    "en": "Application URL",
+                    "de": "Adresse der Anwendung",
+                    "ru": "Адрес приложения",
+                    "pt": "Endereço da aplicação",
+                    "nl": "Adres van de applicatie",
+                    "fr": "Adresse de l'application",
+                    "it": "Indirizzo dell'applicazione",
+                    "es": "Dirección de la aplicación",
+                    "pl": "Adres aplikacji",
+                    "uk": "Адреса застосунку",
+                    "zh-cn": "应用地址"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "server.httpsUrl",
+            "type": "state",
+            "common": {
+                "role": "text.url",
+                "name": {
+                    "en": "Application URL over HTTPS",
+                    "de": "Adresse der Anwendung über HTTPS",
+                    "ru": "Адрес приложения по HTTPS",
+                    "pt": "Endereço da aplicação por HTTPS",
+                    "nl": "Adres van de applicatie via HTTPS",
+                    "fr": "Adresse de l'application en HTTPS",
+                    "it": "Indirizzo dell'applicazione via HTTPS",
+                    "es": "Dirección de la aplicación por HTTPS",
+                    "pl": "Adres aplikacji przez HTTPS",
+                    "uk": "Адреса застосунку через HTTPS",
+                    "zh-cn": "HTTPS 应用地址"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "server.ip",
+            "type": "state",
+            "common": {
+                "role": "info.ip",
+                "name": {
+                    "en": "Resolved server IP address",
+                    "de": "Ermittelte IP-Adresse des Servers",
+                    "ru": "IP-адрес сервера",
+                    "pt": "Endereço IP do servidor",
+                    "nl": "IP-adres van de server",
+                    "fr": "Adresse IP du serveur",
+                    "it": "Indirizzo IP del server",
+                    "es": "Dirección IP del servidor",
+                    "pl": "Adres IP serwera",
+                    "uk": "IP-адреса сервера",
+                    "zh-cn": "服务器 IP 地址"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "server.port",
+            "type": "state",
+            "common": {
+                "role": "info.port",
+                "name": {
+                    "en": "Server port",
+                    "de": "Port des Servers",
+                    "ru": "Порт сервера",
+                    "pt": "Porta do servidor",
+                    "nl": "Poort van de server",
+                    "fr": "Port du serveur",
+                    "it": "Porta del server",
+                    "es": "Puerto del servidor",
+                    "pl": "Port serwera",
+                    "uk": "Порт сервера",
+                    "zh-cn": "服务器端口"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 3000
+            },
+            "native": {}
+        },
+        {
+            "_id": "server.running",
+            "type": "state",
+            "common": {
+                "role": "indicator.reachable",
+                "name": {
+                    "en": "Server running",
+                    "de": "Server läuft",
+                    "ru": "Сервер работает",
+                    "pt": "Servidor em execução",
+                    "nl": "Server actief",
+                    "fr": "Serveur en marche",
+                    "it": "Server in esecuzione",
+                    "es": "Servidor en marcha",
+                    "pl": "Serwer działa",
+                    "uk": "Сервер працює",
+                    "zh-cn": "服务器运行中"
+                },
+                "type": "boolean",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "lampa",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Lampa",
+                    "de": "Lampa-App",
+                    "ru": "Lampa",
+                    "pt": "Aplicação Lampa",
+                    "nl": "Lampa-app",
+                    "fr": "Application Lampa",
+                    "it": "App Lampa",
+                    "es": "Aplicación Lampa",
+                    "pl": "Aplikacja Lampa",
+                    "uk": "Lampa",
+                    "zh-cn": "Lampa 应用"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "lampa.syncDevices",
+            "type": "state",
+            "common": {
+                "role": "json",
+                "name": {
+                    "en": "Lampa devices that synced (JSON)",
+                    "de": "Synchronisierte Lampa-Geräte (JSON)",
+                    "ru": "Синхронизированные устройства Lampa (JSON)",
+                    "pt": "Dispositivos Lampa sincronizados (JSON)",
+                    "nl": "Gesynchroniseerde Lampa-apparaten (JSON)",
+                    "fr": "Appareils Lampa synchronisés (JSON)",
+                    "it": "Dispositivi Lampa sincronizzati (JSON)",
+                    "es": "Dispositivos Lampa sincronizados (JSON)",
+                    "pl": "Zsynchronizowane urządzenia Lampa (JSON)",
+                    "uk": "Синхронізовані пристрої Lampa (JSON)",
+                    "zh-cn": "已同步的 Lampa 设备（JSON）"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": "[]"
+            },
+            "native": {}
+        },
+        {
+            "_id": "lampa.syncLastChange",
+            "type": "state",
+            "common": {
+                "role": "date",
+                "name": {
+                    "en": "Last change of the Lampa sync copy",
+                    "de": "Letzte Änderung der Lampa-Synchronisationskopie",
+                    "ru": "Последнее изменение копии синхронизации Lampa",
+                    "pt": "Última alteração da cópia de sincronização do Lampa",
+                    "nl": "Laatste wijziging van de Lampa-synchronisatiekopie",
+                    "fr": "Dernière modification de la copie de synchronisation Lampa",
+                    "it": "Ultima modifica della copia di sincronizzazione Lampa",
+                    "es": "Último cambio de la copia de sincronización de Lampa",
+                    "pl": "Ostatnia zmiana kopii synchronizacji Lampa",
+                    "uk": "Остання зміна копії синхронізації Lampa",
+                    "zh-cn": "Lampa 同步副本的最后更改"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "lampa.syncReset",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": {
+                    "en": "Reset the Lampa sync copy: name of the device whose data is taken, or all",
+                    "de": "Lampa-Synchronisationskopie zurücksetzen: Name des Geräts, dessen Daten übernommen werden, oder all",
+                    "ru": "Сбросить копию синхронизации Lampa: имя устройства, чьи данные берутся, или all",
+                    "pt": "Repor a cópia de sincronização do Lampa: nome do dispositivo cujos dados são usados, ou all",
+                    "nl": "Lampa-synchronisatiekopie resetten: naam van het apparaat waarvan de gegevens worden genomen, of all",
+                    "fr": "Réinitialiser la copie de synchronisation Lampa : nom de l'appareil dont les données sont reprises, ou all",
+                    "it": "Reimposta la copia di sincronizzazione Lampa: nome del dispositivo i cui dati vengono presi, oppure all",
+                    "es": "Restablecer la copia de sincronización de Lampa: nombre del dispositivo cuyos datos se toman, o all",
+                    "pl": "Zresetuj kopię synchronizacji Lampa: nazwa urządzenia, którego dane są brane, lub all",
+                    "uk": "Скинути копію синхронізації Lampa: назва пристрою, чиї дані беруться, або all",
+                    "zh-cn": "重置 Lampa 同步副本：采用其数据的设备名称，或 all"
+                },
+                "type": "string",
+                "read": true,
+                "write": true,
+                "def": ""
+            },
+            "native": {}
         }
-      },
-      "native": {}
-    },
-    {
-      "_id": "server.url",
-      "type": "state",
-      "common": {
-        "role": "text.url",
-        "name": {
-          "en": "Application URL",
-          "de": "Adresse der Anwendung",
-          "ru": "Адрес приложения",
-          "pt": "Endereço da aplicação",
-          "nl": "Adres van de applicatie",
-          "fr": "Adresse de l'application",
-          "it": "Indirizzo dell'applicazione",
-          "es": "Dirección de la aplicación",
-          "pl": "Adres aplikacji",
-          "uk": "Адреса застосунку",
-          "zh-cn": "应用地址"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "server.httpsUrl",
-      "type": "state",
-      "common": {
-        "role": "text.url",
-        "name": {
-          "en": "Application URL over HTTPS",
-          "de": "Adresse der Anwendung über HTTPS",
-          "ru": "Адрес приложения по HTTPS",
-          "pt": "Endereço da aplicação por HTTPS",
-          "nl": "Adres van de applicatie via HTTPS",
-          "fr": "Adresse de l'application en HTTPS",
-          "it": "Indirizzo dell'applicazione via HTTPS",
-          "es": "Dirección de la aplicación por HTTPS",
-          "pl": "Adres aplikacji przez HTTPS",
-          "uk": "Адреса застосунку через HTTPS",
-          "zh-cn": "HTTPS 应用地址"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "server.ip",
-      "type": "state",
-      "common": {
-        "role": "info.ip",
-        "name": {
-          "en": "Resolved server IP address",
-          "de": "Ermittelte IP-Adresse des Servers",
-          "ru": "IP-адрес сервера",
-          "pt": "Endereço IP do servidor",
-          "nl": "IP-adres van de server",
-          "fr": "Adresse IP du serveur",
-          "it": "Indirizzo IP del server",
-          "es": "Dirección IP del servidor",
-          "pl": "Adres IP serwera",
-          "uk": "IP-адреса сервера",
-          "zh-cn": "服务器 IP 地址"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "server.port",
-      "type": "state",
-      "common": {
-        "role": "info.port",
-        "name": {
-          "en": "Server port",
-          "de": "Port des Servers",
-          "ru": "Порт сервера",
-          "pt": "Porta do servidor",
-          "nl": "Poort van de server",
-          "fr": "Port du serveur",
-          "it": "Porta del server",
-          "es": "Puerto del servidor",
-          "pl": "Port serwera",
-          "uk": "Порт сервера",
-          "zh-cn": "服务器端口"
-        },
-        "type": "number",
-        "read": true,
-        "write": false,
-        "def": 3000
-      },
-      "native": {}
-    },
-    {
-      "_id": "server.running",
-      "type": "state",
-      "common": {
-        "role": "indicator.reachable",
-        "name": {
-          "en": "Server running",
-          "de": "Server läuft",
-          "ru": "Сервер работает",
-          "pt": "Servidor em execução",
-          "nl": "Server actief",
-          "fr": "Serveur en marche",
-          "it": "Server in esecuzione",
-          "es": "Servidor en marcha",
-          "pl": "Serwer działa",
-          "uk": "Сервер працює",
-          "zh-cn": "服务器运行中"
-        },
-        "type": "boolean",
-        "read": true,
-        "write": false,
-        "def": false
-      },
-      "native": {}
-    },
-    {
-      "_id": "lampa",
-      "type": "channel",
-      "common": {
-        "name": {
-          "en": "Lampa",
-          "de": "Lampa-App",
-          "ru": "Lampa",
-          "pt": "Aplicação Lampa",
-          "nl": "Lampa-app",
-          "fr": "Application Lampa",
-          "it": "App Lampa",
-          "es": "Aplicación Lampa",
-          "pl": "Aplikacja Lampa",
-          "uk": "Lampa",
-          "zh-cn": "Lampa 应用"
-        }
-      },
-      "native": {}
-    },
-    {
-      "_id": "lampa.syncDevices",
-      "type": "state",
-      "common": {
-        "role": "json",
-        "name": {
-          "en": "Lampa devices that synced (JSON)",
-          "de": "Synchronisierte Lampa-Geräte (JSON)",
-          "ru": "Синхронизированные устройства Lampa (JSON)",
-          "pt": "Dispositivos Lampa sincronizados (JSON)",
-          "nl": "Gesynchroniseerde Lampa-apparaten (JSON)",
-          "fr": "Appareils Lampa synchronisés (JSON)",
-          "it": "Dispositivi Lampa sincronizzati (JSON)",
-          "es": "Dispositivos Lampa sincronizados (JSON)",
-          "pl": "Zsynchronizowane urządzenia Lampa (JSON)",
-          "uk": "Синхронізовані пристрої Lampa (JSON)",
-          "zh-cn": "已同步的 Lampa 设备（JSON）"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": "[]"
-      },
-      "native": {}
-    },
-    {
-      "_id": "lampa.syncLastChange",
-      "type": "state",
-      "common": {
-        "role": "date",
-        "name": {
-          "en": "Last change of the Lampa sync copy",
-          "de": "Letzte Änderung der Lampa-Synchronisationskopie",
-          "ru": "Последнее изменение копии синхронизации Lampa",
-          "pt": "Última alteração da cópia de sincronização do Lampa",
-          "nl": "Laatste wijziging van de Lampa-synchronisatiekopie",
-          "fr": "Dernière modification de la copie de synchronisation Lampa",
-          "it": "Ultima modifica della copia di sincronizzazione Lampa",
-          "es": "Último cambio de la copia de sincronización de Lampa",
-          "pl": "Ostatnia zmiana kopii synchronizacji Lampa",
-          "uk": "Остання зміна копії синхронізації Lampa",
-          "zh-cn": "Lampa 同步副本的最后更改"
-        },
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "lampa.syncReset",
-      "type": "state",
-      "common": {
-        "role": "text",
-        "name": {
-          "en": "Reset the Lampa sync copy: name of the device whose data is taken, or all",
-          "de": "Lampa-Synchronisationskopie zurücksetzen: Name des Geräts, dessen Daten übernommen werden, oder all",
-          "ru": "Сбросить копию синхронизации Lampa: имя устройства, чьи данные берутся, или all",
-          "pt": "Repor a cópia de sincronização do Lampa: nome do dispositivo cujos dados são usados, ou all",
-          "nl": "Lampa-synchronisatiekopie resetten: naam van het apparaat waarvan de gegevens worden genomen, of all",
-          "fr": "Réinitialiser la copie de synchronisation Lampa : nom de l'appareil dont les données sont reprises, ou all",
-          "it": "Reimposta la copia di sincronizzazione Lampa: nome del dispositivo i cui dati vengono presi, oppure all",
-          "es": "Restablecer la copia de sincronización de Lampa: nombre del dispositivo cuyos datos se toman, o all",
-          "pl": "Zresetuj kopię synchronizacji Lampa: nazwa urządzenia, którego dane są brane, lub all",
-          "uk": "Скинути копію синхронізації Lampa: назва пристрою, чиї дані беруться, або all",
-          "zh-cn": "重置 Lampa 同步副本：采用其数据的设备名称，或 all"
-        },
-        "type": "string",
-        "read": true,
-        "write": true,
-        "def": ""
-      },
-      "native": {}
-    }
-  ]
+    ]
 }

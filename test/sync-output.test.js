@@ -92,6 +92,16 @@ describe('sync script output', () => {
         assert.ok(!manager.includes('process.env'));
         assert.ok(manager.includes('process.execPath'));
     });
+
+    it('a row with other years or filters starts its range from the beginning (cursor and completed belong to one range)', () => {
+        const script = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'poiskkino-sync.cjs'), 'utf8');
+        const reset = script.indexOf('if (progress.rangeKey !== rangeKey)');
+        assert.ok(reset > 0);
+        // after the year override, before the check for a completed range
+        assert.ok(reset > script.indexOf('progress.yearRange.end = yearOverride.end'));
+        assert.ok(reset < script.indexOf('if (progress.completed)'));
+        assert.match(script, /const rangeKey = .*yearRange.start.*yearRange.end.*MIN_VOTES.*MIN_RATING/);
+    });
 });
 
 describe('automatic sync timing (AI pre-check)', () => {
@@ -247,6 +257,259 @@ describe('automatic sync timing (AI pre-check)', () => {
             stopped.manager.stopRequested = true;
             await stopped.manager.onClose(0, { ...config, apiKeys: [{ key: 'a' }] }, 'a');
             assert.deepStrictEqual(stopped.started, ['poiskkino:0']);
+        });
+
+        it('PoiskKino rows: the table as it is, or year ranges built from each key once', () => {
+            const table = [
+                'k1',
+                { key: ' k2 ', yearStart: 2000, yearEnd: 2001, minVotes: 300, minRating: 6 },
+                { key: '' },
+                { key: 'k1', yearStart: 1990, yearEnd: 1991 },
+            ];
+            // off: the rows of the table, empty keys left out
+            assert.deepStrictEqual(
+                SyncManager.poiskkinoRows({ apiKeys: table }).map(r => [r.key, r.yearStart]),
+                [
+                    ['k1', undefined],
+                    ['k2', 2000],
+                    ['k1', 1990],
+                ],
+            );
+            // on: each key once, ranges from the last year back, the keys take turns
+            const rows = SyncManager.poiskkinoRows(
+                {
+                    apiKeys: table,
+                    poiskkinoAutoYears: true,
+                    poiskkinoYearFrom: 2015,
+                    poiskkinoYearTo: 0,
+                    poiskkinoYearStep: 2,
+                },
+                2026,
+            );
+            assert.deepStrictEqual(
+                rows.map(r => `${r.key} ${r.yearStart}-${r.yearEnd}`),
+                ['k1 2025-2026', 'k2 2023-2024', 'k1 2021-2022', 'k2 2019-2020', 'k1 2017-2018', 'k2 2015-2016'],
+            );
+            assert.strictEqual(rows[1].minVotes, 300);
+            assert.strictEqual(rows[1].minRating, 6);
+            // the first range is cut at the first year; invalid values fall back to 1990 / this year / 2
+            assert.deepStrictEqual(
+                SyncManager.poiskkinoRows(
+                    {
+                        apiKeys: ['a'],
+                        poiskkinoAutoYears: true,
+                        poiskkinoYearFrom: 2020,
+                        poiskkinoYearTo: 2024,
+                        poiskkinoYearStep: 3,
+                    },
+                    2026,
+                ).map(r => `${r.yearStart}-${r.yearEnd}`),
+                ['2022-2024', '2020-2021'],
+            );
+            const fallback = SyncManager.poiskkinoRows(
+                {
+                    apiKeys: ['a'],
+                    poiskkinoAutoYears: true,
+                    poiskkinoYearFrom: 'x',
+                    poiskkinoYearTo: 3000,
+                    poiskkinoYearStep: 0,
+                },
+                2026,
+            );
+            assert.strictEqual(fallback.length, 19);
+            assert.deepStrictEqual([fallback[0].yearEnd, fallback[18].yearStart], [2026, 1990]);
+            assert.strictEqual(SyncManager.keyLabel(rows, 3), 'key 2/2');
+        });
+
+        it('a key with requests left today is used at once, rows of a used-up key are skipped', async () => {
+            const states = {};
+            const { manager, started } = make(states);
+            const keys = [{ key: 'a' }, { key: 'b' }, { key: 'a' }, { key: 'b' }];
+            const config = {
+                dataSource: 'poiskkino',
+                bothSources: false,
+                apiKeys: keys,
+                syncInterval: 24,
+                dailyRequestLimit: 200,
+            };
+            const today = new Date().toISOString().split('T')[0];
+            const write = stats =>
+                fs.writeFileSync(path.join(dir, '.sync-progress.json'), JSON.stringify({ keyStats: stats }));
+            // key a made a few requests today (a run this morning): it still starts, no waiting a whole interval
+            write({ [manager.hashApiKey('a')]: { requestsToday: 40, lastRequestDate: today } });
+            assert.strictEqual(await manager.syncAll(config), true);
+            assert.deepStrictEqual(started, ['poiskkino:0']);
+            // row 1 used key a up: row 3 (key a again) is skipped
+            write({ [manager.hashApiKey('a')]: { requestsToday: 200, lastRequestDate: today } });
+            await manager.onClose(0, config, 'a');
+            assert.deepStrictEqual(started, ['poiskkino:0', 'poiskkino:1']);
+            await manager.onClose(0, config, 'b');
+            assert.deepStrictEqual(started, ['poiskkino:0', 'poiskkino:1', 'poiskkino:3']);
+            await manager.onClose(0, config, 'b');
+            assert.strictEqual(states['sync.status'], 'completed');
+            // every key used up: the run does not start and says until when
+            write({
+                [manager.hashApiKey('a')]: { requestsToday: 200, lastRequestDate: today },
+                [manager.hashApiKey('b')]: { requestsToday: 200, lastRequestDate: today },
+            });
+            const none = make({});
+            const warned = [];
+            none.manager.adapter.log.warn = text => warned.push(text);
+            assert.strictEqual(await none.manager.syncAll({ ...config, bothSources: true, dataSource: 'tmdb' }), true);
+            await none.manager.onClose(0, config, 'k');
+            assert.ok(
+                warned.join().includes('PoiskKino: All API keys have used their requests today (new requests from '),
+                warned.join(),
+            );
+        }).timeout(20000);
+
+        it('logs the result of every PoiskKino row and a summary of the run; sync.newMovies is the sum of the run', async () => {
+            const states = {};
+            const { manager } = make(states);
+            const info = [];
+            manager.adapter.log.info = text => info.push(text);
+            const keys = [{ key: 'a' }, { key: 'b' }, { key: 'a' }];
+            const config = { dataSource: 'poiskkino', bothSources: false, apiKeys: keys, syncInterval: 24 };
+            const start = manager.startPoiskkino;
+            manager.startPoiskkino = async (cfg, index) => {
+                await start(cfg, index);
+                const year = 2026 - index;
+                manager.row = {
+                    years: `${year}-${year}`,
+                    saved: 0,
+                    newMovies: null,
+                    total: null,
+                    requests: 0,
+                    today: '',
+                };
+            };
+            await manager.syncAll(config);
+            // row 1: two saves, then the summary of the script
+            await manager.parseOutput('✓ Saved 7 new movies (total: 30007)\n✓ Saved 5 new movies (total: 30012)');
+            assert.strictEqual(states['sync.newMovies'], 12);
+            // the end of the script comes right before the close of the process: not awaited
+            void manager.parseOutput(
+                '✓ Sync completed\n  New movies: 12\n  Total movies: 30000\n  Requests used: 38\n  Requests today [key ab12]: 58/200',
+            );
+            await manager.onClose(0, config);
+            assert.ok(
+                info.includes(
+                    'PoiskKino row 1/3 done (key 1/2, years 2026-2026): +12 new movies, total 30012, 38 requests (key today: 58/200)',
+                ),
+                info.join('\n'),
+            );
+            // row 2; key a is used up meanwhile: row 3 is skipped
+            await manager.parseOutput(
+                '✓ Saved 3 new movies (total: 30015)\n  Requests used: 9\n  Requests today [key cd34]: 200/200',
+            );
+            assert.strictEqual(states['sync.newMovies'], 15);
+            const today = new Date().toISOString().split('T')[0];
+            fs.writeFileSync(
+                path.join(dir, '.sync-progress.json'),
+                JSON.stringify({
+                    keyStats: { [manager.hashApiKey('a')]: { requestsToday: 200, lastRequestDate: today } },
+                }),
+            );
+            await manager.onClose(0, config);
+            assert.ok(
+                info.includes(
+                    'PoiskKino run finished: 2 rows, +15 new movies, total 30015, 47 requests; 1 rows skipped (key used up today)',
+                ),
+                info.join('\n'),
+            );
+            assert.strictEqual(states['sync.status'], 'completed');
+        }).timeout(20000);
+
+        it('a row that ends at the page limit still logs its requests and warns', async () => {
+            const warn = [];
+            const manager = new SyncManager(
+                {
+                    log: { debug() {}, info() {}, warn: m => warn.push(m), error() {} },
+                    setStateAsync: async () => {},
+                    updateMovieCount: async () => {},
+                },
+                { dataDir: '.' },
+            );
+            manager.source = 'poiskkino';
+            manager.row = { years: '2022-2022', saved: 0, newMovies: null, total: null, requests: 0, today: '65/200' };
+            await manager.parseOutput(
+                '\n⚠️  Page limit of the demo plan reached: years 2022-2022 have more than 2500 movies with minVotes 500 and minRating 4\n  New movies: 0\n  Requests used: 10\n  Requests today [key ab12]: 75/200',
+            );
+            assert.strictEqual(manager.row.requests, 10);
+            assert.strictEqual(manager.row.today, '75/200');
+            assert.strictEqual(warn.length, 1);
+            assert.match(warn[0], /years 2022-2022 have more than 2500 movies/);
+            // every early end of the script prints the counts
+            const script = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'poiskkino-sync.cjs'), 'utf8');
+            const handler = script.slice(script.indexOf('if (error.isPageLimit)'));
+            assert.strictEqual((handler.match(/printCounts\(\);/g) || []).length, 4);
+        });
+
+        it('the script goes on below the fewest votes after the page limit and loads the whole year', async function () {
+            this.timeout(60000);
+            const os = require('node:os');
+            const { spawnSync } = require('node:child_process');
+            const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-pages-'));
+            // fake API: 1200 movies of 2022 with 2000..801 votes, at most 2 pages per query
+            const mock = path.join(dir, 'mock.cjs');
+            fs.writeFileSync(
+                mock,
+                `const all = Array.from({ length: 1200 }, (_, i) => ({
+                    id: i + 1, name: 'M' + (i + 1), year: 2022, rating: { kp: 7 }, votes: { kp: 2000 - i },
+                    genres: [{ name: 'драма' }], countries: [], poster: { url: 'p' }, persons: [],
+                }));
+                global.__queries = [];
+                global.fetch = async url => {
+                    const u = new URL(url);
+                    const [lo, hi] = u.searchParams.get('votes.kp').split('-').map(Number);
+                    const page = Number(u.searchParams.get('next') || 0);
+                    const size = Number(u.searchParams.get('limit'));
+                    console.log('QUERY votes ' + lo + '-' + hi + ' page ' + page);
+                    if (page >= 2) {
+                        return { ok: false, status: 403, text: async () => 'demo plan: only 2 pages' };
+                    }
+                    const hits = all.filter(m => m.votes.kp >= lo && m.votes.kp <= hi);
+                    const docs = hits.slice(page * size, (page + 1) * size);
+                    const more = (page + 1) * size < hits.length;
+                    return { ok: true, json: async () => ({ docs, next: more ? String(page + 1) : null, hasNext: more }) };
+                };`,
+            );
+            const result = spawnSync(
+                process.execPath,
+                [
+                    '-r',
+                    mock,
+                    path.join(__dirname, '..', 'scripts', 'poiskkino-sync.cjs'),
+                    '--data-dir',
+                    dir,
+                    '--min-votes',
+                    '500',
+                    '--min-rating',
+                    '4',
+                    '--year-start',
+                    '2022',
+                    '--year-end',
+                    '2022',
+                ],
+                { env: { ...process.env, MOVIESWIPE_API_KEY: 'k' }, encoding: 'utf8' },
+            );
+            const out = result.stdout;
+            assert.strictEqual(result.status, 0, out + result.stderr);
+            const queries = out.match(/QUERY .*/g);
+            assert.deepStrictEqual(queries, [
+                'QUERY votes 500-10000000 page 0',
+                'QUERY votes 500-10000000 page 1',
+                'QUERY votes 500-10000000 page 2',
+                'QUERY votes 500-1501 page 0',
+                'QUERY votes 500-1501 page 1',
+                'QUERY votes 500-1501 page 2',
+                'QUERY votes 500-1002 page 0',
+            ]);
+            assert.match(out, /going on with votes 500-1501 for years 2022-2022/);
+            assert.match(out, /Requests used: 5\n/);
+            const db = JSON.parse(fs.readFileSync(path.join(dir, 'movies-poiskkino.json'), 'utf8'));
+            assert.strictEqual(db.movies.length, 1200);
+            fs.rmSync(dir, { recursive: true, force: true });
         });
 
         it('each source has its own interval; TMDB falls back to the PoiskKino interval', () => {
