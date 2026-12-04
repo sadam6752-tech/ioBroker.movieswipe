@@ -192,6 +192,7 @@ describe('Taste: statistic, profile and tonight', () => {
             ['2020s', '2010s'],
         );
         assert.strictEqual(all.list[0].how, 'liked');
+        assert.deepStrictEqual(all.years, [2026, 2025]);
         assert.ok(all.note, 'few titles');
         const watched = await watchStats(ctx, { kind: 'watched', days: 15 }, ctx.now);
         assert.deepStrictEqual(

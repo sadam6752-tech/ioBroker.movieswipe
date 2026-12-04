@@ -23,6 +23,7 @@ const { LampaPlayer, findLocal } = require('./lib/lampa-player');
 const { Household } = require('./lib/household');
 const { Extras } = require('./lib/extras');
 const { Digest } = require('./lib/digest');
+const { watchStats } = require('./lib/taste');
 const { Messenger } = require('./lib/messenger');
 const { decideTls } = require('./lib/tls');
 const { migrateSecrets } = require('./lib/secrets');
@@ -685,6 +686,31 @@ class MovieSwipe extends utils.Adapter {
             });
         }
         return new CombinedSearch(primary, fallbacks, tmdbSource ? /^tmdb-/ : /^kp-/);
+    }
+
+    /**
+     * What was watched and liked in a year, for the page "My year in film" of the app
+     *
+     * @param {{ year?: unknown }} args year (a number or "all"; default this year)
+     * @returns {Promise<Record<string, unknown>>} statistic, or { off: true } when the setting is off
+     */
+    async tasteStats(args) {
+        if (this.config.tasteFromHistory !== true) {
+            return { off: true };
+        }
+        if (!this.movieSearch || !this.history) {
+            throw new Error('The adapter is not ready yet');
+        }
+        const year = String(args.year ?? '');
+        return watchStats(
+            {
+                search: this.movieSearch,
+                history: this.history,
+                household: this.household,
+                lampaSync: this.lampaSync,
+            },
+            { year: /^(\d{4}|all)$/.test(year) ? year : undefined, limit: 100 },
+        );
     }
 
     /**
