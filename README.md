@@ -332,7 +332,7 @@ A device sends what changed a few seconds after the change and gets the changes 
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.12.0
 - (sadam6752-tech) New setting "Use watched and liked titles for suggestions" (off by default): agent commands `watchStats` (what was watched and liked in a year: genres, directors, countries, decades, hours) and `tonight` (titles for this evening that fit the taste, not alike each other, with the reasons); `tasteProfile` tells directors and countries, recent titles count more
 - (sadam6752-tech) App: switch "Use my likes for suggestions by taste" sends the likes also without a name and the favorites from before once (they count for the taste, never for matches)
 - (sadam6752-tech) App: page "My year in film" (link in Favorites) with the statistic of a year or of all time: watched, liked, hours, genres, directors, countries, decades, actors and the titles
@@ -365,9 +365,6 @@ A device sends what changed a few seconds after the change and gets the changes 
 - (sadam6752-tech) Separate sync intervals for PoiskKino and TMDB; a source whose time comes while the other one syncs waits behind it
 - (sadam6752-tech) The PoiskKino database is saved once at the end of a sync run, not after every API key
 - (sadam6752-tech) TMDB: a language chosen as a full code (e.g. de-DE) is no longer synced as en-US
-
-### 1.9.2
-- (sadam6752-tech) MovieSwipe app: the card of a TMDB title no longer loads its details from TMDB again and again with a key saved in the browser (a title without director and cast, or a failed request, repeated the request several times per second while the card was open)
 
 
 ## Credits
