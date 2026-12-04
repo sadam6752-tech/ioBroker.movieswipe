@@ -189,5 +189,7 @@
   "genre_talk-show": "Talk show",
   "genre_thriller": "Thriller",
   "genre_war": "Guerra",
-  "genre_western": "Western"
+  "genre_western": "Western",
+  "Use watched and liked titles for suggestions": "Usar os títulos vistos e com gosto para sugestões",
+  "help_tasteFromHistory": "Os agentes recebem uma estatística (watchStats: géneros, realizadores, países de um ano), o gosto (tasteProfile) e títulos para esta noite que lhe correspondem (tonight). Visto: marcado por agentes, leitor Lampa, lista Lampa \"viewed\"; gosto: deslizar para a direita na app (o interruptor \"Usar os meus gostos\" nas definições da app envia-os também sem nome e os favoritos uma vez)"
 }

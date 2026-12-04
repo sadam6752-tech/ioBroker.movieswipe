@@ -257,7 +257,8 @@
         "digestSeries": true,
         "digestCartoons": true,
         "digestAnime": true,
-        "digestGenres": []
+        "digestGenres": [],
+        "tasteFromHistory": false
     },
     "objects": [],
     "instanceObjects": [

@@ -189,5 +189,7 @@
   "genre_talk-show": "脱口秀",
   "genre_thriller": "惊悚",
   "genre_war": "战争",
-  "genre_western": "西部"
+  "genre_western": "西部",
+  "Use watched and liked titles for suggestions": "根据看过和喜欢的片子进行推荐",
+  "help_tasteFromHistory": "代理可获得统计（watchStats：某一年的类型、导演、国家）、口味（tasteProfile）以及适合今晚的片子（tonight）。看过：由代理、Lampa 播放器或 Lampa 列表“viewed”标记；喜欢：应用中向右滑动（应用设置中的“用我的喜欢”开关会在没有名字时也发送，并一次性发送收藏）"
 }

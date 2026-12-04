@@ -189,5 +189,7 @@
   "genre_talk-show": "Talkshow",
   "genre_thriller": "Thriller",
   "genre_war": "Kriegsfilm",
-  "genre_western": "Western"
+  "genre_western": "Western",
+  "Use watched and liked titles for suggestions": "Gesehene und gelikte Titel für Vorschläge nutzen",
+  "help_tasteFromHistory": "Agenten erhalten eine Statistik (watchStats: Genres, Regisseure, Länder eines Jahres), den Geschmack (tasteProfile) und passende Titel für heute Abend (tonight). Gesehen: von Agenten markiert, Lampa-Player, Lampa-Liste „viewed“; gelikt: Wischen nach rechts in der App (der Schalter „Meine Likes nutzen“ in den App-Einstellungen sendet sie auch ohne Namen und die Favoriten einmal)"
 }

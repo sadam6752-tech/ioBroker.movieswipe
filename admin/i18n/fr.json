@@ -189,5 +189,7 @@
   "genre_talk-show": "Talk-show",
   "genre_thriller": "Thriller",
   "genre_war": "Guerre",
-  "genre_western": "Western"
+  "genre_western": "Western",
+  "Use watched and liked titles for suggestions": "Utiliser les titres vus et aimés pour les suggestions",
+  "help_tasteFromHistory": "Les agents reçoivent une statistique (watchStats : genres, réalisateurs, pays d’une année), le goût (tasteProfile) et des titres pour ce soir qui y correspondent (tonight). Vu : marqué par les agents, le lecteur Lampa, la liste Lampa « viewed » ; aimé : balayages à droite dans l’app (l’interrupteur « Utiliser mes j’aime » des réglages de l’app les envoie aussi sans nom, et les favoris une fois)"
 }

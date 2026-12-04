@@ -189,5 +189,7 @@
   "genre_talk-show": "Talkshow",
   "genre_thriller": "Thriller",
   "genre_war": "Oorlog",
-  "genre_western": "Western"
+  "genre_western": "Western",
+  "Use watched and liked titles for suggestions": "Bekeken en gelikete titels gebruiken voor suggesties",
+  "help_tasteFromHistory": "Agenten krijgen een statistiek (watchStats: genres, regisseurs, landen van een jaar), de smaak (tasteProfile) en passende titels voor vanavond (tonight). Bekeken: gemarkeerd door agenten, de Lampa-speler, de Lampa-lijst \"viewed\"; geliket: naar rechts vegen in de app (de schakelaar \"Mijn likes gebruiken\" in de app-instellingen stuurt ze ook zonder naam en de favorieten één keer)"
 }

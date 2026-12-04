@@ -189,5 +189,7 @@
   "genre_talk-show": "Talk-show",
   "genre_thriller": "Thriller",
   "genre_war": "Wojenny",
-  "genre_western": "Western"
+  "genre_western": "Western",
+  "Use watched and liked titles for suggestions": "Używaj obejrzanych i polubionych tytułów do propozycji",
+  "help_tasteFromHistory": "Agenci dostają statystykę (watchStats: gatunki, reżyserzy, kraje z roku), gust (tasteProfile) i pasujące tytuły na wieczór (tonight). Obejrzane: oznaczone przez agentów, odtwarzacz Lampa, lista Lampa „viewed”; polubione: przesunięcia w prawo w aplikacji (przełącznik „Używaj moich polubień” w ustawieniach aplikacji wysyła je także bez imienia, a ulubione raz)"
 }

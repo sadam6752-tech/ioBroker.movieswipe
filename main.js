@@ -195,12 +195,18 @@ class MovieSwipe extends utils.Adapter {
             this.movieSearch = this.searchWithFallbacks(this.languageSearch, dataDir);
             this.history = new AgentHistory(this, dataDir);
             await this.history.init();
-            this.household = new Household(this, dataDir, { onMatch: match => this.notifyMatch(match) });
+            this.household = new Household(this, dataDir, {
+                onMatch: match => this.notifyMatch(match),
+                tasteOn: () => this.config.tasteFromHistory === true,
+            });
             await this.household.init();
             this.digest = new Digest(this, dataDir, {
                 search: this.movieSearch,
                 excluded: () => this.history.excluded(),
-                tasteIds: () => tasteIds({ history: this.history, household: this.household }),
+                tasteIds: () =>
+                    this.config.tasteFromHistory === true
+                        ? tasteIds({ history: this.history, household: this.household })
+                        : [],
                 send: digest => this.messenger.sendDigest(digest, Digest.lineOf),
                 language: () => this.config.notifyLanguage || this.systemLanguage,
                 days: () => Number(this.config.digestDays) || 7,
@@ -817,6 +823,7 @@ class MovieSwipe extends utils.Adapter {
                 extras: this.extras,
                 digest: this.digest,
                 lampaSync: this.lampaSync,
+                tasteOn: this.config.tasteFromHistory === true,
                 languages: this.languageSearch ? this.languageSearch.languages : [],
             });
             this.log.debug(`Agent command ${obj.command}: ${JSON.stringify(answer).slice(0, 200)}`);

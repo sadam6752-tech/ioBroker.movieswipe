@@ -131,7 +131,7 @@ describe('Household swipes', () => {
         assert.strictEqual(r.match, null);
         await h.vote('B', GENTLEMEN, 'clear', 62 * day);
         assert.deepStrictEqual(h.profiles(), ['A']);
-        await assert.rejects(h.vote('', GENTLEMEN, 'like'), /needed/);
+        await assert.rejects(h.vote('', GENTLEMEN, 'like'), /adapter settings/);
         await assert.rejects(h.vote('A', GENTLEMEN, 'love'), /needed/);
     });
 
@@ -285,9 +285,13 @@ describe('Similar titles and taste', () => {
     it('agent commands similar, tasteProfile, matches and suggest byTaste', async () => {
         const calls = [];
         const ctx = {
+            tasteOn: true,
             search: {
                 run: async (op, args, exclude) => {
                     calls.push({ op, args, exclude });
+                    if (op === 'details') {
+                        return args.ids.map(id => ({ id, genres: ['crime'], moods: [], countries: ['GB'], cast: [] }));
+                    }
                     return op === 'suggest' ? { total: 0, movies: [] } : { titles: 1 };
                 },
             },
@@ -300,7 +304,15 @@ describe('Similar titles and taste', () => {
                 excluded: () => ['i', 'x'],
                 add: async () => {},
             },
-            household: { likedIds: () => ['n', 'i'], profiles: () => ['A', 'B'], matches: () => [{ id: 'n' }] },
+            household: {
+                likedIds: () => ['n', 'i'],
+                likes: () => [
+                    { id: 'n', ts: 7 },
+                    { id: 'i', ts: 4 },
+                ],
+                profiles: () => ['A', 'B'],
+                matches: () => [{ id: 'n' }],
+            },
         };
         await runCommand('similar', { id: 'i' }, ctx);
         assert.deepStrictEqual(calls[0], {
@@ -308,10 +320,18 @@ describe('Similar titles and taste', () => {
             args: { id: 'i', limit: undefined, minRating: undefined },
             exclude: ['i', 'x'],
         });
-        await runCommand('tasteProfile', {}, ctx);
-        assert.deepStrictEqual(calls[1].args, { ids: ['i', 'n'] });
+        const taste = await runCommand('tasteProfile', {}, ctx);
+        assert.deepStrictEqual(calls[1].args, { ids: ['n', 'i'] }, 'one signal per title, the like of n is newer');
+        assert.deepStrictEqual(taste.basedOn, { watched: 1, liked: 1 });
+        assert.deepStrictEqual(taste.genres, [{ genre: 'crime', titles: 2 }]);
+        assert.deepStrictEqual(taste.countries, [{ country: 'GB', titles: 2 }]);
         await runCommand('suggest', { type: 'movie', byTaste: true }, ctx);
         assert.deepStrictEqual(calls[2].args, { type: 'movie', tasteIds: ['i', 'n'] });
+        // switched off in the settings: no taste, the agent is told where to switch it on
+        const off = { ...ctx, tasteOn: false };
+        assert.strictEqual((await runCommand('tonight', {}, off)).off, true);
+        await runCommand('suggest', { type: 'movie', byTaste: true }, off);
+        assert.deepStrictEqual(calls[calls.length - 1].args, { type: 'movie' });
         assert.deepStrictEqual(await runCommand('matches', {}, ctx), { profiles: ['A', 'B'], matches: [{ id: 'n' }] });
     });
 });

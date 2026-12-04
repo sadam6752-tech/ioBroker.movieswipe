@@ -1065,6 +1065,18 @@
           "lg": 4,
           "xl": 4
         },
+        "tasteFromHistory": {
+          "type": "checkbox",
+          "label": "Use watched and liked titles for suggestions",
+          "help": "help_tasteFromHistory",
+          "default": false,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
         "_digestHeader": {
           "type": "header",
           "text": "Weekly digest of new titles",

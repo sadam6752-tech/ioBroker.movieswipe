@@ -143,7 +143,9 @@ watch from the movie database. All commands are sent with `sendTo("movieswipe.0"
 | `search` | no | Search by words of the title, director or actors and by the same filters, sorted by rating, year or relevance |
 | `getMovie` | no | Full card of a title (description, cast, poster) |
 | `similar` | no | Titles like one title: shared genres and moods, director, actors, years; leaves out what was watched or skipped |
-| `tasteProfile` | no | What the household likes: genres, moods and people of the titles marked watched and liked in the app. `suggest` with `byTaste: true` prefers titles that fit it |
+| `tasteProfile` | no | What the household likes: genres, moods, directors, countries and actors of the titles it watched and liked, recent ones count more. `suggest` with `byTaste: true` prefers titles that fit it |
+| `watchStats` | no | What was watched and liked in a period (`year`, default this year, or `"all"`; `from`/`to`; `days`; `kind`: watched, liked, all): number of titles, types, hours of movies, average rating, the most frequent genres, directors, countries, decades and actors, the list of titles |
+| `tonight` | no | Titles for tonight that fit the taste when the user does not say what: not alike each other, a little different every day, each with `why` (shared genres, director, country, cast); takes the filters of `suggest` |
 | `matches` | no | Titles two or more people of the household liked in the app (see [Household](#household)) |
 | `trailer` | yes | The YouTube trailers of a title with their links; with `on: "lampa"` or `on: "youtube"` it plays one on a TV (see [Trailers and where to watch](#trailers-and-where-to-watch)) |
 | `whereToWatch` | no | Where a title can be watched in a country: subscription, free, with ads, rent, buy, and a JustWatch link |
@@ -209,7 +211,7 @@ Everyone of the household enters a name in the MovieSwipe app (Settings → Hous
 - `household.lastMatch` (JSON with title, year, poster and names) and `household.matchText` hold the last one, for scripts;
 - with **Send matches to** (tab Household, a list of the installed telegram, pushover, whatsapp-cmb, signal-cmb and email instances) the note goes to a messenger: Telegram gets the poster with the text and a button **📺 Open in Lampa**, which opens the card on a Lampa device that is online; the other messengers get the text.
 
-The likes also feed the taste of the household for the agents (`tasteProfile`, `suggest` with `byTaste`). The swipes live in the instance data directory and in `movieswipe.N.storage/household.json`.
+**Use watched and liked titles for suggestions** (off by default) lets the agents use what the household watched and liked: the statistic of a year (`watchStats`: genres, directors, countries, decades), the taste (`tasteProfile`) and titles for tonight that fit it (`tonight`, `suggest` with `byTaste`). Watched are titles marked by an agent, by the Lampa player (90 %) or in the Lampa list "viewed"; liked are the swipes right in the app and the Lampa list "like". Recent titles count more than old ones, watched more than liked. In the app, Settings → Household → **Use my likes for suggestions by taste** sends the likes also without a name and uploads the favorites from before once, so a few minutes of swiping give the agents a taste to work with; likes without a name never make a match. The swipes live in the instance data directory and in `movieswipe.N.storage/household.json`.
 
 **Language of the notes** sets the language of the match and digest texts (default: the system language of ioBroker).
 
@@ -329,6 +331,10 @@ A device sends what changed a few seconds after the change and gets the changes 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- (sadam6752-tech) New setting "Use watched and liked titles for suggestions" (off by default): agent commands `watchStats` (what was watched and liked in a year: genres, directors, countries, decades, hours) and `tonight` (titles for this evening that fit the taste, not alike each other, with the reasons); `tasteProfile` tells directors and countries, recent titles count more
+- (sadam6752-tech) App: switch "Use my likes for suggestions by taste" sends the likes also without a name and the favorites from before once (they count for the taste, never for matches)
 
 ### 1.11.1
 - (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
