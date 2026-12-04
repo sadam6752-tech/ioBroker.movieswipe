@@ -92,6 +92,26 @@ describe('Taste: statistic, profile and tonight', () => {
         assert.strictEqual(other.movies.find(m => m.id === 'c4').liked, undefined);
     });
 
+    it('tonight mixes movies and series: at most half are series, unless a type is asked', () => {
+        const many = [
+            ...[1, 2, 3, 4, 5].map(i =>
+                movie(`tv${i}`, { contentType: 'tv-series', genres: [`g${i}`], rating: 9, duration: 30 }),
+            ),
+            movie('m1', { genres: ['h1'], rating: 7 }),
+            movie('m2', { genres: ['h2'], rating: 6.9 }),
+            movie('m3', { genres: ['h3'], rating: 6.8 }),
+        ].map(slim);
+        const k = collectKeys(many);
+        const five = tonight(many, k, { count: 5 }, [], () => 0).movies;
+        assert.strictEqual(five.filter(m => m.type === 'tv-series').length, 2);
+        assert.strictEqual(tonight(many, k, { count: 3 }, [], () => 0).movies.filter(m => m.type === 'tv-series').length, 1);
+        const series = tonight(many, k, { count: 5, type: 'series' }, [], () => 0).movies;
+        assert.strictEqual(series.length, 5);
+        // no movies left: series fill the evening
+        const onlySeries = tonight(many, k, { count: 5 }, ['m1', 'm2', 'm3'], () => 0).movies;
+        assert.strictEqual(onlySeries.length, 5);
+    });
+
     it('periods: this year, a year, all, from/to, days', () => {
         const now = new Date(2026, 11, 4, 20, 0).getTime();
         assert.strictEqual(periodOf({}, now).label, '2026');

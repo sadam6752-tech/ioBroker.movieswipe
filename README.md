@@ -145,7 +145,7 @@ watch from the movie database. All commands are sent with `sendTo("movieswipe.0"
 | `similar` | no | Titles like one title: shared genres and moods, director, actors, years; leaves out what was watched or skipped |
 | `tasteProfile` | no | What the household likes: genres, moods, directors, countries and actors of the titles it watched and liked, recent ones count more. `suggest` with `byTaste: true` prefers titles that fit it |
 | `watchStats` | no | What was watched and liked in a period (`year`, default this year, or `"all"`; `from`/`to`; `days`; `kind`: watched, liked, all): number of titles, types, hours of movies, average rating, the most frequent genres, directors, countries, decades and actors, the list of titles |
-| `tonight` | no | Titles for tonight that fit the taste when the user does not say what: not alike each other, a little different every day, each with `why` (shared genres, director, country, cast); takes the filters of `suggest` |
+| `tonight` | no | Titles for tonight that fit the taste when the user does not say what: not alike each other, movies and series mixed (at most half series) unless `type` is given, a little different every day, each with `why` (shared genres, director, country, cast); takes the filters of `suggest` |
 | `matches` | no | Titles two or more people of the household liked in the app (see [Household](#household)) |
 | `trailer` | yes | The YouTube trailers of a title with their links; with `on: "lampa"` or `on: "youtube"` it plays one on a TV (see [Trailers and where to watch](#trailers-and-where-to-watch)) |
 | `whereToWatch` | no | Where a title can be watched in a country: subscription, free, with ads, rent, buy, and a JustWatch link |
