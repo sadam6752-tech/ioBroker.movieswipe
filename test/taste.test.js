@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { slim, collectKeys, tonight, details, profileFrom } = require('../lib/movie-search');
+const { slim, collectKeys, tonight, details, profileFrom, titleKeys } = require('../lib/movie-search');
 const { signalsOf, watchStats, tonightFor, periodOf } = require('../lib/taste');
 const { Household, ANON } = require('../lib/household');
 
@@ -79,6 +79,17 @@ describe('Taste: statistic, profile and tonight', () => {
         assert.deepStrictEqual(korean.why.country, { country: 'KR', titles: 1 });
         // without a taste: the best rated
         assert.strictEqual(tonight(index, keys, { count: 1 }, [], () => 0).movies[0].id, 'c4');
+        // watched under the id of the other database (title and year), liked before: marked
+        const other = tonight(
+            index,
+            keys,
+            { taste, count: 5, excludeTitles: titleKeys({ title: 'Tc3', year: 2020 }), likedTitles: ['oc1|2024'] },
+            ['w1', 'w2', 'w3', 's1'],
+            () => 0,
+        );
+        assert.ok(!other.movies.some(m => m.id === 'c3'));
+        assert.strictEqual(other.movies.find(m => m.id === 'c1').liked, true);
+        assert.strictEqual(other.movies.find(m => m.id === 'c4').liked, undefined);
     });
 
     it('periods: this year, a year, all, from/to, days', () => {
