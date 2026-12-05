@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.12.0",
+        "version": "1.12.1",
         "news": {
+            "1.12.1": {
+                "en": "Review fixes before the repository PR: the Lampa player states season and episode are text states (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages confirmed by the telegram adapter; the trailer request to youtube-remote uses the timeout of sendTo; the README links the older changelog again",
+                "de": "Korrekturen aus der Prüfung vor dem Repository-PR: die Lampa-Player-States season und episode sind Text-States (leer bei einem Film), bestehende Objekte werden beim Start angepasst; die Telegram-Schaltfläche reagiert nur auf vom Telegram-Adapter bestätigte Nachrichten; die Trailer-Anfrage an youtube-remote nutzt das Timeout von sendTo; die README verlinkt wieder das ältere Änderungsprotokoll",
+                "ru": "Исправления по проверке перед PR в репозиторий: состояния season и episode плеера Lampa стали текстовыми (пустыми для фильма), существующие объекты меняются при запуске; кнопка Telegram реагирует только на сообщения, подтверждённые адаптером telegram; запрос трейлера к youtube-remote использует таймаут sendTo; README снова ссылается на старый журнал изменений",
+                "pt": "Correções da revisão antes do PR do repositório: os estados season e episode do leitor Lampa são estados de texto (vazios para um filme), os objetos existentes são alterados no arranque; o botão do Telegram reage apenas a mensagens confirmadas pelo adaptador telegram; o pedido de trailer ao youtube-remote usa o tempo limite do sendTo; o README volta a ligar ao registo de alterações antigo",
+                "nl": "Correcties uit de controle vóór de repository-PR: de Lampa-spelerstates season en episode zijn tekststates (leeg bij een film), bestaande objecten worden bij de start aangepast; de Telegram-knop reageert alleen op berichten die de telegram-adapter heeft bevestigd; het trailerverzoek aan youtube-remote gebruikt de time-out van sendTo; de README linkt weer naar het oudere wijzigingslogboek",
+                "fr": "Corrections de la revue avant la PR du dépôt : les états season et episode du lecteur Lampa sont des états texte (vides pour un film), les objets existants sont modifiés au démarrage ; le bouton Telegram ne réagit qu’aux messages confirmés par l’adaptateur telegram ; la demande de bande-annonce à youtube-remote utilise le délai de sendTo ; le README renvoie de nouveau à l’ancien journal des modifications",
+                "it": "Correzioni della revisione prima della PR del repository: gli stati season ed episode del lettore Lampa sono stati di testo (vuoti per un film), gli oggetti esistenti vengono modificati all’avvio; il pulsante Telegram reagisce solo ai messaggi confermati dall’adattatore telegram; la richiesta del trailer a youtube-remote usa il timeout di sendTo; il README rimanda di nuovo al vecchio registro delle modifiche",
+                "es": "Correcciones de la revisión antes del PR del repositorio: los estados season y episode del reproductor Lampa son estados de texto (vacíos para una película), los objetos existentes se cambian al iniciar; el botón de Telegram solo reacciona a mensajes confirmados por el adaptador telegram; la petición de tráiler a youtube-remote usa el tiempo de espera de sendTo; el README vuelve a enlazar el registro de cambios antiguo",
+                "pl": "Poprawki z przeglądu przed PR do repozytorium: stany season i episode odtwarzacza Lampa są stanami tekstowymi (puste dla filmu), istniejące obiekty są zmieniane przy starcie; przycisk Telegram reaguje tylko na wiadomości potwierdzone przez adapter telegram; żądanie zwiastuna do youtube-remote używa limitu czasu sendTo; README znów odsyła do starszego dziennika zmian",
+                "uk": "Виправлення за перевіркою перед PR до репозиторію: стани season і episode плеєра Lampa стали текстовими (порожніми для фільму), наявні об’єкти змінюються під час запуску; кнопка Telegram реагує лише на повідомлення, підтверджені адаптером telegram; запит трейлера до youtube-remote використовує тайм-аут sendTo; README знову посилається на старий журнал змін",
+                "zh-cn": "提交仓库 PR 前的审查修复：Lampa 播放器的 season 和 episode 状态改为文本状态（电影为空），现有对象在启动时更改；Telegram 按钮只响应 telegram 适配器确认的消息；向 youtube-remote 请求预告片时使用 sendTo 的超时；README 重新链接到旧的更新日志"
+            },
             "1.12.0": {
                 "en": "New setting \"Use watched and liked titles for suggestions\": agent commands watchStats (what was watched and liked in a year: genres, directors, countries, decades, hours) and tonight (titles for this evening that fit the taste, movies and series mixed, with the reasons); tasteProfile with directors and countries; the app sends likes also without a name and shows the page \"My year in film\"",
                 "de": "Neue Einstellung „Gesehene und gelikte Titel für Vorschläge nutzen“: Agentenbefehle watchStats (was in einem Jahr gesehen und gelikt wurde: Genres, Regisseure, Länder, Jahrzehnte, Stunden) und tonight (passende Titel für heute Abend, Filme und Serien gemischt, mit Begründung); tasteProfile mit Regisseuren und Ländern; die App sendet Likes auch ohne Namen und zeigt die Seite „Mein Filmjahr“",
@@ -80,19 +93,6 @@
                 "pl": "Aplikacja MovieSwipe: otwarta karta tytułu z TMDB nie powtarza już zapytań do TMDB z kluczem zapisanym w przeglądarce",
                 "uk": "Застосунок MovieSwipe: відкрита картка фільму з TMDB більше не повторює запити до TMDB за ключем, збереженим у браузері",
                 "zh-cn": "MovieSwipe 应用：打开的 TMDB 影片卡片不再使用浏览器中保存的密钥反复请求 TMDB"
-            },
-            "1.9.1": {
-                "en": "Review fixes: sync.reloadApp is a read-only indicator, the sync interval is bounded in code, the daily sync starts up to 15 minutes later per installation; shorter README",
-                "de": "Korrekturen aus dem Review: sync.reloadApp ist ein reiner Anzeigewert, das Sync-Intervall wird im Code begrenzt, die tägliche Synchronisation startet je Installation bis zu 15 Minuten später; kürzere README",
-                "ru": "Исправления по ревью: sync.reloadApp стал индикатором только для чтения, интервал синхронизации ограничен в коде, ежедневная синхронизация стартует до 15 минут позже в каждой установке; README короче",
-                "pt": "Correções da revisão: sync.reloadApp é um indicador só de leitura, o intervalo de sincronização é limitado no código, a sincronização diária começa até 15 minutos depois por instalação; README mais curto",
-                "nl": "Correcties uit de review: sync.reloadApp is een alleen-lezen indicator, het synchronisatie-interval wordt in de code begrensd, de dagelijkse synchronisatie start per installatie tot 15 minuten later; kortere README",
-                "fr": "Corrections de la revue : sync.reloadApp est un indicateur en lecture seule, l’intervalle de synchronisation est borné dans le code, la synchronisation quotidienne démarre jusqu’à 15 minutes plus tard selon l’installation ; README plus court",
-                "it": "Correzioni dalla revisione: sync.reloadApp è un indicatore di sola lettura, l’intervallo di sincronizzazione è limitato nel codice, la sincronizzazione giornaliera parte fino a 15 minuti dopo per installazione; README più corto",
-                "es": "Correcciones de la revisión: sync.reloadApp es un indicador de solo lectura, el intervalo de sincronización se limita en el código, la sincronización diaria empieza hasta 15 minutos después por instalación; README más corto",
-                "pl": "Poprawki z przeglądu: sync.reloadApp jest wskaźnikiem tylko do odczytu, interwał synchronizacji jest ograniczony w kodzie, codzienna synchronizacja startuje do 15 minut później w każdej instalacji; krótszy README",
-                "uk": "Виправлення за рев’ю: sync.reloadApp став індикатором лише для читання, інтервал синхронізації обмежено в коді, щоденна синхронізація стартує до 15 хвилин пізніше в кожній установці; README коротший",
-                "zh-cn": "审查修复：sync.reloadApp 改为只读指示器，同步间隔在代码中加以限制，每日同步在每个安装中最多延后 15 分钟启动；README 更简洁"
             }
         },
         "titleLang": {

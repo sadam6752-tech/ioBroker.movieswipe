@@ -1,5 +1,11 @@
 # Older Changelog
 
+### 1.10.0
+- (sadam6752-tech) Both databases: with the new option *Keep both databases* the adapter keeps and syncs PoiskKino and TMDB, the MovieSwipe app chooses the catalog in its settings, and AI agents search the second database locally; the settings of PoiskKino and TMDB have tabs of their own
+- (sadam6752-tech) Separate sync intervals for PoiskKino and TMDB; a source whose time comes while the other one syncs waits behind it
+- (sadam6752-tech) The PoiskKino database is saved once at the end of a sync run, not after every API key
+- (sadam6752-tech) TMDB: a language chosen as a full code (e.g. de-DE) is no longer synced as en-US
+
 ### 1.9.2
 - (sadam6752-tech) MovieSwipe app: the card of a TMDB title no longer loads its details from TMDB again and again with a key saved in the browser (a title without director and cast, or a failed request, repeated the request several times per second while the card was open)
 

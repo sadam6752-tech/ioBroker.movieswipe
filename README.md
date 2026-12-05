@@ -332,7 +332,7 @@ A device sends what changed a few seconds after the change and gets the changes 
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.12.1
 - (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again
 
 ### 1.12.0
@@ -362,12 +362,6 @@ A device sends what changed a few seconds after the change and gets the changes 
 - (sadam6752-tech) `sync.newMovies` counts the new movies of the whole PoiskKino run, not only of its last row
 - (sadam6752-tech) PoiskKino: a row whose key synced other years before starts its own year range from the beginning; before, it took over the position or the "completed" mark of the other range and could end without loading anything
 - (sadam6752-tech) PoiskKino: a row whose years have more than 2500 movies (the demo plan serves 10 pages per query) goes on with the movies below the fewest votes loaded so far, so the whole year range is loaded; before, the row stopped after 2500 movies and the log showed 0 requests for it. Every early end of the sync script now reports its requests
-
-### 1.10.0
-- (sadam6752-tech) Both databases: with the new option *Keep both databases* the adapter keeps and syncs PoiskKino and TMDB, the MovieSwipe app chooses the catalog in its settings, and AI agents search the second database locally; the settings of PoiskKino and TMDB have tabs of their own
-- (sadam6752-tech) Separate sync intervals for PoiskKino and TMDB; a source whose time comes while the other one syncs waits behind it
-- (sadam6752-tech) The PoiskKino database is saved once at the end of a sync run, not after every API key
-- (sadam6752-tech) TMDB: a language chosen as a full code (e.g. de-DE) is no longer synced as en-US
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
