@@ -149,7 +149,6 @@
   "help_watchCountry": "Deux lettres, p. ex. FR ; vide : le pays de la langue TMDB",
   "Titles of the last days": "Titres des derniers jours",
   "help_digestDays": "Le résumé contient les titres arrivés dans la base pendant ce nombre de jours (et pas encore envoyés)",
-  "Number of titles": "Nombre de titres",
   "help_digestCount": "Pour chaque section, les nouveaux titres les mieux notés sont envoyés",
   "help_youtubeRemote": "Lit les bandes-annonces dans l’app YouTube d’une TV associée dans ioBroker.youtube-remote",
   "Titles per section": "Titres par section",

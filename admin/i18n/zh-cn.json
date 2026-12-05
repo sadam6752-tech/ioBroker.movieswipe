@@ -149,7 +149,6 @@
   "help_watchCountry": "两个字母，例如 CN；留空：TMDB 语言所在国家",
   "Titles of the last days": "最近几天的片子",
   "help_digestDays": "摘要包含这些天内加入数据库（且尚未发送过）的片子",
-  "Number of titles": "片子数量",
   "help_digestCount": "每个分区发送评分最高的新片",
   "help_youtubeRemote": "在 ioBroker.youtube-remote 中配对的电视的 YouTube 应用里播放预告片",
   "Titles per section": "每个分区的片子数",

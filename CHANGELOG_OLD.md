@@ -16,8 +16,6 @@
 - (sadam6752-tech) MovieSwipe app: card titles follow the language of the loaded catalog, the settings keep every field when the theme or language changes, the labels of the swipe buttons fit in every language, the buttons of the settings have their colours again
 - (sadam6752-tech) `sync.requestsUsed` / `sync.requestsRemaining` count the TMDB requests of today while the sync runs
 
-Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
-
 ### 1.8.1
 - (sadam6752-tech) TMDB in the MovieSwipe app: when TMDB has no description in the app language, the English one is shown instead of the Russian one; director and cast come from TMDB in Latin script; the note under the description says exactly what came from TMDB
 
@@ -120,7 +118,6 @@ Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 ### 1.0.58
 - (sadam6752-tech) Add `@tsconfig/node22` and `tsconfig.json` with `extends` (checker rules S0085/S0088), matching the other adapters
 - (sadam6752-tech) Add `prettier.config.mjs` required by `@iobroker/eslint-config`
-
 
 > Versions 1.0.52, 1.0.53 and 1.0.54 were tagged but never published to npm — their deploy
 > runs failed before Trusted Publishing was configured. The changes they describe are

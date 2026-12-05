@@ -231,7 +231,7 @@ The agents get the same through `trailer` and `whereToWatch`.
 The plugin also tells the adapter what the Lampa player does, for automations: dim the lights when a movie starts, switch them on during a pause. Settings: tab Lampa sync, section Player (on by default; the sync is not needed).
 
 - `lampa.player.playing` is `true` while any Lampa device plays; `lampa.player.device` is the device that played last.
-- `lampa.player.<device>.*` per device (the device name of Settings → MovieSwipe): `state` (`play`, `pause`, `stop`), `title`, `originalTitle`, `year`, `type` (`movie`, `tv`), `season`, `episode`, `poster`, `position` and `duration` (seconds, every 30 s while playing), `percent`, `tmdbId`, `movieId` (the title in the own database, empty when it is not there).
+- `lampa.player.<device>.*` per device (the device name of Settings → MovieSwipe): `state` (`play`, `pause`, `stop`), `title`, `originalTitle`, `year`, `type` (`movie`, `tv`), `season`, `episode` (text, empty for a movie), `poster`, `position` and `duration` (seconds, every 30 s while playing), `percent`, `tmdbId`, `movieId` (the title in the own database, empty when it is not there).
 - A device that plays and sends nothing for three minutes (switched off) goes to `stop`.
 - **Watched:** a movie played up to 90 % (settable) is marked watched in MovieSwipe, so the agent no longer suggests it. Series are not marked: one episode is not the series.
 - Lampa with an external player (Android: another app plays the video) reports no progress.
@@ -332,6 +332,9 @@ A device sends what changed a few seconds after the change and gets the changes 
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+- (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again
+
 ### 1.12.0
 - (sadam6752-tech) New setting "Use watched and liked titles for suggestions" (off by default): agent commands `watchStats` (what was watched and liked in a year: genres, directors, countries, decades, hours) and `tonight` (titles for this evening that fit the taste, not alike each other, with the reasons); `tasteProfile` tells directors and countries, recent titles count more
 - (sadam6752-tech) App: switch "Use my likes for suggestions by taste" sends the likes also without a name and the favorites from before once (they count for the taste, never for matches)
@@ -366,6 +369,7 @@ A device sends what changed a few seconds after the change and gets the changes 
 - (sadam6752-tech) The PoiskKino database is saved once at the end of a sync run, not after every API key
 - (sadam6752-tech) TMDB: a language chosen as a full code (e.g. de-DE) is no longer synced as en-US
 
+Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## Credits
 

@@ -433,10 +433,15 @@ describe('Notes to the messenger', () => {
         const { m, sent, subscribed } = setup('telegram.0', lampa);
         m.watch();
         assert.deepStrictEqual(subscribed, ['telegram.0.communicate.request']);
-        assert.strictEqual(await m.onForeignState('telegram.0.communicate.request', { val: '[Alex]hello' }), false);
+        assert.strictEqual(await m.onForeignState('telegram.0.communicate.request', { val: '[Alex]hello', ack: true }), false);
         assert.strictEqual(
-            await m.onForeignState('telegram.0.communicate.request', { val: '[Alex]movieswipe:lampa:kp-1' }),
+            await m.onForeignState('telegram.0.communicate.request', { val: '[Alex]movieswipe:lampa:kp-1', ack: true }),
             true,
+        );
+        assert.strictEqual(
+            await m.onForeignState('telegram.0.communicate.request', { val: '[Alex]movieswipe:lampa:kp-2', ack: false }),
+            false,
+            'a command (ack: false) is no received message',
         );
         assert.deepStrictEqual(opened, ['kp-1']);
         assert.deepStrictEqual(sent[0].message, {
@@ -445,7 +450,7 @@ describe('Notes to the messenger', () => {
         });
         const offline = setup('telegram.0', { online: () => [] });
         offline.m.watch();
-        await offline.m.onForeignState('telegram.0.communicate.request', { val: '[Alex]movieswipe:lampa:kp-1' });
+        await offline.m.onForeignState('telegram.0.communicate.request', { val: '[Alex]movieswipe:lampa:kp-1', ack: true });
         assert.strictEqual(offline.sent[0].message.answerCallbackQuery.text, 'Ни одно устройство Lampa не в сети');
     });
 });

@@ -149,7 +149,6 @@
   "help_watchCountry": "Twee letters, bijv. NL; leeg: het land van de TMDB-taal",
   "Titles of the last days": "Titels van de laatste dagen",
   "help_digestDays": "Het overzicht bevat de titels die in zoveel dagen in de database kwamen (en nog niet in een overzicht stonden)",
-  "Number of titles": "Aantal titels",
   "help_digestCount": "Van elke sectie worden de hoogst gewaardeerde nieuwe titels verzonden",
   "help_youtubeRemote": "Speelt trailers af in de YouTube-app van een tv die in ioBroker.youtube-remote is gekoppeld",
   "Titles per section": "Titels per sectie",

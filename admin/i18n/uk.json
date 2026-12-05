@@ -149,7 +149,6 @@
   "help_watchCountry": "Дві літери, наприклад UA; порожньо: країна мови TMDB",
   "Titles of the last days": "Фільми за останні дні",
   "help_digestDays": "До добірки потрапляють фільми, що з’явилися в базі за стільки днів (і ще не були в добірці)",
-  "Number of titles": "Скільки фільмів",
   "help_digestCount": "У кожному розділі надсилаються новинки з найвищим рейтингом",
   "help_youtubeRemote": "Запускає трейлери в застосунку YouTube на ТБ, сполученому в ioBroker.youtube-remote",
   "Titles per section": "Фільмів у розділі",

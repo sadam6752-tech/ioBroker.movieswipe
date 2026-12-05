@@ -28,6 +28,9 @@ function fakeAdapter() {
                 a.objects[id] = obj;
             }
         },
+        async extendObjectAsync(id, obj) {
+            a.objects[id] = { ...a.objects[id], common: { ...a.objects[id]?.common, ...obj.common } };
+        },
         async setStateChangedAsync(id, val) {
             a.states[id] = val;
         },
@@ -151,6 +154,11 @@ describe('Lampa player', () => {
             silentMs: 1000,
         });
         await player.init();
+        // an object of 1.12.0, still a number
+        adapter.objects['lampa.player.Dune.season'] = {
+            type: 'state',
+            common: { role: 'media.season', type: 'number', def: 0 },
+        };
         await player.update(
             { id: 'l2', name: 'Dune' },
             {
@@ -180,7 +188,12 @@ describe('Lampa player', () => {
             0,
         );
         assert.deepStrictEqual(marked, []);
-        assert.strictEqual(adapter.states['lampa.player.Dune.episode'], 2);
+        // stateroles.md: media.season / media.episode are strings
+        assert.strictEqual(adapter.states['lampa.player.Dune.episode'], '2');
+        assert.strictEqual(adapter.objects['lampa.player.Dune.episode'].common.type, 'string');
+        assert.strictEqual(adapter.objects['lampa.player.Dune.season'].common.type, 'string');
+        assert.strictEqual(adapter.objects['lampa.player.Dune.season'].common.def, '');
+        assert.strictEqual(adapter.states['lampa.player.PC.season'], '');
         assert.strictEqual(adapter.states['lampa.player.PC.movieId'], '');
         await player.checkSilent(500);
         assert.strictEqual(adapter.states['lampa.player.playing'], true);
