@@ -210,12 +210,6 @@ class MovieSwipe extends utils.Adapter {
                 this.stores[source] = store;
             }
             this.dbStore = this.stores[mainSource];
-            if (restored) {
-                // the restored databases replace the copies in the file storage too
-                for (const store of Object.values(this.stores)) {
-                    await store.pushToStorage();
-                }
-            }
             this.tmdbOnline = online
                 ? new TmdbOnline(this, {
                       apiKey: String(this.config.tmdbApiKey || '').trim(),
@@ -362,6 +356,16 @@ class MovieSwipe extends utils.Adapter {
                 this.syncManager.startAutoSync(this.config);
             } catch (error) {
                 this.log.error(`Failed to start auto sync: ${error.message}`);
+            }
+        }
+
+        if (restored) {
+            // the restored databases replace the copies in the file storage too (after the start: large databases take a while)
+            for (const store of Object.values(this.stores)) {
+                if (this.unloading) {
+                    return;
+                }
+                await store.pushToStorage();
             }
         }
 
@@ -890,7 +894,8 @@ class MovieSwipe extends utils.Adapter {
     async onAgentCommand(obj) {
         let answer;
         try {
-            if (!this.movieSearch || !this.history) {
+            // help describes the adapter and needs no database: it is answered during the start too
+            if (obj.command !== 'help' && (!this.movieSearch || !this.history)) {
                 throw new Error('The adapter is not ready yet');
             }
             answer = await runCommand(obj.command, obj.message, {
