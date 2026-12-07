@@ -102,7 +102,6 @@ describe('DbStore', () => {
     let dir;
     let files;
     let adapter;
-    let seed;
     let legacy;
 
     const movies = n => JSON.stringify({ movies: Array.from({ length: n }, (_, i) => ({ id: i + 1 })) });
@@ -110,9 +109,7 @@ describe('DbStore', () => {
     beforeEach(() => {
         dir = fs.mkdtempSync(path.join(os.tmpdir(), 'movieswipe-'));
         files = {};
-        seed = path.join(dir, 'seed.json');
         legacy = path.join(dir, 'legacy.backup.json');
-        fs.writeFileSync(seed, movies(2));
         adapter = {
             namespace: 'movieswipe.0',
             config: {},
@@ -141,16 +138,16 @@ describe('DbStore', () => {
         fs.rmSync(dir, { recursive: true, force: true });
     });
 
-    const make = () => new DbStore(adapter, path.join(dir, 'data'), seed, legacy, path.join(dir, 'progress.json'));
+    const make = () => new DbStore(adapter, path.join(dir, 'data'), legacy, path.join(dir, 'progress.json'));
 
-    it('first start: copies the seed and stores it in the ioBroker file storage', async () => {
+    it('first start: an empty database, stored in the ioBroker file storage (the package carries none)', async () => {
         const store = make();
         await store.init();
-        assert.strictEqual(JSON.parse(fs.readFileSync(store.dbFile, 'utf8')).movies.length, 2);
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(store.dbFile, 'utf8')).movies, []);
         assert.ok('movieswipe.0.storage/movies-poiskkino.json' in files);
     });
 
-    it('migrates the legacy backup instead of using the seed', async () => {
+    it('migrates the legacy backup instead of starting empty', async () => {
         fs.writeFileSync(legacy, movies(5));
         const store = make();
         await store.init();
@@ -181,12 +178,12 @@ describe('DbStore', () => {
         const store = make();
         await store.init();
         assert.deepStrictEqual(Object.keys(files), []);
-        assert.strictEqual(JSON.parse(fs.readFileSync(store.dbFile, 'utf8')).movies.length, 2);
+        assert.deepStrictEqual(JSON.parse(fs.readFileSync(store.dbFile, 'utf8')).movies, []);
     });
 
     it('TMDB: a database per language, the beta file migrated, others kept unless deletion is chosen', async () => {
         const tmdb = lang =>
-            new DbStore(adapter, path.join(dir, 'data'), seed, legacy, path.join(dir, 'progress.json'), 'tmdb', lang);
+            new DbStore(adapter, path.join(dir, 'data'), legacy, path.join(dir, 'progress.json'), 'tmdb', lang);
         // the single file of the betas, German, in the file storage only
         files['movieswipe.0.storage/movies-tmdb.json'] = Buffer.from(
             JSON.stringify({ source: 'tmdb', language: 'de-DE', movies: [{ id: 'tmdb-1' }] }),
@@ -214,7 +211,7 @@ describe('DbStore', () => {
     it('TMDB: further languages are kept, stored and restored with the main one', async () => {
         adapter.config.tmdbDeleteOnLanguageChange = true;
         const make2 = () =>
-            new DbStore(adapter, path.join(dir, 'data'), seed, legacy, path.join(dir, 'p.json'), 'tmdb', 'de-DE', [
+            new DbStore(adapter, path.join(dir, 'data'), legacy, path.join(dir, 'p.json'), 'tmdb', 'de-DE', [
                 'ru-RU',
                 'de-DE',
             ]);

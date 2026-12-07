@@ -92,7 +92,7 @@
   "Application URL over HTTPS": "Adres aplikacji przez HTTPS",
   "Movie database": "Baza filmów",
   "Data source": "Źródło danych",
-  "help_dataSource": "PoiskKino: rosyjskie dane Kinopoisk, z bazą startową. TMDB: tytuły i opisy w wybranym języku, ładowane przy pierwszej synchronizacji. Każde źródło ma własną bazę.",
+  "help_dataSource": "PoiskKino: rosyjskie dane Kinopoisk. TMDB: tytuły i opisy w wybranym języku. Adapter nie zawiera bazy: ładuje ją pierwsza synchronizacja z kluczem API. Każde źródło ma własną bazę.",
   "Keep both databases": "Zachowaj obie bazy danych",
   "help_bothSources": "Drugie źródło również dostaje własną bazę i synchronizację. Aplikacja wybiera katalog (PoiskKino lub TMDB) w swoich ustawieniach, agenci AI szukają w obu. Źródło danych powyżej jest domyślne dla aplikacji i agentów.",
   "TMDB API key": "Klucz API TMDB",

@@ -92,7 +92,7 @@
   "Application URL over HTTPS": "Adres van de applicatie via HTTPS",
   "Movie database": "Filmdatabase",
   "Data source": "Gegevensbron",
-  "help_dataSource": "PoiskKino: Russische Kinopoisk-gegevens, met startdatabase. TMDB: titels en beschrijvingen in de gekozen taal, geladen door de eerste synchronisatie. Elke bron heeft een eigen database.",
+  "help_dataSource": "PoiskKino: Russische Kinopoisk-gegevens. TMDB: titels en beschrijvingen in de gekozen taal. De adapter wordt zonder database geleverd: de eerste synchronisatie met een API-sleutel laadt hem. Elke bron heeft een eigen database.",
   "Keep both databases": "Beide databases bewaren",
   "help_bothSources": "De andere bron krijgt ook een eigen database en synchronisatie. De app kiest de catalogus (PoiskKino of TMDB) in haar instellingen, AI-agenten zoeken in beide. De gegevensbron hierboven is de standaard voor de app en de agenten.",
   "TMDB API key": "TMDB-API-sleutel",

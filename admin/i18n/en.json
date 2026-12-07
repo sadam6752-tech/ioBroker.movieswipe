@@ -92,7 +92,7 @@
   "Application URL over HTTPS": "Application URL over HTTPS",
   "Movie database": "Movie database",
   "Data source": "Data source",
-  "help_dataSource": "PoiskKino: Russian Kinopoisk data, with a seed database. TMDB: titles and descriptions in the chosen language, loaded by the first sync. Each source keeps its own database.",
+  "help_dataSource": "PoiskKino: Russian Kinopoisk data. TMDB: titles and descriptions in the chosen language. The adapter comes without a database: the first sync with an API key loads it. Each source keeps its own database.",
   "Keep both databases": "Keep both databases",
   "help_bothSources": "The other source gets its own database and sync too. The app chooses the catalog (PoiskKino or TMDB) in its settings, AI agents search both. The data source above is the default of the app and of the agents.",
   "TMDB API key": "TMDB API key",

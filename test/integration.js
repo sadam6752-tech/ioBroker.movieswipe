@@ -59,10 +59,9 @@ tests.integration(path.join(__dirname, ".."), {
 					source.catalogs.map(c => c.source),
 					["tmdb", "poiskkino"],
 				);
-				// the PoiskKino database comes from the seed of the package
+				// the PoiskKino database is empty until the first sync: the package carries no database
 				const kp = await (await fetch(`${base}/data/movies-poiskkino.json?source=poiskkino&lang=de`)).json();
-				assert.ok(kp.movies.length > 1000, `PoiskKino: ${kp.movies.length} titles`);
-				assert.match(kp.movies[0].id, /^kp-/);
+				assert.deepStrictEqual(kp.movies, []);
 				// the TMDB database is empty until the first sync
 				const tmdb = await (await fetch(`${base}/data/movies-poiskkino.json?lang=de`)).json();
 				assert.strictEqual(tmdb.language, "de-DE");

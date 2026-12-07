@@ -70,18 +70,6 @@ describe('languages', () => {
         assert.strictEqual(withoutPlaceholder('Guy Ritchie'), 'Guy Ritchie');
     });
 
-    it('the seed databases hold country codes and no Russian placeholders', () => {
-        for (const file of ['movies.json']) {
-            const db = JSON.parse(fs.readFileSync(path.join(ROOT, 'www', 'data', file), 'utf8'));
-            for (const m of db.movies) {
-                for (const c of m.countries) {
-                    assert.ok(countryCode(c) === c, `${m.id}: ${c}`);
-                }
-                assert.notStrictEqual(m.director, 'Неизвестно');
-            }
-        }
-    });
-
     it('the built web app speaks the eleven languages of ioBroker', () => {
         const assets = path.join(ROOT, 'www', 'assets');
         const bundle = fs

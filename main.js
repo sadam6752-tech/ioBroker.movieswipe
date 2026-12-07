@@ -161,7 +161,6 @@ class MovieSwipe extends utils.Adapter {
                 const store = new DbStore(
                     this,
                     dataDir,
-                    path.join(__dirname, 'www/data/movies-poiskkino.json'),
                     path.join(utils.getAbsoluteDefaultDataDir(), this.namespace, 'movies-poiskkino.backup.json'),
                     path.join(__dirname, 'scripts/.sync-progress.json'),
                     source,

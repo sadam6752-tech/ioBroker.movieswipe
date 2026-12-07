@@ -58,6 +58,10 @@ This adapter integrates the MovieSwipe Progressive Web Application (PWA) into io
 > adapter search. In that case install it by name from the ioBroker console with
 > `iobroker install iobroker.movieswipe`.
 
+The adapter comes without a movie database. After the installation choose the data source, enter an API key
+(see [API Keys](#api-keys)) and start a sync (`sync.start`, or wait for the automatic one); the first sync fills the
+database. Until then the MovieSwipe app shows an empty catalog with this hint.
+
 ## Configuration
 
 ### Basic Settings
@@ -173,7 +177,7 @@ seconds.
 
 In the settings (tab **General**, *Data source*) the movie database comes from one of two sources; each keeps its own database file and has a settings tab of its own:
 
-- **PoiskKino** (default): Kinopoisk data in Russian, with a seed database in the package; API keys and their daily limit of 200 requests as described below.
+- **PoiskKino** (default): Kinopoisk data in Russian; API keys and their daily limit of 200 requests as described below.
 - **TMDB**: titles and descriptions in the chosen language (or the language of ioBroker), director, cast and countries; a free API key (v3) of your account at themoviedb.org, non-commercial use. The first sync loads the database, later runs go on where the last one stopped; once everything is loaded, a run refreshes the last two years once a day.
 
 The TMDB sync can not exceed the limits of TMDB: it sends one request at a time, at most 4 per second (TMDB allows about 40), waits for `Retry-After` when TMDB answers 429 and ends the run after three of them, and stops at the budgets of the tab **Synchronization** (requests per run 50-5000, per day 100-20000, counted over all runs of the day). Values outside these ranges are clamped.
@@ -321,6 +325,10 @@ A device sends what changed a few seconds after the change and gets the changes 
 - Review error message in `sync.error` state
 - Check adapter logs
 
+### Empty Catalog in the App
+- The adapter has no database until the first sync: enter an API key and start a sync
+- Then tap "Update catalog" in the settings of the app
+
 ### PWA Not Loading
 - Ensure web server is running (`server.running` = true)
 - Check firewall settings
@@ -331,6 +339,9 @@ A device sends what changed a few seconds after the change and gets the changes 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- (sadam6752-tech) The package carries no movie database any more (it was a 50 MB Russian PoiskKino database): a new installation starts with an empty database that the first sync fills; existing installations keep their database. The MovieSwipe app loads its catalog from the adapter only and shows how to fill an empty one
 
 ### 1.12.1
 - (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again

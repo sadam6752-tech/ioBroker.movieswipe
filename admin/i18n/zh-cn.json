@@ -92,7 +92,7 @@
   "Application URL over HTTPS": "HTTPS 应用地址",
   "Movie database": "电影数据库",
   "Data source": "数据来源",
-  "help_dataSource": "PoiskKino：俄罗斯 Kinopoisk 数据，附带初始数据库。TMDB：所选语言的标题和简介，由首次同步加载。每个来源有自己的数据库。",
+  "help_dataSource": "PoiskKino：俄语 Kinopoisk 数据。TMDB：所选语言的标题和简介。适配器不附带数据库：首次使用 API 密钥同步时加载。每个来源都有自己的数据库。",
   "Keep both databases": "保留两个数据库",
   "help_bothSources": "另一个数据源也会获得自己的数据库和同步。应用在其设置中选择目录（PoiskKino 或 TMDB），AI 助手在两者中搜索。上面的数据源是应用和助手的默认来源。",
   "TMDB API key": "TMDB API 密钥",
