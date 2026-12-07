@@ -1,5 +1,13 @@
 # Older Changelog
 
+### 1.11.0
+- (sadam6752-tech) PoiskKino: the sync script makes no more requests than the key has left today; before, with "Max requests per run" it went on past the daily limit, and the refusal of the API was taken for the page limit of the demo plan (a wrong warning "Raise minVotes"). A refusal before the 10th page of a query now counts as the daily limit of the key, and the log shows the answer of the API
+- (sadam6752-tech) Lampa player: states `lampa.player.*` show what each Lampa device plays (state, title, poster, position) for automations; a movie played to 90 % (settable) is marked watched in MovieSwipe; agent command `nowPlaying`
+- (sadam6752-tech) Household: the app sends the swipes with a name (Settings → Household); a title two or more people liked is a match, shown in the app, in the states `household.*` and sent to a messenger (telegram.0 with the poster)
+- (sadam6752-tech) Agents: `similar` (titles like one title), `tasteProfile` (what the household likes), `matches`, and `suggest` with `byTaste`
+- (sadam6752-tech) Trailers: the card in the app plays the YouTube trailer on the phone, in Lampa on a TV, or in the YouTube app of a TV through ioBroker.youtube-remote; "Where to watch" shows the streaming, rent and buy offers of the country (TMDB key needed); agent commands `trailer` and `whereToWatch`
+- (sadam6752-tech) Weekly digest of new titles to the messenger of the household, state `household.digest`, agent command `newTitles`; the language of match and digest notes is settable
+
 ### 1.10.1
 - (sadam6752-tech) PoiskKino keys no longer wait the sync interval after a run: a key is used while it has requests left today (200 by default, counted by the sync script), rows of a used-up key are skipped. Before, with a 24-hour interval a long run made the next one wait another day, and after a restart keys with requests left were not used
 - (sadam6752-tech) PoiskKino: *Year ranges automatically* builds the rows of the key table from each key entered once, a first and last year and the years per row

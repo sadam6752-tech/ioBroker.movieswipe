@@ -358,6 +358,9 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.13.1
+- (sadam6752-tech) Review fix: an error while planning the next automatic backup to the external server is logged as a warning; before, it could end as an unhandled rejection
+
 ### 1.13.0
 - (sadam6752-tech) Backup on an external server over SFTP (tab Backup (SFTP)): the databases, the agent history, the household, the Lampa sync and the digest are saved on a NAS or another server, daily, weekly or by hand, and restored from there after a new installation
 - (sadam6752-tech) The old database copy of versions up to 1.1.3 (`movies-poiskkino.backup.json`) is removed once the database is in the file storage; the agent command `help` is answered during the start too
@@ -378,14 +381,6 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 - (sadam6752-tech) Weekly digest: sections Movies, Series, Cartoons and Anime with the highest rated new titles of each; settings for the sections, "Only these genres", "Titles of the last days" and "Titles per section"; each title as a poster in Telegram; titles already sent are not sent again; agent command `newTitles` takes `types` and `genres`
 - (sadam6752-tech) Settings: the messenger and the youtube-remote instance are chosen from a list of the installed instances
 - (sadam6752-tech) Development dependencies: @iobroker/dev-server removed (not used; it brought most of the reported vulnerabilities), the others updated within their ranges
-
-### 1.11.0
-- (sadam6752-tech) PoiskKino: the sync script makes no more requests than the key has left today; before, with "Max requests per run" it went on past the daily limit, and the refusal of the API was taken for the page limit of the demo plan (a wrong warning "Raise minVotes"). A refusal before the 10th page of a query now counts as the daily limit of the key, and the log shows the answer of the API
-- (sadam6752-tech) Lampa player: states `lampa.player.*` show what each Lampa device plays (state, title, poster, position) for automations; a movie played to 90 % (settable) is marked watched in MovieSwipe; agent command `nowPlaying`
-- (sadam6752-tech) Household: the app sends the swipes with a name (Settings → Household); a title two or more people liked is a match, shown in the app, in the states `household.*` and sent to a messenger (telegram.0 with the poster)
-- (sadam6752-tech) Agents: `similar` (titles like one title), `tasteProfile` (what the household likes), `matches`, and `suggest` with `byTaste`
-- (sadam6752-tech) Trailers: the card in the app plays the YouTube trailer on the phone, in Lampa on a TV, or in the YouTube app of a TV through ioBroker.youtube-remote; "Where to watch" shows the streaming, rent and buy offers of the country (TMDB key needed); agent commands `trailer` and `whereToWatch`
-- (sadam6752-tech) Weekly digest of new titles to the messenger of the household, state `household.digest`, agent command `newTitles`; the language of match and digest notes is settable
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

@@ -1164,7 +1164,7 @@ class MovieSwipe extends utils.Adapter {
         this.log.debug(`Next automatic backup to the external server in ${Math.round(delay / 60_000)} min`);
         this.autoBackupTimer = this.setTimeout(() => {
             this.autoBackupTimer = null;
-            void this.runAutoBackup();
+            void this.runAutoBackup().catch(error => this.log.warn(`Automatic backup: ${error.message}`));
         }, delay);
     }
 
@@ -1179,7 +1179,7 @@ class MovieSwipe extends utils.Adapter {
             }
             this.autoBackupTimer = this.setTimeout(() => {
                 this.autoBackupTimer = null;
-                void this.runAutoBackup();
+                void this.runAutoBackup().catch(error => this.log.warn(`Automatic backup: ${error.message}`));
             }, ms);
         };
         if (this.unloading || this.restoring) {
