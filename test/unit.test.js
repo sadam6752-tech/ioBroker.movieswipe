@@ -152,6 +152,20 @@ describe('DbStore', () => {
         const store = make();
         await store.init();
         assert.strictEqual(JSON.parse(fs.readFileSync(store.dbFile, 'utf8')).movies.length, 5);
+        assert.ok(!fs.existsSync(legacy), 'the old copy is removed once the database is stored');
+    });
+
+    it('removes the old copy only when the database is also in the file storage', async () => {
+        const store = make();
+        fs.mkdirSync(store.dataDir, { recursive: true });
+        fs.writeFileSync(store.dbFile, movies(3));
+        fs.writeFileSync(legacy, movies(5));
+        adapter.config.preserveDatabase = false;
+        await store.init();
+        assert.ok(fs.existsSync(legacy), 'kept without a stored copy');
+        adapter.config.preserveDatabase = true;
+        await make().init();
+        assert.ok(!fs.existsSync(legacy));
     });
 
     it('restores from the file storage when the working copy is missing or corrupt', async () => {
