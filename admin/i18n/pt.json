@@ -60,7 +60,7 @@
   "Help": "Ajuda",
   "For more information, visit the <a href='https://github.com/sadam6752-tech/ioBroker.movieswipe' target='_blank'>GitHub repository</a>.": "Para mais informações, visite o <a href='https://github.com/sadam6752-tech/ioBroker.movieswipe' target='_blank'>repositório GitHub</a>.",
   "label_dbToken": "Token de acesso à cópia de segurança",
-  "help_dbToken": "Token necessário para descarregar/carregar a base de dados (/backup.html). Vazio = sem proteção.",
+  "help_dbToken": "Uma palavra-passe escolhida por si. Introduza o mesmo texto na página /backup.html do servidor web para descarregar ou restaurar a base de dados. Vazio = a página fica aberta a todos os que chegam ao servidor web.",
   "Lampa sync": "Sincronização Lampa",
   "lampa_sync_intro": "Mantém o progresso, os favoritos, as listas de vistos e o histórico de pesquisa iguais em todos os dispositivos com Lampa e o plugin MovieSwipe. Adicione o plugin como http://<ioBroker>:<porta>/lampa.js?key=<chave> ou introduza a chave no dispositivo em Definições → MovieSwipe.",
   "Sync Lampa between devices": "Sincronizar Lampa entre dispositivos",

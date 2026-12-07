@@ -72,7 +72,7 @@ database. Until then the MovieSwipe app shows an empty catalog with this hint.
 | **Port** | Web server port for PWA | 3000 |
 | **Use HTTPS** | The web app also answers over HTTPS on its own port (see below) | off |
 | **HTTPS port** | Port of the web app over HTTPS; must differ from the HTTP port | 3443 |
-| **Backup access token** | Optional token required by `/backup.html` and `/api/db/*` (download/upload of the database). Empty = unprotected, so set it if the server is reachable from untrusted networks | empty |
+| **Backup access token** | A password you choose yourself; enter the same text on `/backup.html` to download or restore the database (it protects `/api/db/*`). Empty = unprotected, so set it if the server is reachable from untrusted networks | empty |
 | **Data source** | PoiskKino or TMDB (see Data sources) | PoiskKino |
 | **Keep both databases** | The other source gets its own database and sync too; the app chooses the catalog (see Data sources) | off |
 
@@ -342,6 +342,7 @@ A device sends what changed a few seconds after the change and gets the changes 
 
 ### **WORK IN PROGRESS**
 - (sadam6752-tech) The package carries no movie database any more (it was a 50 MB Russian PoiskKino database): a new installation starts with an empty database that the first sync fills; existing installations keep their database. The MovieSwipe app loads its catalog from the adapter only and shows how to fill an empty one
+- (sadam6752-tech) Page /backup.html: says where the access token comes from (the password chosen in the adapter settings, tab General), keeps it in the browser tab and explains a wrong token; the help of the setting says the same
 
 ### 1.12.1
 - (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again

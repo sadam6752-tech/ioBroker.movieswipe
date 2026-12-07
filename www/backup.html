@@ -29,8 +29,8 @@
 
   <div class="card">
     <h2>🔑 Access token</h2>
-    <p>Only needed if a backup access token is set in the adapter settings.</p>
-    <input type="password" id="tokenInput" placeholder="Token" autocomplete="off">
+    <p>The token is a password you choose yourself: in the ioBroker admin open the settings of the MovieSwipe instance, tab <strong>General</strong>, field <strong>Backup access token</strong>. Enter the same text here. When that field is empty, leave this one empty too.</p>
+    <input type="password" id="tokenInput" placeholder="Backup access token" autocomplete="off">
   </div>
 
   <div class="card">
@@ -53,9 +53,21 @@
   </div>
 
   <script>
+    const TOKEN_KEY = 'movieswipe-db-token';
+    const tokenInput = document.getElementById('tokenInput');
+    // kept for this browser tab only, so a reload does not ask again
+    tokenInput.value = sessionStorage.getItem(TOKEN_KEY) || '';
+
     function authHeaders() {
-      const t = document.getElementById('tokenInput').value;
+      const t = tokenInput.value;
       return t ? { 'X-Db-Token': t } : {};
+    }
+
+    // a clearer text for the answer 401 of the adapter
+    function explain(error) {
+      return error === 'Invalid or missing token'
+        ? 'Enter the backup access token above: the one set in the adapter settings, tab General.'
+        : error;
     }
 
     // information about the database
@@ -65,7 +77,7 @@
       .then(d => {
         const el = document.getElementById('dbInfo');
         if (d.error) {
-          el.textContent = d.error;
+          el.textContent = explain(d.error);
         } else if (d.exists) {
           el.innerHTML = `Movies: <strong>${d.movies.toLocaleString()}</strong> &nbsp;|&nbsp; Size: <strong>${d.sizeMB} MB</strong> &nbsp;|&nbsp; Modified: <strong>${new Date(d.modified).toLocaleString()}</strong>`;
         } else {
@@ -75,15 +87,21 @@
       .catch(() => { document.getElementById('dbInfo').textContent = 'Could not load database info'; });
     }
     loadInfo();
-    document.getElementById('tokenInput').addEventListener('change', loadInfo);
+    tokenInput.addEventListener('change', () => {
+      sessionStorage.setItem(TOKEN_KEY, tokenInput.value);
+      loadInfo();
+    });
+    tokenInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') tokenInput.blur();
+    });
 
     function downloadBackup() {
       fetch('/api/db/download', { headers: authHeaders() })
-        .then(r => r.ok ? r.blob() : r.json().then(d => { throw new Error(d.error || r.status); }))
+        .then(r => r.ok ? r.blob() : r.json().then(d => { throw new Error(explain(d.error) || r.status); }))
         .then(blob => {
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = `movies-poiskkino-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.download = `movieswipe-database-backup-${new Date().toISOString().slice(0, 10)}.json`;
           a.click();
           URL.revokeObjectURL(a.href);
         })
@@ -105,10 +123,10 @@
         .then(d => {
           if (d.success) {
             showStatus(`✓ Restored successfully! ${d.movies.toLocaleString()} movies loaded. Refresh the app (F5) to see changes.`, true);
-            // refresh the information
-            setTimeout(() => location.reload(), 2000);
+            // refresh the information (the token stays in the field)
+            loadInfo();
           } else {
-            showStatus(`✗ Error: ${d.error}`, false);
+            showStatus(`✗ Error: ${explain(d.error)}`, false);
           }
         })
         .catch(e => showStatus(`✗ Upload failed: ${e.message}`, false));
