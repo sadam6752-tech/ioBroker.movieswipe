@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.13.1",
+        "version": "1.13.2",
         "news": {
+            "1.13.2": {
+                "en": "Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens",
+                "de": "Einstellungen, Reiter Backup (SFTP): Das Feld für den Server-Fingerabdruck ist auf mittleren und großen Bildschirmen gleich breit",
+                "ru": "Настройки, вкладка Backup (SFTP): поле отпечатка сервера одинаковой ширины на средних и больших экранах",
+                "pt": "Definições, separador Backup (SFTP): o campo da impressão digital do servidor tem a mesma largura em ecrãs médios e grandes",
+                "nl": "Instellingen, tabblad Backup (SFTP): het veld voor de vingerafdruk van de server is op middelgrote en grote schermen even breed",
+                "fr": "Paramètres, onglet Backup (SFTP) : le champ de l'empreinte du serveur a la même largeur sur les écrans moyens et grands",
+                "it": "Impostazioni, scheda Backup (SFTP): il campo dell'impronta del server ha la stessa larghezza su schermi medi e grandi",
+                "es": "Ajustes, pestaña Backup (SFTP): el campo de la huella del servidor tiene el mismo ancho en pantallas medianas y grandes",
+                "pl": "Ustawienia, karta Backup (SFTP): pole odcisku serwera ma tę samą szerokość na średnich i dużych ekranach",
+                "uk": "Налаштування, вкладка Backup (SFTP): поле відбитка сервера однакової ширини на середніх і великих екранах",
+                "zh-cn": "设置，Backup (SFTP) 选项卡：服务器指纹字段在中等和大屏幕上宽度相同"
+            },
             "1.13.1": {
                 "en": "Review fix: an error while planning the next automatic backup to the external server is logged as a warning instead of ending as an unhandled rejection",
                 "de": "Review-Korrektur: Ein Fehler beim Planen der nächsten automatischen Sicherung auf den externen Server wird als Warnung protokolliert, statt als unbehandelte Ablehnung zu enden",
@@ -80,19 +93,6 @@
                 "pl": "Odtwarzacz Lampa: stany pokazują, co odtwarza każde urządzenie Lampa, film obejrzany w 90 % jest oznaczany jako obejrzany; Dom: swipe z imieniem, tytuł, który podoba się dwóm osobom, to dopasowanie (aplikacja, stany, komunikator); zwiastuny na telefonie, w Lampa lub na telewizorze przez ioBroker.youtube-remote; gdzie obejrzeć (streaming, wypożyczenie, zakup); cotygodniowe zestawienie nowych tytułów; polecenia agenta nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino nie przekracza już dziennego limitu klucza",
                 "uk": "Плеєр Lampa: стани показують, що грає кожен пристрій Lampa, фільм, переглянутий до 90 %, позначається переглянутим; Сім’я: свайпи з ім’ям, фільм, що сподобався двом, — збіг (застосунок, стани, месенджер); трейлери на телефоні, в Lampa або на ТБ через ioBroker.youtube-remote; де подивитися (підписка, оренда, купівля); щотижнева добірка новинок; команди агента nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; ПоискКино більше не перевищує денний ліміт ключа",
                 "zh-cn": "Lampa 播放器：状态显示每台 Lampa 设备正在播放的内容，看到 90 % 的电影会被标记为已看；家庭：带名字的滑动，两个人都喜欢的片子即为匹配（应用、状态、消息）；预告片可在手机、Lampa 或通过 ioBroker.youtube-remote 在电视上播放；观看渠道（订阅、租借、购买）；每周新片摘要；代理命令 nowPlaying、similar、tasteProfile、matches、trailer、whereToWatch、newTitles；PoiskKino 不再超出密钥的每日限额"
-            },
-            "1.10.1": {
-                "en": "PoiskKino: a key is used while it has requests left today instead of waiting the sync interval; year ranges of the key table can be built automatically; the log shows each row and a run summary; years with more than 2500 movies are loaded completely; a row with other years no longer takes over the position of an earlier range",
-                "de": "PoiskKino: ein Schlüssel wird genutzt, solange er heute noch Anfragen hat, statt das Synchronisationsintervall abzuwarten; die Jahresbereiche der Schlüsseltabelle können automatisch erstellt werden; das Protokoll zeigt jede Zeile und eine Zusammenfassung des Laufs; Jahre mit mehr als 2500 Filmen werden vollständig geladen; eine Zeile mit anderen Jahren übernimmt nicht mehr die Position eines früheren Bereichs",
-                "ru": "ПоискКино: ключ используется, пока у него остались запросы на сегодня, без ожидания интервала синхронизации; диапазоны лет в таблице ключей можно строить автоматически; в логе видна каждая строка и итог прогона; годы, где больше 2500 фильмов, загружаются полностью; строка с другими годами больше не перенимает позицию прежнего диапазона",
-                "pt": "PoiskKino: uma chave é usada enquanto ainda tem pedidos hoje, em vez de esperar o intervalo de sincronização; os intervalos de anos da tabela de chaves podem ser criados automaticamente; o registo mostra cada linha e um resumo da execução; anos com mais de 2500 filmes são carregados por completo; uma linha com outros anos já não assume a posição de um intervalo anterior",
-                "nl": "PoiskKino: een sleutel wordt gebruikt zolang hij vandaag nog verzoeken over heeft, in plaats van het synchronisatie-interval af te wachten; de jaarbereiken van de sleuteltabel kunnen automatisch worden gemaakt; het logboek toont elke rij en een samenvatting van de run; jaren met meer dan 2500 films worden volledig geladen; een rij met andere jaren neemt niet langer de positie van een eerder bereik over",
-                "fr": "PoiskKino : une clé est utilisée tant qu’il lui reste des requêtes aujourd’hui, au lieu d’attendre l’intervalle de synchronisation ; les plages d’années du tableau des clés peuvent être créées automatiquement ; le journal affiche chaque ligne et un résumé de l’exécution ; les années de plus de 2500 films sont chargées entièrement ; une ligne avec d’autres années ne reprend plus la position d’une plage précédente",
-                "it": "PoiskKino: una chiave viene usata finché oggi ha ancora richieste, invece di attendere l’intervallo di sincronizzazione; gli intervalli di anni della tabella delle chiavi possono essere creati automaticamente; il log mostra ogni riga e un riepilogo dell’esecuzione; gli anni con più di 2500 film vengono caricati completamente; una riga con altri anni non riprende più la posizione di un intervallo precedente",
-                "es": "PoiskKino: una clave se usa mientras le queden solicitudes hoy, en lugar de esperar el intervalo de sincronización; los rangos de años de la tabla de claves pueden crearse automáticamente; el registro muestra cada fila y un resumen de la ejecución; los años con más de 2500 películas se cargan por completo; una fila con otros años ya no toma la posición de un rango anterior",
-                "pl": "PoiskKino: klucz jest używany, dopóki ma dziś jeszcze zapytania, zamiast czekać na interwał synchronizacji; zakresy lat w tabeli kluczy mogą być tworzone automatycznie; log pokazuje każdy wiersz i podsumowanie przebiegu; lata z ponad 2500 filmami są ładowane w całości; wiersz z innymi latami nie przejmuje już pozycji wcześniejszego zakresu",
-                "uk": "ПоискКино: ключ використовується, поки в нього залишилися запити на сьогодні, без очікування інтервалу синхронізації; діапазони років у таблиці ключів можна будувати автоматично; у журналі видно кожен рядок і підсумок прогону; роки, де понад 2500 фільмів, завантажуються повністю; рядок з іншими роками більше не переймає позицію попереднього діапазону",
-                "zh-cn": "PoiskKino：只要密钥今天还有剩余请求就会使用，不再等待同步间隔；密钥表的年份范围可以自动生成；日志显示每一行和整次运行的总结；超过 2500 部电影的年份会被完整加载；年份不同的行不再沿用之前范围的位置"
             }
         },
         "titleLang": {

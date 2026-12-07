@@ -358,6 +358,9 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.13.2
+- (sadam6752-tech) Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens (repository checker E5509)
+
 ### 1.13.1
 - (sadam6752-tech) Review fix: an error while planning the next automatic backup to the external server is logged as a warning; before, it could end as an unhandled rejection
 
@@ -374,13 +377,6 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 - (sadam6752-tech) New setting "Use watched and liked titles for suggestions" (off by default): agent commands `watchStats` (what was watched and liked in a year: genres, directors, countries, decades, hours) and `tonight` (titles for this evening that fit the taste, not alike each other, with the reasons); `tasteProfile` tells directors and countries, recent titles count more
 - (sadam6752-tech) App: switch "Use my likes for suggestions by taste" sends the likes also without a name and the favorites from before once (they count for the taste, never for matches)
 - (sadam6752-tech) App: page "My year in film" (link in Favorites) with the statistic of a year or of all time: watched, liked, hours, genres, directors, countries, decades, actors and the titles
-
-### 1.11.1
-- (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
-- (sadam6752-tech) Telegram: matches and digest titles come with a button "📺 Open in Lampa" that opens the card on a Lampa device
-- (sadam6752-tech) Weekly digest: sections Movies, Series, Cartoons and Anime with the highest rated new titles of each; settings for the sections, "Only these genres", "Titles of the last days" and "Titles per section"; each title as a poster in Telegram; titles already sent are not sent again; agent command `newTitles` takes `types` and `genres`
-- (sadam6752-tech) Settings: the messenger and the youtube-remote instance are chosen from a list of the installed instances
-- (sadam6752-tech) Development dependencies: @iobroker/dev-server removed (not used; it brought most of the reported vulnerabilities), the others updated within their ranges
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

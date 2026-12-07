@@ -1,5 +1,12 @@
 # Older Changelog
 
+### 1.11.1
+- (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
+- (sadam6752-tech) Telegram: matches and digest titles come with a button "📺 Open in Lampa" that opens the card on a Lampa device
+- (sadam6752-tech) Weekly digest: sections Movies, Series, Cartoons and Anime with the highest rated new titles of each; settings for the sections, "Only these genres", "Titles of the last days" and "Titles per section"; each title as a poster in Telegram; titles already sent are not sent again; agent command `newTitles` takes `types` and `genres`
+- (sadam6752-tech) Settings: the messenger and the youtube-remote instance are chosen from a list of the installed instances
+- (sadam6752-tech) Development dependencies: @iobroker/dev-server removed (not used; it brought most of the reported vulnerabilities), the others updated within their ranges
+
 ### 1.11.0
 - (sadam6752-tech) PoiskKino: the sync script makes no more requests than the key has left today; before, with "Max requests per run" it went on past the daily limit, and the refusal of the API was taken for the page limit of the demo plan (a wrong warning "Raise minVotes"). A refusal before the 10th page of a query now counts as the daily limit of the key, and the log shows the answer of the API
 - (sadam6752-tech) Lampa player: states `lampa.player.*` show what each Lampa device plays (state, title, poster, position) for automations; a movie played to 90 % (settable) is marked watched in MovieSwipe; agent command `nowPlaying`
