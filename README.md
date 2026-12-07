@@ -256,6 +256,18 @@ A device sends what changed a few seconds after the change and gets the changes 
 - **Plugins** (off by default): a plugin added on one device is offered to the others and stays off until confirmed there; the MovieSwipe plugin and its key never travel.
 - A device signed in to CUB keeps its bookmarks and time codes in CUB; the settings of Lampa are not synced.
 
+### Backup on an external server (SFTP)
+
+The data of the instance can be saved on another computer over SFTP, for example a NAS, so it survives the loss of the ioBroker host: the movie databases of every source and language, the history of the agents, the household, the Lampa sync, the digest and the progress of the sync. The copy needs no mount and no sudo; the adapter opens an SSH connection, writes the files and closes it again. Settings in the tab **Backup (SFTP)**:
+
+1. Enter the server, the SSH port, a user and its password and the directory (e.g. `/backups/movieswipe`, created when it is missing). Use a user that may only write into that directory, not an administrator.
+2. **Test connection** writes and deletes a small file. When the field **Server fingerprint** is empty, the answer and the log show the fingerprint of the server (`SHA256:…`); enter it to trust only this server — a different server is then refused before the password is sent.
+3. **Automatic backup** daily or weekly (off by default). The interval counts from the last backup, also after a restart; a backup due while a synchronization runs waits 10 minutes, a failed one is tried again after one hour. **Back up now** makes one by hand.
+
+Each backup is a directory of its own, `movieswipe-auto-<UTC time>` or `movieswipe-backup-<UTC time>` (by hand), with every data file gzip-compressed and a `manifest.json` with the sizes and SHA-256 sums. It is uploaded as `<name>.part` and renamed when every file is complete, so a directory without `.part` is always whole. **Automatic backups to keep** removes the oldest automatic backups (0 = keep all); backups made by hand and other files in the directory are never deleted. Each backup holds all databases, so mind the space on the server. The files are not encrypted on the server: keep them on a volume only you can read.
+
+**Restore** (for example after a new installation of ioBroker): enter the SFTP settings, switch the backup on and save, choose a backup under **Backup on the server** and press **Fetch from the server and restore**. The files are downloaded and checked against the manifest first; then the adapter restarts and puts them in place before it reads them. A file that is replaced stays next to it as `<name>.before-restore`. The restore is refused while a synchronization runs.
+
 ## States
 
 ### info.*
@@ -305,6 +317,13 @@ A device sends what changed a few seconds after the change and gets the changes 
 | `household.profiles` | string | R | The names that swiped in the app (JSON) |
 | `household.digest` | string | R | The text of the last weekly digest |
 
+### backup.*
+| State | Type | R/W | Description |
+|-------|------|-----|-------------|
+| `backup.lastRemote` | number | R | Time of the last backup on the external server |
+| `backup.lastRemoteName` | string | R | Directory of the last backup on the server |
+| `backup.remoteError` | string | R | Error of the last backup on the external server, empty when it worked |
+
 ## API Keys
 
 - **PoiskKino** (source PoiskKino): get a key at https://api.poiskkino.dev/documentation and add it in the settings. The free tier allows 200 requests per day per key; several keys are used in turn.
@@ -339,6 +358,8 @@ A device sends what changed a few seconds after the change and gets the changes 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (sadam6752-tech) Backup on an external server over SFTP (tab Backup (SFTP)): the databases, the agent history, the household, the Lampa sync and the digest are saved on a NAS or another server, daily, weekly or by hand, and restored from there after a new installation
 
 ### 1.12.2
 - (sadam6752-tech) The package carries no movie database any more (it was a 50 MB Russian PoiskKino database): a new installation starts with an empty database that the first sync fills; existing installations keep their database. The MovieSwipe app loads its catalog from the adapter only and shows how to fill an empty one

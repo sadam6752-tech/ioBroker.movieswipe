@@ -188,13 +188,15 @@
     "encryptedNative": [
         "dbToken",
         "lampaSyncKey",
-        "tmdbApiKey"
+        "tmdbApiKey",
+        "remotePassword"
     ],
     "protectedNative": [
         "apiKeys",
         "dbToken",
         "lampaSyncKey",
-        "tmdbApiKey"
+        "tmdbApiKey",
+        "remotePassword"
     ],
     "native": {
         "dbToken": "",
@@ -258,7 +260,16 @@
         "digestCartoons": true,
         "digestAnime": true,
         "digestGenres": [],
-        "tasteFromHistory": false
+        "tasteFromHistory": false,
+        "autoBackupInterval": 0,
+        "remoteEnabled": false,
+        "remoteHost": "",
+        "remotePort": 22,
+        "remoteUser": "",
+        "remotePassword": "",
+        "remoteDirectory": "/backups/movieswipe",
+        "remoteHostKey": "",
+        "remoteKeep": 7
     },
     "objects": [],
     "instanceObjects": [
@@ -910,6 +921,101 @@
                 "type": "string",
                 "read": true,
                 "write": true,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "backup",
+            "type": "channel",
+            "common": {
+                "name": {
+                    "en": "Backup on an external server",
+                    "de": "Sicherung auf einem externen Server",
+                    "ru": "Резервная копия на внешнем сервере",
+                    "pt": "Cópia de segurança num servidor externo",
+                    "nl": "Back-up op een externe server",
+                    "fr": "Sauvegarde sur un serveur externe",
+                    "it": "Backup su un server esterno",
+                    "es": "Copia de seguridad en un servidor externo",
+                    "pl": "Kopia zapasowa na serwerze zewnętrznym",
+                    "uk": "Резервна копія на зовнішньому сервері",
+                    "zh-cn": "外部服务器备份"
+                }
+            },
+            "native": {}
+        },
+        {
+            "_id": "backup.lastRemote",
+            "type": "state",
+            "common": {
+                "role": "value.time",
+                "name": {
+                    "en": "Last backup on the external server",
+                    "de": "Letzte Sicherung auf dem externen Server",
+                    "ru": "Последняя резервная копия на внешнем сервере",
+                    "pt": "Última cópia de segurança no servidor externo",
+                    "nl": "Laatste back-up op de externe server",
+                    "fr": "Dernière sauvegarde sur le serveur externe",
+                    "it": "Ultimo backup sul server esterno",
+                    "es": "Última copia de seguridad en el servidor externo",
+                    "pl": "Ostatnia kopia zapasowa na serwerze zewnętrznym",
+                    "uk": "Остання резервна копія на зовнішньому сервері",
+                    "zh-cn": "外部服务器上的最近一次备份"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "backup.lastRemoteName",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": {
+                    "en": "Name of the last backup on the server",
+                    "de": "Name der letzten Sicherung auf dem Server",
+                    "ru": "Имя последней резервной копии на сервере",
+                    "pt": "Nome da última cópia de segurança no servidor",
+                    "nl": "Naam van de laatste back-up op de server",
+                    "fr": "Nom de la dernière sauvegarde sur le serveur",
+                    "it": "Nome dell’ultimo backup sul server",
+                    "es": "Nombre de la última copia de seguridad en el servidor",
+                    "pl": "Nazwa ostatniej kopii zapasowej na serwerze",
+                    "uk": "Назва останньої резервної копії на сервері",
+                    "zh-cn": "服务器上最近一次备份的名称"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "backup.remoteError",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": {
+                    "en": "Error of the last backup on the external server",
+                    "de": "Fehler der letzten Sicherung auf dem externen Server",
+                    "ru": "Ошибка последней резервной копии на внешнем сервере",
+                    "pt": "Erro da última cópia de segurança no servidor externo",
+                    "nl": "Fout van de laatste back-up op de externe server",
+                    "fr": "Erreur de la dernière sauvegarde sur le serveur externe",
+                    "it": "Errore dell’ultimo backup sul server esterno",
+                    "es": "Error de la última copia de seguridad en el servidor externo",
+                    "pl": "Błąd ostatniej kopii zapasowej na serwerze zewnętrznym",
+                    "uk": "Помилка останньої резервної копії на зовнішньому сервері",
+                    "zh-cn": "外部服务器上最近一次备份的错误"
+                },
+                "type": "string",
+                "read": true,
+                "write": false,
                 "def": ""
             },
             "native": {}

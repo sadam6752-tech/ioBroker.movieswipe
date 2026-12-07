@@ -29,6 +29,20 @@ const { decideTls } = require('./lib/tls');
 const { migrateSecrets } = require('./lib/secrets');
 const { checkTcpPort, registerTcpPort } = require('./lib/used-resources');
 const { LampaSync, MOUNT: LAMPA_SYNC_MOUNT, GROUPS: LAMPA_GROUPS, OPT_IN_GROUPS } = require('./lib/lampa-sync');
+const {
+    backupLabel,
+    copyBackupToRemote,
+    fetchRemoteBackup,
+    listRemoteBackups,
+    settingsForConnectionTest,
+    testRemoteConnection,
+} = require('./lib/remote-backup');
+const { connectSsh2 } = require('./lib/sftp-ssh2');
+const { autoBackupDelay } = require('./lib/backup-schedule');
+const { applyPendingRestore, preparePending, markPending } = require('./lib/pending-restore');
+
+/** Commands of the admin page for the backup on an external server (SFTP) */
+const REMOTE_BACKUP_COMMANDS = ['testRemoteBackup', 'remoteBackupNow', 'listRemoteBackups', 'restoreFromRemote'];
 
 /** Commands of the admin page for the Lampa sync */
 const LAMPA_SYNC_COMMANDS = [
@@ -46,6 +60,14 @@ const LAMPA_GROUP_SETTINGS = {
     search: 'lampaSyncSearch',
     plugins: 'lampaSyncPlugins',
 };
+
+/**
+ * @param {number} bytes bytes
+ * @returns {string} megabytes with one decimal
+ */
+function megabytes(bytes) {
+    return (Number(bytes || 0) / 1024 / 1024).toFixed(1);
+}
 
 /**
  * @param {unknown} text text
@@ -85,6 +107,10 @@ class MovieSwipe extends utils.Adapter {
         });
         this.lampaStatesTimer = null;
         this.lampaChanged = false;
+        // backup on an external server: one copy or restore at a time
+        this.remoteQueue = Promise.resolve();
+        this.autoBackupTimer = null;
+        this.restoring = false;
 
         this.on('ready', this.onReady.bind(this));
         this.on('stateChange', this.onStateChange.bind(this));
@@ -146,6 +172,19 @@ class MovieSwipe extends utils.Adapter {
         // not connected until the web server runs
         await this.setStateAsync('info.connection', false, true);
 
+        // a restore from the external server waits for this start: nothing reads or writes the data files yet
+        let restored = null;
+        try {
+            restored = applyPendingRestore(utils.getAbsoluteInstanceDataDir(this));
+            if (restored) {
+                this.log.info(
+                    `Restored from the external server (${restored.name}): ${restored.files.join(', ')}; the replaced files are kept as <name>.before-restore`,
+                );
+            }
+        } catch (error) {
+            this.log.error(`Could not finish the restore from the external server: ${error.message}`);
+        }
+
         // Prepare the database: the working copy in the data directory of the instance,
         // the lasting copy in the ioBroker file storage
         try {
@@ -171,6 +210,12 @@ class MovieSwipe extends utils.Adapter {
                 this.stores[source] = store;
             }
             this.dbStore = this.stores[mainSource];
+            if (restored) {
+                // the restored databases replace the copies in the file storage too
+                for (const store of Object.values(this.stores)) {
+                    await store.pushToStorage();
+                }
+            }
             this.tmdbOnline = online
                 ? new TmdbOnline(this, {
                       apiKey: String(this.config.tmdbApiKey || '').trim(),
@@ -319,6 +364,13 @@ class MovieSwipe extends utils.Adapter {
                 this.log.error(`Failed to start auto sync: ${error.message}`);
             }
         }
+
+        // backup on an external server (SFTP), automatic when an interval is chosen
+        await this.prepareBackupObjects();
+        if (this.config.remoteEnabled !== true) {
+            await this.setStateAsync('backup.remoteError', '', true);
+        }
+        await this.scheduleAutoBackup();
 
         this.log.debug('MovieSwipe adapter ready');
 
@@ -823,6 +875,8 @@ class MovieSwipe extends utils.Adapter {
             }
         } else if (LAMPA_SYNC_COMMANDS.includes(obj.command)) {
             this.onLampaSyncCommand(obj);
+        } else if (REMOTE_BACKUP_COMMANDS.includes(obj.command)) {
+            void this.onRemoteBackupCommand(obj);
         } else if (AGENT_COMMANDS.includes(obj.command)) {
             this.onAgentCommand(obj);
         }
@@ -861,6 +915,285 @@ class MovieSwipe extends utils.Adapter {
         }
     }
 
+    // ── Backup on an external server (SFTP) ─────────────────────────────────
+
+    /**
+     * Creates the states of the backup for an instance made before 1.13.0 (the update keeps its objects)
+     */
+    async prepareBackupObjects() {
+        for (const obj of ioPackage.instanceObjects.filter(o => o._id === 'backup' || o._id.startsWith('backup.'))) {
+            try {
+                await this.setObjectNotExistsAsync(obj._id, obj);
+            } catch (error) {
+                this.log.debug(`${obj._id} not created: ${error.message}`);
+            }
+        }
+    }
+
+    /**
+     * A command of the admin page: test the connection, copy now, list the backups, restore one
+     *
+     * @param {ioBroker.Message} obj message
+     */
+    async onRemoteBackupCommand(obj) {
+        const reply = answer => {
+            if (obj.callback) {
+                this.sendTo(obj.from, obj.command, answer, obj.callback);
+            }
+        };
+        const message = obj.message && typeof obj.message === 'object' ? obj.message : {};
+        try {
+            if (obj.command === 'testRemoteBackup') {
+                // an empty password field means the saved password, but only for the saved server
+                const settings = settingsForConnectionTest(message, this.remoteSettings());
+                const result = await testRemoteConnection(connectSsh2, settings, this.remoteTimers());
+                const hint =
+                    result.ok && !String(settings.hostKey || '').trim() && result.fingerprint
+                        ? ` Fingerprint of the server (enter it to trust only this server): ${result.fingerprint}`
+                        : '';
+                reply(result.ok ? { result: `OK: ${result.message}.${hint}` } : { error: result.message });
+            } else if (obj.command === 'remoteBackupNow') {
+                if (!this.remoteSettings().enabled) {
+                    reply({ error: 'Switch the backup to the external server on and save the settings first' });
+                    return;
+                }
+                const result = await this.copyToRemote('manual');
+                reply(
+                    result.ok
+                        ? {
+                              result: `Backup ${result.name} saved on the external server (${result.files} file(s), ${megabytes(result.bytes)} MB)`,
+                          }
+                        : { error: result.message },
+                );
+            } else if (obj.command === 'listRemoteBackups') {
+                // options for the selection "Backup on the server" (saved settings only)
+                const settings = this.remoteSettings();
+                if (!settings.enabled) {
+                    reply([{ value: '', label: 'Switch the backup to the external server on and save first' }]);
+                    return;
+                }
+                const result = await listRemoteBackups(connectSsh2, settings, this.remoteTimers());
+                if (!result.ok) {
+                    reply([{ value: '', label: `Error: ${result.message}` }]);
+                } else if (result.names.length === 0) {
+                    reply([{ value: '', label: 'No backup on the server' }]);
+                } else {
+                    reply(result.names.map(name => ({ value: name, label: backupLabel(name) })));
+                }
+            } else if (obj.command === 'restoreFromRemote') {
+                const file = typeof message.file === 'string' ? message.file : '';
+                const result = await this.restoreFromRemote(file);
+                reply(result.ok ? { result: result.message } : { error: result.message });
+                if (result.ok) {
+                    // the files are swapped at the next start, before anything reads them; the answer reaches the admin first
+                    this.setTimeout(() => this.restart(), 2000);
+                }
+            }
+        } catch (error) {
+            reply({ error: error.message });
+        }
+    }
+
+    /**
+     * The adapter's own timers, handed to the SFTP copy so a pending timeout ends with the adapter
+     *
+     * @returns {{start: (callback: () => void, ms: number) => unknown, stop: (handle: unknown) => void}} timers
+     */
+    remoteTimers() {
+        return {
+            start: (callback, ms) => this.setTimeout(callback, ms),
+            stop: handle => {
+                if (handle) {
+                    this.clearTimeout(handle);
+                }
+            },
+        };
+    }
+
+    /**
+     * The instance settings of the backup on the external server
+     *
+     * @returns {object} settings for lib/remote-backup.js
+     */
+    remoteSettings() {
+        return {
+            enabled: this.config.remoteEnabled === true,
+            host: this.config.remoteHost,
+            port: Number(this.config.remotePort) || undefined,
+            username: this.config.remoteUser,
+            password: this.config.remotePassword,
+            directory: this.config.remoteDirectory,
+            hostKey: this.config.remoteHostKey,
+            keep: Number(this.config.remoteKeep || 0),
+        };
+    }
+
+    /**
+     * Runs one copy or restore after the other
+     *
+     * @param {() => Promise<T>} run the work
+     * @returns {Promise<T>} its result
+     * @template T
+     */
+    inRemoteQueue(run) {
+        const next = this.remoteQueue.then(run, run);
+        this.remoteQueue = next.catch(() => undefined);
+        return next;
+    }
+
+    /**
+     * Copies the data files to the external server. Never throws.
+     *
+     * @param {'auto'|'manual'} kind automatic or by hand
+     * @returns {Promise<{ok: boolean, message: string, name?: string, files?: number, bytes?: number}>} the result
+     */
+    copyToRemote(kind) {
+        return this.inRemoteQueue(async () => {
+            const settings = this.remoteSettings();
+            const date = new Date();
+            const result = await copyBackupToRemote(
+                connectSsh2,
+                settings,
+                {
+                    dataDir: utils.getAbsoluteInstanceDataDir(this),
+                    kind,
+                    date,
+                    version: String(ioPackage.common.version),
+                },
+                this.log,
+                this.remoteTimers(),
+            );
+            if (result.ok) {
+                this.log.info(
+                    `Backup copied to the external server: ${result.remoteDirectory} (${result.files} file(s), ${megabytes(result.bytes)} MB)`,
+                );
+                for (const old of result.deleted) {
+                    this.log.info(`Old backup deleted on the external server: ${old}`);
+                }
+                for (const stale of result.partialsRemoved) {
+                    this.log.info(`Interrupted upload removed on the external server: ${stale}`);
+                }
+                await this.publish('backup.lastRemote', date.getTime());
+                await this.publish('backup.lastRemoteName', result.name || '');
+                await this.publish('backup.remoteError', '');
+            } else {
+                this.log.error(`Backup to the external server failed: ${result.message}`);
+                await this.publish('backup.remoteError', result.message);
+            }
+            return result;
+        });
+    }
+
+    /**
+     * Sets a state of the adapter and only logs a failure
+     *
+     * @param {string} id state
+     * @param {ioBroker.StateValue} val value
+     */
+    async publish(id, val) {
+        try {
+            await this.setStateAsync(id, val, true);
+        } catch (error) {
+            this.log.debug(`Cannot set ${id}: ${error.message}`);
+        }
+    }
+
+    /**
+     * Downloads a backup from the external server into the staging directory; the restart swaps the
+     * files. Never throws.
+     *
+     * @param {string} file backup directory on the server
+     * @returns {Promise<{ok: boolean, message: string}>} the result
+     */
+    restoreFromRemote(file) {
+        const settings = this.remoteSettings();
+        if (!settings.enabled) {
+            return Promise.resolve({
+                ok: false,
+                message: 'Switch the backup to the external server on and save the settings first',
+            });
+        }
+        if (this.syncManager && this.syncManager.busy) {
+            return Promise.resolve({ ok: false, message: 'A synchronization is running: stop it or wait for its end' });
+        }
+        return this.inRemoteQueue(async () => {
+            const dataDir = utils.getAbsoluteInstanceDataDir(this);
+            let staging;
+            try {
+                staging = preparePending(dataDir);
+            } catch (error) {
+                return { ok: false, message: `Cannot prepare the restore: ${error.message}` };
+            }
+            const fetched = await fetchRemoteBackup(connectSsh2, settings, file, staging, this.remoteTimers());
+            if (!fetched.ok || !fetched.files) {
+                fs.rmSync(staging, { recursive: true, force: true });
+                return { ok: false, message: `Download from the external server failed: ${fetched.message}` };
+            }
+            markPending(dataDir, { name: file, files: fetched.files, created: fetched.created });
+            this.restoring = true;
+            this.log.info(`Backup ${file} downloaded from the external server; the adapter restarts to restore it`);
+            return {
+                ok: true,
+                message: `Downloaded ${fetched.files.length} file(s) of ${file}. The adapter restarts now and restores them; the replaced files are kept as <name>.before-restore.`,
+            };
+        });
+    }
+
+    /**
+     * Plans the next automatic backup from autoBackupInterval and the time of the last backup
+     * (backup.lastRemote, so a restart does not reset the clock). Off when the interval is 0.
+     */
+    async scheduleAutoBackup() {
+        if (this.autoBackupTimer) {
+            this.clearTimeout(this.autoBackupTimer);
+            this.autoBackupTimer = null;
+        }
+        if (this.unloading || this.config.remoteEnabled !== true) {
+            return;
+        }
+        const last = await this.getStateAsync('backup.lastRemote');
+        const delay = autoBackupDelay(this.config.autoBackupInterval, last ? Number(last.val) : 0);
+        if (delay === null) {
+            return;
+        }
+        this.log.debug(`Next automatic backup to the external server in ${Math.round(delay / 60_000)} min`);
+        this.autoBackupTimer = this.setTimeout(() => {
+            this.autoBackupTimer = null;
+            void this.runAutoBackup();
+        }, delay);
+    }
+
+    /**
+     * Runs one automatic backup. A failure is retried after one hour; a running synchronization
+     * postpones the backup by 10 minutes (the database is being written).
+     */
+    async runAutoBackup() {
+        const retry = ms => {
+            if (this.unloading) {
+                return;
+            }
+            this.autoBackupTimer = this.setTimeout(() => {
+                this.autoBackupTimer = null;
+                void this.runAutoBackup();
+            }, ms);
+        };
+        if (this.unloading || this.restoring) {
+            return;
+        }
+        if (this.syncManager && this.syncManager.busy) {
+            this.log.info('Automatic backup postponed by 10 minutes: a synchronization is running');
+            retry(10 * 60_000);
+            return;
+        }
+        const result = await this.copyToRemote('auto');
+        if (!result.ok) {
+            this.log.warn(`Automatic backup: ${result.message} — next attempt in one hour`);
+            retry(60 * 60_000);
+            return;
+        }
+        await this.scheduleAutoBackup();
+    }
+
     async onUnload(callback) {
         this.unloading = true;
         try {
@@ -895,6 +1228,11 @@ class MovieSwipe extends utils.Adapter {
             if (this.lampaStatesTimer) {
                 this.clearTimeout(this.lampaStatesTimer);
                 this.lampaStatesTimer = null;
+            }
+
+            if (this.autoBackupTimer) {
+                this.clearTimeout(this.autoBackupTimer);
+                this.autoBackupTimer = null;
             }
 
             if (this.lampaSync) {

@@ -1624,6 +1624,228 @@
         }
       }
     },
+    "backup": {
+      "type": "panel",
+      "label": "Backup (SFTP)",
+      "items": {
+        "_remoteHeader": {
+          "type": "header",
+          "text": "Backup on an external server (SFTP)",
+          "size": 3
+        },
+        "_remoteIntro": {
+          "type": "staticText",
+          "text": "backup_intro",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "remoteEnabled": {
+          "type": "checkbox",
+          "label": "Save the data on an external server (SFTP)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "remoteHost": {
+          "type": "text",
+          "label": "Server address",
+          "help": "IP address or host name of the server",
+          "disabled": "!data.remoteEnabled",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "remotePort": {
+          "type": "number",
+          "label": "SSH port",
+          "min": 1,
+          "max": 65535,
+          "default": 22,
+          "disabled": "!data.remoteEnabled",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "remoteUser": {
+          "type": "text",
+          "label": "User name",
+          "disabled": "!data.remoteEnabled",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "remotePassword": {
+          "type": "password",
+          "label": "Password of the user",
+          "repeat": false,
+          "visible": true,
+          "disabled": "!data.remoteEnabled",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "remoteDirectory": {
+          "type": "text",
+          "label": "Directory on the server",
+          "help": "help_remoteDirectory",
+          "disabled": "!data.remoteEnabled",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "remoteHostKey": {
+          "type": "text",
+          "label": "Server fingerprint (optional)",
+          "help": "SHA256:… as the server shows it. Empty: the server is not verified, the log shows its fingerprint.",
+          "disabled": "!data.remoteEnabled",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 8,
+          "xl": 8
+        },
+        "autoBackupInterval": {
+          "type": "select",
+          "label": "Automatic backup",
+          "help": "help_autoBackupInterval",
+          "options": [
+            {
+              "value": 0,
+              "label": "Off"
+            },
+            {
+              "value": 24,
+              "label": "Daily"
+            },
+            {
+              "value": 168,
+              "label": "Weekly"
+            }
+          ],
+          "default": 0,
+          "disabled": "!data.remoteEnabled",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "remoteKeep": {
+          "type": "number",
+          "label": "Automatic backups to keep on the server",
+          "help": "help_remoteKeep",
+          "min": 0,
+          "max": 1000,
+          "default": 7,
+          "disabled": "!data.remoteEnabled",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "_remoteTest": {
+          "type": "sendTo",
+          "command": "testRemoteBackup",
+          "label": "Test connection",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "disabled": "!data.remoteEnabled",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "_remoteNow": {
+          "type": "sendTo",
+          "command": "remoteBackupNow",
+          "label": "Back up now",
+          "variant": "outlined",
+          "showProcess": true,
+          "disabled": "!data.remoteEnabled",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "_remoteRestoreHeader": {
+          "type": "header",
+          "text": "Restore from the external server",
+          "size": 3
+        },
+        "_remoteRestoreInfo": {
+          "type": "staticText",
+          "text": "restore_intro",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "_remoteRestoreFile": {
+          "type": "selectSendTo",
+          "label": "Backup on the server",
+          "command": "listRemoteBackups",
+          "jsonData": "{}",
+          "noTranslation": true,
+          "doNotSave": true,
+          "disabled": "!data.remoteEnabled",
+          "help": "Loaded from the server with the saved settings, newest first.",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 5,
+          "xl": 5
+        },
+        "_remoteRestoreButton": {
+          "type": "sendTo",
+          "label": "Fetch from the server and restore",
+          "command": "restoreFromRemote",
+          "jsonData": "{ \"file\": \"${data._remoteRestoreFile}\" }",
+          "disabled": "!data.remoteEnabled || !data._remoteRestoreFile",
+          "variant": "outlined",
+          "color": "secondary",
+          "showProcess": true,
+          "confirm": {
+            "type": "warning",
+            "title": "Restore the data",
+            "text": "restore_confirm",
+            "ok": "Restore",
+            "cancel": "Cancel"
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        }
+      }
+    },
     "status": {
       "type": "panel",
       "label": "Status",
