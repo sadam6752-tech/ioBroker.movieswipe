@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.12.1",
+        "version": "1.12.2",
         "news": {
+            "1.12.2": {
+                "en": "The package carries no movie database any more: a new installation starts with an empty database that the first sync fills, existing installations keep theirs, and the MovieSwipe app shows how to fill an empty catalog; the backup page says where its access token comes from (the password chosen in the adapter settings, tab General), keeps it for the browser tab and names the file after MovieSwipe",
+                "de": "Das Paket enthält keine Filmdatenbank mehr: eine neue Installation startet mit einer leeren Datenbank, die die erste Synchronisierung füllt, bestehende Installationen behalten ihre, und die MovieSwipe-App zeigt, wie ein leerer Katalog gefüllt wird; die Backup-Seite sagt, woher ihr Zugriffstoken kommt (das in den Adaptereinstellungen, Reiter Allgemein, gewählte Passwort), merkt es sich für den Browser-Tab und benennt die Datei nach MovieSwipe",
+                "ru": "Пакет больше не содержит базу фильмов: новая установка начинает с пустой базы, которую заполняет первая синхронизация, у существующих установок база остаётся, а приложение MovieSwipe подсказывает, как заполнить пустой каталог; страница резервной копии объясняет, откуда берётся токен доступа (пароль, заданный в настройках адаптера на вкладке «Общие»), запоминает его для вкладки браузера и называет файл по MovieSwipe",
+                "pt": "O pacote já não inclui uma base de dados de filmes: uma nova instalação começa com uma base vazia que a primeira sincronização preenche, as instalações existentes mantêm a sua, e a aplicação MovieSwipe mostra como preencher um catálogo vazio; a página de cópia de segurança diz de onde vem o token de acesso (a palavra-passe escolhida nas definições do adaptador, separador Geral), guarda-o para o separador do navegador e dá ao ficheiro o nome MovieSwipe",
+                "nl": "Het pakket bevat geen filmdatabase meer: een nieuwe installatie begint met een lege database die de eerste synchronisatie vult, bestaande installaties houden de hunne, en de MovieSwipe-app laat zien hoe een lege catalogus wordt gevuld; de back-uppagina zegt waar het toegangstoken vandaan komt (het wachtwoord dat in de adapterinstellingen, tabblad Algemeen, is gekozen), onthoudt het voor het browsertabblad en noemt het bestand naar MovieSwipe",
+                "fr": "Le paquet ne contient plus de base de films : une nouvelle installation démarre avec une base vide que la première synchronisation remplit, les installations existantes gardent la leur, et l’application MovieSwipe indique comment remplir un catalogue vide ; la page de sauvegarde explique d’où vient son jeton d’accès (le mot de passe choisi dans les réglages de l’adaptateur, onglet Général), le garde pour l’onglet du navigateur et nomme le fichier d’après MovieSwipe",
+                "it": "Il pacchetto non contiene più un database di film: una nuova installazione parte con un database vuoto che la prima sincronizzazione riempie, le installazioni esistenti mantengono il loro, e l’app MovieSwipe mostra come riempire un catalogo vuoto; la pagina di backup spiega da dove viene il token di accesso (la password scelta nelle impostazioni dell’adattatore, scheda Generale), lo ricorda per la scheda del browser e dà al file il nome MovieSwipe",
+                "es": "El paquete ya no incluye una base de datos de películas: una instalación nueva empieza con una base vacía que la primera sincronización llena, las instalaciones existentes conservan la suya, y la aplicación MovieSwipe muestra cómo llenar un catálogo vacío; la página de copia de seguridad explica de dónde sale su token de acceso (la contraseña elegida en los ajustes del adaptador, pestaña General), lo recuerda para la pestaña del navegador y nombra el archivo según MovieSwipe",
+                "pl": "Pakiet nie zawiera już bazy filmów: nowa instalacja zaczyna od pustej bazy, którą wypełnia pierwsza synchronizacja, istniejące instalacje zachowują swoją, a aplikacja MovieSwipe pokazuje, jak wypełnić pusty katalog; strona kopii zapasowej mówi, skąd pochodzi token dostępu (hasło ustawione w ustawieniach adaptera, karta Ogólne), zapamiętuje go dla karty przeglądarki i nazywa plik od MovieSwipe",
+                "uk": "Пакет більше не містить бази фільмів: нова інсталяція починає з порожньої бази, яку заповнює перша синхронізація, наявні інсталяції зберігають свою, а застосунок MovieSwipe підказує, як заповнити порожній каталог; сторінка резервної копії пояснює, звідки береться токен доступу (пароль, заданий у налаштуваннях адаптера на вкладці «Загальні»), запам’ятовує його для вкладки браузера і називає файл за MovieSwipe",
+                "zh-cn": "软件包不再附带电影数据库：新安装从空数据库开始，由首次同步填充，已有安装保留原数据库，MovieSwipe 应用会说明如何填充空目录；备份页面说明访问令牌的来源（在适配器设置“常规”选项卡中自行设定的密码），在浏览器标签页中记住它，并以 MovieSwipe 命名文件"
+            },
             "1.12.1": {
                 "en": "Review fixes before the repository PR: the Lampa player states season and episode are text states (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages confirmed by the telegram adapter; the trailer request to youtube-remote uses the timeout of sendTo; the README links the older changelog again",
                 "de": "Korrekturen aus der Prüfung vor dem Repository-PR: die Lampa-Player-States season und episode sind Text-States (leer bei einem Film), bestehende Objekte werden beim Start angepasst; die Telegram-Schaltfläche reagiert nur auf vom Telegram-Adapter bestätigte Nachrichten; die Trailer-Anfrage an youtube-remote nutzt das Timeout von sendTo; die README verlinkt wieder das ältere Änderungsprotokoll",
@@ -80,19 +93,6 @@
                 "pl": "Obie bazy: PoiskKino i TMDB można trzymać i synchronizować równolegle, aplikacja MovieSwipe wybiera katalog, agenci AI szukają w obu; własne karty ustawień i interwały synchronizacji dla każdego źródła; baza PoiskKino jest zapisywana raz na przebieg; języki TMDB z pełnym kodem (de-DE) są synchronizowane poprawnie",
                 "uk": "Обидві бази: ПоискКино і TMDB можна тримати й синхронізувати одночасно, застосунок MovieSwipe вибирає каталог, ШІ-агенти шукають в обох; окремі вкладки налаштувань та інтервали синхронізації для кожного джерела; база ПоискКино зберігається один раз за прогін; мови TMDB з повним кодом (de-DE) синхронізуються правильно",
                 "zh-cn": "两个数据库：PoiskKino 和 TMDB 可同时保留和同步，MovieSwipe 应用选择目录，AI 助手在两者中搜索；每个来源有自己的设置标签页和同步间隔；PoiskKino 数据库每次运行只保存一次；以完整代码（de-DE）指定的 TMDB 语言现在能正确同步"
-            },
-            "1.9.2": {
-                "en": "MovieSwipe app: an open card of a TMDB title no longer repeats requests to TMDB with a key saved in the browser",
-                "de": "MovieSwipe-App: Eine geöffnete Karte eines TMDB-Titels wiederholt keine Anfragen an TMDB mehr mit einem im Browser gespeicherten Schlüssel",
-                "ru": "Приложение MovieSwipe: открытая карточка фильма из TMDB больше не повторяет запросы к TMDB по ключу, сохранённому в браузере",
-                "pt": "App MovieSwipe: um cartão aberto de um título TMDB já não repete pedidos ao TMDB com uma chave guardada no navegador",
-                "nl": "MovieSwipe-app: een geopende kaart van een TMDB-titel herhaalt geen verzoeken aan TMDB meer met een in de browser opgeslagen sleutel",
-                "fr": "Application MovieSwipe : une fiche ouverte d’un titre TMDB ne répète plus les requêtes à TMDB avec une clé enregistrée dans le navigateur",
-                "it": "App MovieSwipe: una scheda aperta di un titolo TMDB non ripete più le richieste a TMDB con una chiave salvata nel browser",
-                "es": "App MovieSwipe: una ficha abierta de un título de TMDB ya no repite solicitudes a TMDB con una clave guardada en el navegador",
-                "pl": "Aplikacja MovieSwipe: otwarta karta tytułu z TMDB nie powtarza już zapytań do TMDB z kluczem zapisanym w przeglądarce",
-                "uk": "Застосунок MovieSwipe: відкрита картка фільму з TMDB більше не повторює запити до TMDB за ключем, збереженим у браузері",
-                "zh-cn": "MovieSwipe 应用：打开的 TMDB 影片卡片不再使用浏览器中保存的密钥反复请求 TMDB"
             }
         },
         "titleLang": {

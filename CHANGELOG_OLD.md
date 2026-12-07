@@ -1,5 +1,13 @@
 # Older Changelog
 
+### 1.10.1
+- (sadam6752-tech) PoiskKino keys no longer wait the sync interval after a run: a key is used while it has requests left today (200 by default, counted by the sync script), rows of a used-up key are skipped. Before, with a 24-hour interval a long run made the next one wait another day, and after a restart keys with requests left were not used
+- (sadam6752-tech) PoiskKino: *Year ranges automatically* builds the rows of the key table from each key entered once, a first and last year and the years per row
+- (sadam6752-tech) The log names the row of the key table and its key ("PoiskKino row 5/19 (key 1/4): years 2017-2018") and after each row its result (new movies, total, requests, requests of the key today); a run ends with a summary (rows, new movies, total, requests, rows skipped), and when every key is used up the log says from when new requests are possible
+- (sadam6752-tech) `sync.newMovies` counts the new movies of the whole PoiskKino run, not only of its last row
+- (sadam6752-tech) PoiskKino: a row whose key synced other years before starts its own year range from the beginning; before, it took over the position or the "completed" mark of the other range and could end without loading anything
+- (sadam6752-tech) PoiskKino: a row whose years have more than 2500 movies (the demo plan serves 10 pages per query) goes on with the movies below the fewest votes loaded so far, so the whole year range is loaded; before, the row stopped after 2500 movies and the log showed 0 requests for it. Every early end of the sync script now reports its requests
+
 ### 1.10.0
 - (sadam6752-tech) Both databases: with the new option *Keep both databases* the adapter keeps and syncs PoiskKino and TMDB, the MovieSwipe app chooses the catalog in its settings, and AI agents search the second database locally; the settings of PoiskKino and TMDB have tabs of their own
 - (sadam6752-tech) Separate sync intervals for PoiskKino and TMDB; a source whose time comes while the other one syncs waits behind it
