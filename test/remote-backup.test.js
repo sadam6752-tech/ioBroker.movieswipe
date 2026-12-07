@@ -65,6 +65,7 @@ describe('remote-backup => helpers', () => {
         assert.ok(isDataFile('.sync-progress.json'));
         assert.ok(isDataFile('movies-tmdb-en.json'));
         assert.ok(!isDataFile('movies-poiskkino.before-upload.json'));
+        assert.ok(!isDataFile('movies-poiskkino.backup.json'));
         assert.ok(!isDataFile('movies-poiskkino.json.1234.tmp'));
         assert.ok(!isDataFile('movies-poiskkino.json.before-restore'));
         assert.ok(!isDataFile('../etc/passwd.json'));
@@ -160,6 +161,7 @@ describe('remote-backup => against a real SFTP server', function () {
         fs.writeFileSync(path.join(dataDir, 'household.json'), '{"members":[]}');
         fs.writeFileSync(path.join(dataDir, '.sync-progress.json'), '{"page":3}');
         fs.writeFileSync(path.join(dataDir, 'movies-poiskkino.before-upload.json'), '{}');
+        fs.writeFileSync(path.join(dataDir, 'movies-poiskkino.backup.json'), '{"movies":[]}');
     });
 
     afterEach(() => {
