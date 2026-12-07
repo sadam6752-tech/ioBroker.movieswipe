@@ -49,15 +49,15 @@ function tempDir() {
 }
 
 describe('remote-backup => helpers', () => {
-    it('names a backup by its kind and UTC time', () => {
-        const date = new Date('2026-12-07T03:04:05.678Z');
+    it('names a backup by its kind and the local time of the host', () => {
+        const date = new Date(2026, 11, 7, 3, 4, 5, 678);
         assert.equal(remoteBackupName('auto', date), 'movieswipe-auto-2026-12-07T03-04-05');
         assert.equal(remoteBackupName('manual', date), 'movieswipe-backup-2026-12-07T03-04-05');
         assert.ok(isRemoteBackupName('movieswipe-auto-2026-12-07T03-04-05'));
         assert.ok(!isRemoteBackupName('movieswipe-auto-2026-12-07T03-04-05.part'));
         assert.ok(!isRemoteBackupName('other-2026-12-07T03-04-05'));
-        assert.equal(backupLabel('movieswipe-auto-2026-12-07T03-04-05'), '2026-12-07 03:04 UTC (automatic)');
-        assert.equal(backupLabel('movieswipe-backup-2026-12-07T03-04-05'), '2026-12-07 03:04 UTC (by hand)');
+        assert.equal(backupLabel('movieswipe-auto-2026-12-07T03-04-05'), '2026-12-07 03:04 (automatic)');
+        assert.equal(backupLabel('movieswipe-backup-2026-12-07T03-04-05'), '2026-12-07 03:04 (by hand)');
     });
 
     it('saves the data files and leaves leftovers and temporary files out', () => {
@@ -186,7 +186,7 @@ describe('remote-backup => against a real SFTP server', function () {
     });
 
     it('copies the data files as one backup directory with a manifest', async () => {
-        const date = new Date('2026-12-07T03:00:00Z');
+        const date = new Date(2026, 11, 7, 3, 0, 0);
         const result = await copyBackupToRemote(connectSsh2, settings(), { dataDir, kind: 'manual', date }, quiet, timers);
         assert.equal(result.ok, true, result.message);
         assert.equal(result.files, 3);
@@ -216,7 +216,7 @@ describe('remote-backup => against a real SFTP server', function () {
             copyBackupToRemote(
                 connectSsh2,
                 settings({ keep: 2 }),
-                { dataDir, kind, date: new Date(`2026-12-0${day}T03:00:00Z`) },
+                { dataDir, kind, date: new Date(2026, 11, day, 3, 0, 0) },
                 quiet,
                 timers,
             );
@@ -246,7 +246,7 @@ describe('remote-backup => against a real SFTP server', function () {
     });
 
     it('downloads a backup, checks it and swaps the files at the next start', async () => {
-        const date = new Date('2026-12-07T03:00:00Z');
+        const date = new Date(2026, 11, 7, 3, 0, 0);
         const copied = await copyBackupToRemote(connectSsh2, settings(), { dataDir, kind: 'auto', date }, quiet, timers);
         assert.equal(copied.ok, true, copied.message);
 
@@ -277,7 +277,7 @@ describe('remote-backup => against a real SFTP server', function () {
         const copied = await copyBackupToRemote(
             connectSsh2,
             settings(),
-            { dataDir, kind: 'manual', date: new Date('2026-12-07T03:00:00Z') },
+            { dataDir, kind: 'manual', date: new Date(2026, 11, 7, 3, 0, 0) },
             quiet,
             timers,
         );
