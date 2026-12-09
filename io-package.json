@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.13.3",
+        "version": "1.13.4",
         "news": {
+            "1.13.4": {
+                "en": "PoiskKino API keys are encrypted by js-controller (encryptedNative) instead of the settings table; stored keys are encrypted anew once at the next start (the adapter restarts once). Needs js-controller 7.2.4 and admin 8.1.0 or newer",
+                "de": "PoiskKino-API-Schlüssel werden von js-controller verschlüsselt (encryptedNative) statt von der Einstellungstabelle; gespeicherte Schlüssel werden beim nächsten Start einmalig neu verschlüsselt (der Adapter startet einmal neu). Benötigt js-controller 7.2.4 und Admin 8.1.0 oder neuer",
+                "ru": "API-ключи PoiskKino шифрует js-controller (encryptedNative), а не таблица настроек; сохранённые ключи один раз шифруются заново при следующем запуске (адаптер один раз перезапускается). Нужны js-controller 7.2.4 и admin 8.1.0 или новее",
+                "pt": "As chaves API do PoiskKino são encriptadas pelo js-controller (encryptedNative) em vez da tabela de definições; as chaves guardadas são encriptadas de novo uma vez no próximo arranque (o adaptador reinicia uma vez). Requer js-controller 7.2.4 e admin 8.1.0 ou mais recentes",
+                "nl": "PoiskKino-API-sleutels worden versleuteld door js-controller (encryptedNative) in plaats van door de instellingentabel; opgeslagen sleutels worden bij de volgende start eenmalig opnieuw versleuteld (de adapter start eenmaal opnieuw). Vereist js-controller 7.2.4 en admin 8.1.0 of nieuwer",
+                "fr": "Les clés API PoiskKino sont chiffrées par js-controller (encryptedNative) au lieu du tableau des paramètres ; les clés enregistrées sont chiffrées à nouveau une fois au prochain démarrage (l'adaptateur redémarre une fois). Nécessite js-controller 7.2.4 et admin 8.1.0 ou plus récents",
+                "it": "Le chiavi API di PoiskKino sono cifrate da js-controller (encryptedNative) invece che dalla tabella delle impostazioni; le chiavi salvate vengono cifrate di nuovo una volta al prossimo avvio (l'adattatore si riavvia una volta). Richiede js-controller 7.2.4 e admin 8.1.0 o successivi",
+                "es": "Las claves API de PoiskKino las cifra js-controller (encryptedNative) en lugar de la tabla de ajustes; las claves guardadas se cifran de nuevo una vez en el siguiente inicio (el adaptador se reinicia una vez). Requiere js-controller 7.2.4 y admin 8.1.0 o posteriores",
+                "pl": "Klucze API PoiskKino szyfruje js-controller (encryptedNative) zamiast tabeli ustawień; zapisane klucze są ponownie szyfrowane jednorazowo przy następnym uruchomieniu (adapter uruchamia się ponownie jeden raz). Wymaga js-controller 7.2.4 i admin 8.1.0 lub nowszych",
+                "uk": "API-ключі PoiskKino шифрує js-controller (encryptedNative), а не таблиця налаштувань; збережені ключі один раз шифруються заново під час наступного запуску (адаптер один раз перезапускається). Потрібні js-controller 7.2.4 і admin 8.1.0 або новіші",
+                "zh-cn": "PoiskKino API 密钥由 js-controller 加密（encryptedNative），不再由设置表格加密；已保存的密钥会在下次启动时重新加密一次（适配器会重启一次）。需要 js-controller 7.2.4 和 admin 8.1.0 或更高版本"
+            },
             "1.13.3": {
                 "en": "PoiskKino API keys are stored encrypted; keys saved before are encrypted once at the next start (the adapter restarts once). Needs admin 8.3.6 or newer. The state server.running has the role indicator.connected",
                 "de": "PoiskKino-API-Schlüssel werden verschlüsselt gespeichert; bereits gespeicherte Schlüssel werden beim nächsten Start einmalig verschlüsselt (der Adapter startet einmal neu). Benötigt Admin 8.3.6 oder neuer. Der Datenpunkt server.running hat die Rolle indicator.connected",
@@ -80,19 +93,6 @@
                 "pl": "Nowe ustawienie „Używaj obejrzanych i polubionych tytułów do propozycji”: polecenia agenta watchStats (co obejrzano i polubiono w roku: gatunki, reżyserzy, kraje, dekady, godziny) i tonight (tytuły na wieczór według gustu, filmy i seriale na zmianę, z uzasadnieniem); tasteProfile z reżyserami i krajami; aplikacja wysyła polubienia także bez imienia i pokazuje stronę „Mój rok w kinie”",
                 "uk": "Нове налаштування «Враховувати переглянуті та вподобані фільми для пропозицій»: команди агента watchStats (що переглянуто й вподобано за рік: жанри, режисери, країни, десятиліття, години) і tonight (фільми на вечір за смаком, фільми й серіали впереміш, з поясненням); tasteProfile з режисерами й країнами; застосунок надсилає вподобання й без імені та показує сторінку «Мій рік у кіно»",
                 "zh-cn": "新设置“根据看过和喜欢的片子进行推荐”：代理命令 watchStats（某一年看过和喜欢的内容：类型、导演、国家、年代、时长）和 tonight（按口味推荐今晚的片子，电影和剧集混合，并说明理由）；tasteProfile 包含导演和国家；应用在没有名字时也会发送喜欢，并显示“我的观影年”页面"
-            },
-            "1.11.1": {
-                "en": "Weekly digest in sections Movies, Series, Cartoons and Anime, with settings for the sections, the genres, the days and the titles per section; Telegram gets each title as a poster with a button \"Open in Lampa\"; the messenger and youtube-remote are chosen from the installed instances; agent command similar works for titles of the second database; newTitles takes types and genres",
-                "de": "Wöchentliche Übersicht in den Abschnitten Filme, Serien, Zeichentrick und Anime, mit Einstellungen für Abschnitte, Genres, Tage und Titel pro Abschnitt; Telegram erhält jeden Titel als Poster mit einer Schaltfläche „In Lampa öffnen“; Messenger und youtube-remote werden aus den installierten Instanzen gewählt; der Agentenbefehl similar funktioniert für Titel der zweiten Datenbank; newTitles nimmt types und genres",
-                "ru": "Еженедельная подборка по разделам «Фильмы», «Сериалы», «Мультфильмы» и «Аниме» с настройками разделов, жанров, дней и числа фильмов в разделе; в Telegram каждый фильм приходит постером с кнопкой «Открыть в Lampa»; мессенджер и youtube-remote выбираются из установленных инстанций; команда агента similar работает для фильмов второй базы; newTitles принимает types и genres",
-                "pt": "Resumo semanal nas secções Filmes, Séries, Desenhos animados e Anime, com definições para as secções, os géneros, os dias e os títulos por secção; o Telegram recebe cada título como póster com um botão \"Abrir no Lampa\"; o mensageiro e o youtube-remote são escolhidos entre as instâncias instaladas; o comando de agente similar funciona para títulos da segunda base de dados; newTitles aceita types e genres",
-                "nl": "Wekelijks overzicht in de secties Films, Series, Tekenfilms en Anime, met instellingen voor de secties, de genres, de dagen en de titels per sectie; Telegram krijgt elke titel als poster met een knop \"Openen in Lampa\"; de messenger en youtube-remote worden gekozen uit de geïnstalleerde instanties; agentcommando similar werkt voor titels van de tweede database; newTitles accepteert types en genres",
-                "fr": "Résumé hebdomadaire en sections Films, Séries, Dessins animés et Anime, avec des réglages pour les sections, les genres, les jours et les titres par section ; Telegram reçoit chaque titre en affiche avec un bouton « Ouvrir dans Lampa » ; la messagerie et youtube-remote se choisissent parmi les instances installées ; la commande d’agent similar fonctionne pour les titres de la seconde base ; newTitles accepte types et genres",
-                "it": "Riepilogo settimanale nelle sezioni Film, Serie, Cartoni animati e Anime, con impostazioni per sezioni, generi, giorni e titoli per sezione; Telegram riceve ogni titolo come locandina con un pulsante \"Apri in Lampa\"; messenger e youtube-remote si scelgono tra le istanze installate; il comando agente similar funziona per i titoli del secondo database; newTitles accetta types e genres",
-                "es": "Resumen semanal en secciones Películas, Series, Dibujos animados y Anime, con ajustes para las secciones, los géneros, los días y los títulos por sección; Telegram recibe cada título como póster con un botón \"Abrir en Lampa\"; la mensajería y youtube-remote se eligen entre las instancias instaladas; el comando de agente similar funciona para títulos de la segunda base de datos; newTitles acepta types y genres",
-                "pl": "Cotygodniowe zestawienie w sekcjach Filmy, Seriale, Kreskówki i Anime, z ustawieniami sekcji, gatunków, dni i liczby tytułów w sekcji; Telegram dostaje każdy tytuł jako plakat z przyciskiem „Otwórz w Lampa”; komunikator i youtube-remote wybiera się z zainstalowanych instancji; polecenie agenta similar działa dla tytułów drugiej bazy; newTitles przyjmuje types i genres",
-                "uk": "Щотижнева добірка за розділами «Фільми», «Серіали», «Мультфільми» та «Аніме» з налаштуваннями розділів, жанрів, днів і кількості фільмів у розділі; у Telegram кожен фільм приходить постером з кнопкою «Відкрити в Lampa»; месенджер і youtube-remote вибираються зі встановлених інстанцій; команда агента similar працює для фільмів другої бази; newTitles приймає types і genres",
-                "zh-cn": "每周摘要分为电影、剧集、动画和日本动画几个分区，可设置分区、类型、天数和每个分区的片子数；Telegram 中每部片子以海报形式发送，并带有“在 Lampa 中打开”按钮；消息服务和 youtube-remote 可从已安装的实例中选择；代理命令 similar 支持第二个数据库的片子；newTitles 支持 types 和 genres"
             }
         },
         "titleLang": {
@@ -174,18 +174,19 @@
         },
         "dependencies": [
             {
-                "js-controller": ">=7.0.7"
+                "js-controller": ">=7.2.4"
             }
         ],
         "globalDependencies": [
             {
-                "admin": ">=8.3.6"
+                "admin": ">=8.1.0"
             }
         ],
         "tier": 3,
         "declareUsedResources": true
     },
     "encryptedNative": [
+        "apiKeys.key",
         "dbToken",
         "lampaSyncKey",
         "tmdbApiKey",
@@ -193,6 +194,7 @@
     ],
     "protectedNative": [
         "apiKeys",
+        "apiKeys.key",
         "dbToken",
         "lampaSyncKey",
         "tmdbApiKey",

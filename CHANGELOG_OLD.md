@@ -1,5 +1,8 @@
 # Older Changelog
 
+### 1.12.1
+- (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again
+
 ### 1.12.0
 - (sadam6752-tech) New setting "Use watched and liked titles for suggestions" (off by default): agent commands `watchStats` (what was watched and liked in a year: genres, directors, countries, decades, hours) and `tonight` (titles for this evening that fit the taste, not alike each other, with the reasons); `tasteProfile` tells directors and countries, recent titles count more
 - (sadam6752-tech) App: switch "Use my likes for suggestions by taste" sends the likes also without a name and the favorites from before once (they count for the taste, never for matches)

@@ -156,7 +156,6 @@
           "type": "table",
           "label": "API Keys",
           "help": "help_apiKeys",
-          "encryptedAttributes": ["key"],
           "items": [
             {
               "type": "text",

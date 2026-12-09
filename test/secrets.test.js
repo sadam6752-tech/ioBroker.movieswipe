@@ -2,7 +2,7 @@
 
 const assert = require('node:assert');
 const crypto = require('node:crypto');
-const { migrateSecrets, needsMigration, AES, tableValueIsPlain } = require('../lib/secrets');
+const { migrateSecrets, needsMigration, AES, tableValueAction } = require('../lib/secrets');
 
 /*
  * encrypt/decrypt as js-controller 7.2.3 does them (@iobroker/js-controller-common-db, lib/common/tools.js):
@@ -41,12 +41,19 @@ function adapterWith(secret, native) {
         config: Object.fromEntries(
             Object.entries(native).map(([k, v]) => [
                 k,
-                ['dbToken', 'lampaSyncKey'].includes(k) && v ? decrypt(secret, v) : v,
+                ['dbToken', 'lampaSyncKey'].includes(k) && v
+                    ? decrypt(secret, v)
+                    : k === 'apiKeys' && Array.isArray(v)
+                      ? // encryptedNative path apiKeys.key: js-controller decrypts the string column of every row
+                        v.map(row =>
+                            row && typeof row.key === 'string' ? { ...row, key: decrypt(secret, row.key) } : { ...row },
+                        )
+                      : v,
             ]),
         ),
         log: { info() {}, warn() {}, debug() {} },
         encrypt: value => encrypt(secret, value),
-        getForeignObjectAsync: async id => (id === 'system.config' ? { native: { secret } } : obj),
+        getForeignObjectAsync: async () => obj,
         extendForeignObjectAsync: async (id, part) => {
             writes.push(part);
             Object.assign(obj.native, part.native);
@@ -107,7 +114,7 @@ describe('secrets stored as plain text up to 1.6.0', () => {
     });
 });
 
-describe('PoiskKino keys (table column apiKeys[].key)', () => {
+describe('PoiskKino keys (encryptedNative path apiKeys.key)', () => {
     const KEY1 = 'ABCD1EF-2GH3IJK-4LMN5OP-6QRS7TU';
     const KEY2 = 'ZXY9WVU-8TSR7QP-6ONM5LK-4JIH3GF';
     const rows = (...keys) => keys.map((key, i) => ({ key, yearStart: 2000 + i, minVotes: 1000 }));
@@ -116,8 +123,9 @@ describe('PoiskKino keys (table column apiKeys[].key)', () => {
         ['modern', MODERN],
         ['legacy', LEGACY],
     ]) {
-        it(`${kind} system secret: plain keys are encrypted once like the admin table does it`, async () => {
+        it(`${kind} system secret: plain keys (up to 1.13.2) are encrypted once`, async () => {
             const adapter = adapterWith(secret, { apiKeys: rows(KEY1, KEY2) });
+            assert.notStrictEqual(adapter.config.apiKeys[0].key, KEY1); // what the damage looks like
             assert.strictEqual(await migrateSecrets(adapter), true);
             assert.deepStrictEqual(
                 adapter.config.apiKeys.map(r => r.key),
@@ -125,11 +133,12 @@ describe('PoiskKino keys (table column apiKeys[].key)', () => {
             );
             const stored = adapter.obj.native.apiKeys;
             assert.deepStrictEqual(
-                stored.map(r => xor(secret, r.key)),
+                stored.map(r => decrypt(secret, r.key)),
                 [KEY1, KEY2],
             );
+            assert.strictEqual(stored[0].key.startsWith(AES), kind === 'modern');
             assert.strictEqual(stored[0].yearStart, 2000); // the other columns stay
-            // next start: decrypted into the config, nothing written
+            // next start: decrypted by js-controller, nothing written
             const again = adapterWith(secret, adapter.obj.native);
             assert.strictEqual(await migrateSecrets(again), false);
             assert.deepStrictEqual(
@@ -140,17 +149,31 @@ describe('PoiskKino keys (table column apiKeys[].key)', () => {
         });
     }
 
-    it('keys the admin encrypted are decrypted; a mix encrypts only the plain one', async () => {
-        const adapter = adapterWith(MODERN, { apiKeys: [{ key: xor(MODERN, KEY1) }, { key: KEY2 }, { key: '' }, {}] });
+    it('modern secret: keys of the 1.13.3 table (XOR) are stored again with AES; a mix keeps the AES row', async () => {
+        const aes = encrypt(MODERN, KEY2);
+        const adapter = adapterWith(MODERN, {
+            apiKeys: [{ key: xor(MODERN, KEY1) }, { key: aes }, { key: KEY2 }, { key: '' }, {}],
+        });
+        assert.deepStrictEqual(adapter.config.apiKeys[0].key, KEY1); // legacy decryption reads the XOR value
         assert.strictEqual(await migrateSecrets(adapter), true);
         assert.deepStrictEqual(
             adapter.config.apiKeys.map(r => r.key),
-            [KEY1, KEY2, '', undefined],
+            [KEY1, KEY2, KEY2, '', undefined],
         );
+        const stored = adapter.obj.native.apiKeys.map(r => r.key);
+        assert.ok(stored[0].startsWith(AES) && stored[2].startsWith(AES));
+        assert.strictEqual(stored[1], aes);
+        assert.deepStrictEqual(stored.slice(3), ['', undefined]);
         assert.deepStrictEqual(
-            adapter.obj.native.apiKeys.map(r => r.key),
-            [xor(MODERN, KEY1), xor(MODERN, KEY2), '', undefined],
+            stored.slice(0, 3).map(k => decrypt(MODERN, k)),
+            [KEY1, KEY2, KEY2],
         );
+    });
+
+    it('legacy secret: keys of the 1.13.3 table are already what js-controller stores', async () => {
+        const adapter = adapterWith(LEGACY, { apiKeys: [{ key: xor(LEGACY, KEY1) }] });
+        assert.strictEqual(await migrateSecrets(adapter), false);
+        assert.strictEqual(adapter.config.apiKeys[0].key, KEY1);
     });
 
     it('no table or an empty table writes nothing', async () => {
@@ -158,12 +181,14 @@ describe('PoiskKino keys (table column apiKeys[].key)', () => {
         assert.strictEqual(await migrateSecrets(adapterWith(MODERN, {})), false);
     });
 
-    it('recognises plain keys and encrypted ones', () => {
+    it('decides per value', () => {
         for (const secret of [MODERN, LEGACY]) {
-            assert.strictEqual(tableValueIsPlain(KEY1, secret), true);
-            assert.strictEqual(tableValueIsPlain(xor(secret, KEY1), secret), false);
+            assert.strictEqual(tableValueAction(xor(secret, KEY1), KEY1, secret === MODERN), 'plain');
         }
-        assert.strictEqual(tableValueIsPlain('', MODERN), false);
-        assert.strictEqual(tableValueIsPlain(undefined, MODERN), false);
+        assert.strictEqual(tableValueAction(KEY1, xor(MODERN, KEY1), true), 'reencrypt');
+        assert.strictEqual(tableValueAction(KEY1, xor(LEGACY, KEY1), false), 'keep');
+        assert.strictEqual(tableValueAction(KEY1, encrypt(MODERN, KEY1), true), 'keep');
+        assert.strictEqual(tableValueAction('', '', true), 'keep');
+        assert.strictEqual(tableValueAction(undefined, undefined, true), 'keep');
     });
 });

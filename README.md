@@ -356,6 +356,9 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.13.4
+- (sadam6752-tech) Review fix for the repository PR: the PoiskKino API keys are encrypted by js-controller (`encryptedNative` path `apiKeys.key`) instead of the settings table (`encryptedAttributes`, deprecated). Keys stored by 1.13.3, or as plain text before, are encrypted anew once at the next start, and the adapter restarts once. Needs js-controller 7.2.4 and admin 8.1.0 or newer
+
 ### 1.13.3
 - (sadam6752-tech) Review fixes for the repository PR: the PoiskKino API keys (table in the tab PoiskKino) are stored encrypted with the system secret, as the admin does it for an encrypted table column; keys saved before are encrypted once at the next start, and the adapter restarts once. Needs admin 8.3.6 and js-controller 7.0.7 or newer (repository checker W5062)
 - (sadam6752-tech) The state `server.running` has the role `indicator.connected` instead of the deprecated `indicator.reachable`; existing objects are changed at start. The README lists `sync.totalMovies` and `sync.newMovies` once
@@ -371,9 +374,6 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 - (sadam6752-tech) The old database copy of versions up to 1.1.3 (`movies-poiskkino.backup.json`) is removed once the database is in the file storage; the agent command `help` is answered during the start too
 - (sadam6752-tech) The package carries no movie database any more (it was a 50 MB Russian PoiskKino database): a new installation starts with an empty database that the first sync fills; existing installations keep their database. The MovieSwipe app loads its catalog from the adapter only and shows how to fill an empty one
 - (sadam6752-tech) Page /backup.html: says where the access token comes from (the password chosen in the adapter settings, tab General), keeps it in the browser tab and explains a wrong token; the help of the setting says the same
-
-### 1.12.1
-- (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
