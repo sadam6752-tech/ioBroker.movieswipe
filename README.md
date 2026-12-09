@@ -131,8 +131,6 @@ Monitor synchronization progress through the following states:
 - `sync.foundMovies` - Number of movies found in current sync
 - `sync.newMovies` - Number of new movies added to database
 - `sync.totalMovies` - Total movies in database
-- `sync.totalMovies` - Total movies in database
-- `sync.newMovies` - New movies added
 
 ## AI agents
 
@@ -358,6 +356,10 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.13.3
+- (sadam6752-tech) Review fixes for the repository PR: the PoiskKino API keys (table in the tab PoiskKino) are stored encrypted with the system secret, as the admin does it for an encrypted table column; keys saved before are encrypted once at the next start, and the adapter restarts once. Needs admin 8.3.6 and js-controller 7.0.7 or newer (repository checker W5062)
+- (sadam6752-tech) The state `server.running` has the role `indicator.connected` instead of the deprecated `indicator.reachable`; existing objects are changed at start. The README lists `sync.totalMovies` and `sync.newMovies` once
+
 ### 1.13.2
 - (sadam6752-tech) Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens (repository checker E5509)
 
@@ -372,11 +374,6 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 
 ### 1.12.1
 - (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again
-
-### 1.12.0
-- (sadam6752-tech) New setting "Use watched and liked titles for suggestions" (off by default): agent commands `watchStats` (what was watched and liked in a year: genres, directors, countries, decades, hours) and `tonight` (titles for this evening that fit the taste, not alike each other, with the reasons); `tasteProfile` tells directors and countries, recent titles count more
-- (sadam6752-tech) App: switch "Use my likes for suggestions by taste" sends the likes also without a name and the favorites from before once (they count for the taste, never for matches)
-- (sadam6752-tech) App: page "My year in film" (link in Favorites) with the statistic of a year or of all time: watched, liked, hours, genres, directors, countries, decades, actors and the titles
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

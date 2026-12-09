@@ -2,7 +2,7 @@
 
 const assert = require('node:assert');
 const crypto = require('node:crypto');
-const { migrateSecrets, needsMigration, AES } = require('../lib/secrets');
+const { migrateSecrets, needsMigration, AES, tableValueIsPlain } = require('../lib/secrets');
 
 /*
  * encrypt/decrypt as js-controller 7.2.3 does them (@iobroker/js-controller-common-db, lib/common/tools.js):
@@ -46,7 +46,7 @@ function adapterWith(secret, native) {
         ),
         log: { info() {}, warn() {}, debug() {} },
         encrypt: value => encrypt(secret, value),
-        getForeignObjectAsync: async () => obj,
+        getForeignObjectAsync: async id => (id === 'system.config' ? { native: { secret } } : obj),
         extendForeignObjectAsync: async (id, part) => {
             writes.push(part);
             Object.assign(obj.native, part.native);
@@ -104,5 +104,66 @@ describe('secrets stored as plain text up to 1.6.0', () => {
             throw new Error('no db');
         };
         assert.strictEqual(await migrateSecrets(adapter), false);
+    });
+});
+
+describe('PoiskKino keys (table column apiKeys[].key)', () => {
+    const KEY1 = 'ABCD1EF-2GH3IJK-4LMN5OP-6QRS7TU';
+    const KEY2 = 'ZXY9WVU-8TSR7QP-6ONM5LK-4JIH3GF';
+    const rows = (...keys) => keys.map((key, i) => ({ key, yearStart: 2000 + i, minVotes: 1000 }));
+
+    for (const [kind, secret] of [
+        ['modern', MODERN],
+        ['legacy', LEGACY],
+    ]) {
+        it(`${kind} system secret: plain keys are encrypted once like the admin table does it`, async () => {
+            const adapter = adapterWith(secret, { apiKeys: rows(KEY1, KEY2) });
+            assert.strictEqual(await migrateSecrets(adapter), true);
+            assert.deepStrictEqual(
+                adapter.config.apiKeys.map(r => r.key),
+                [KEY1, KEY2],
+            );
+            const stored = adapter.obj.native.apiKeys;
+            assert.deepStrictEqual(
+                stored.map(r => xor(secret, r.key)),
+                [KEY1, KEY2],
+            );
+            assert.strictEqual(stored[0].yearStart, 2000); // the other columns stay
+            // next start: decrypted into the config, nothing written
+            const again = adapterWith(secret, adapter.obj.native);
+            assert.strictEqual(await migrateSecrets(again), false);
+            assert.deepStrictEqual(
+                again.config.apiKeys.map(r => r.key),
+                [KEY1, KEY2],
+            );
+            assert.strictEqual(again.writes.length, 0);
+        });
+    }
+
+    it('keys the admin encrypted are decrypted; a mix encrypts only the plain one', async () => {
+        const adapter = adapterWith(MODERN, { apiKeys: [{ key: xor(MODERN, KEY1) }, { key: KEY2 }, { key: '' }, {}] });
+        assert.strictEqual(await migrateSecrets(adapter), true);
+        assert.deepStrictEqual(
+            adapter.config.apiKeys.map(r => r.key),
+            [KEY1, KEY2, '', undefined],
+        );
+        assert.deepStrictEqual(
+            adapter.obj.native.apiKeys.map(r => r.key),
+            [xor(MODERN, KEY1), xor(MODERN, KEY2), '', undefined],
+        );
+    });
+
+    it('no table or an empty table writes nothing', async () => {
+        assert.strictEqual(await migrateSecrets(adapterWith(MODERN, { apiKeys: [] })), false);
+        assert.strictEqual(await migrateSecrets(adapterWith(MODERN, {})), false);
+    });
+
+    it('recognises plain keys and encrypted ones', () => {
+        for (const secret of [MODERN, LEGACY]) {
+            assert.strictEqual(tableValueIsPlain(KEY1, secret), true);
+            assert.strictEqual(tableValueIsPlain(xor(secret, KEY1), secret), false);
+        }
+        assert.strictEqual(tableValueIsPlain('', MODERN), false);
+        assert.strictEqual(tableValueIsPlain(undefined, MODERN), false);
     });
 });

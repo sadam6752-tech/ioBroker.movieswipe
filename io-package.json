@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.13.2",
+        "version": "1.13.3",
         "news": {
+            "1.13.3": {
+                "en": "PoiskKino API keys are stored encrypted; keys saved before are encrypted once at the next start (the adapter restarts once). Needs admin 8.3.6 or newer. The state server.running has the role indicator.connected",
+                "de": "PoiskKino-API-Schlüssel werden verschlüsselt gespeichert; bereits gespeicherte Schlüssel werden beim nächsten Start einmalig verschlüsselt (der Adapter startet einmal neu). Benötigt Admin 8.3.6 oder neuer. Der Datenpunkt server.running hat die Rolle indicator.connected",
+                "ru": "API-ключи PoiskKino хранятся в зашифрованном виде; сохранённые ранее ключи шифруются один раз при следующем запуске (адаптер один раз перезапускается). Нужен admin 8.3.6 или новее. Состояние server.running имеет роль indicator.connected",
+                "pt": "As chaves API do PoiskKino são guardadas encriptadas; as chaves guardadas antes são encriptadas uma vez no próximo arranque (o adaptador reinicia uma vez). Requer admin 8.3.6 ou mais recente. O estado server.running tem a função indicator.connected",
+                "nl": "PoiskKino-API-sleutels worden versleuteld opgeslagen; eerder opgeslagen sleutels worden bij de volgende start eenmalig versleuteld (de adapter start eenmaal opnieuw). Vereist admin 8.3.6 of nieuwer. De status server.running heeft de rol indicator.connected",
+                "fr": "Les clés API PoiskKino sont stockées chiffrées ; les clés enregistrées auparavant sont chiffrées une fois au prochain démarrage (l'adaptateur redémarre une fois). Nécessite admin 8.3.6 ou plus récent. L'état server.running a le rôle indicator.connected",
+                "it": "Le chiavi API di PoiskKino sono salvate cifrate; le chiavi salvate prima vengono cifrate una volta al prossimo avvio (l'adattatore si riavvia una volta). Richiede admin 8.3.6 o successivo. Lo stato server.running ha il ruolo indicator.connected",
+                "es": "Las claves API de PoiskKino se guardan cifradas; las claves guardadas antes se cifran una vez en el siguiente inicio (el adaptador se reinicia una vez). Requiere admin 8.3.6 o posterior. El estado server.running tiene el rol indicator.connected",
+                "pl": "Klucze API PoiskKino są przechowywane w postaci zaszyfrowanej; wcześniej zapisane klucze są szyfrowane jednorazowo przy następnym uruchomieniu (adapter uruchamia się ponownie jeden raz). Wymaga admin 8.3.6 lub nowszego. Stan server.running ma rolę indicator.connected",
+                "uk": "API-ключі PoiskKino зберігаються в зашифрованому вигляді; збережені раніше ключі шифруються один раз під час наступного запуску (адаптер один раз перезапускається). Потрібен admin 8.3.6 або новіший. Стан server.running має роль indicator.connected",
+                "zh-cn": "PoiskKino API 密钥以加密方式存储；之前保存的密钥会在下次启动时加密一次（适配器会重启一次）。需要 admin 8.3.6 或更高版本。状态 server.running 的角色为 indicator.connected"
+            },
             "1.13.2": {
                 "en": "Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens",
                 "de": "Einstellungen, Reiter Backup (SFTP): Das Feld für den Server-Fingerabdruck ist auf mittleren und großen Bildschirmen gleich breit",
@@ -80,19 +93,6 @@
                 "pl": "Cotygodniowe zestawienie w sekcjach Filmy, Seriale, Kreskówki i Anime, z ustawieniami sekcji, gatunków, dni i liczby tytułów w sekcji; Telegram dostaje każdy tytuł jako plakat z przyciskiem „Otwórz w Lampa”; komunikator i youtube-remote wybiera się z zainstalowanych instancji; polecenie agenta similar działa dla tytułów drugiej bazy; newTitles przyjmuje types i genres",
                 "uk": "Щотижнева добірка за розділами «Фільми», «Серіали», «Мультфільми» та «Аніме» з налаштуваннями розділів, жанрів, днів і кількості фільмів у розділі; у Telegram кожен фільм приходить постером з кнопкою «Відкрити в Lampa»; месенджер і youtube-remote вибираються зі встановлених інстанцій; команда агента similar працює для фільмів другої бази; newTitles приймає types і genres",
                 "zh-cn": "每周摘要分为电影、剧集、动画和日本动画几个分区，可设置分区、类型、天数和每个分区的片子数；Telegram 中每部片子以海报形式发送，并带有“在 Lampa 中打开”按钮；消息服务和 youtube-remote 可从已安装的实例中选择；代理命令 similar 支持第二个数据库的片子；newTitles 支持 types 和 genres"
-            },
-            "1.11.0": {
-                "en": "Lampa player: states show what each Lampa device plays, a movie played to 90 % is marked watched; Household: swipes with a name, a title two people liked is a match (app, states, messenger); trailers on the phone, in Lampa or on a TV through ioBroker.youtube-remote; where to watch (streaming, rent, buy); weekly digest of new titles; agent commands nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino no longer goes past the daily limit of a key",
-                "de": "Lampa-Player: Datenpunkte zeigen, was jedes Lampa-Gerät abspielt, ein zu 90 % gesehener Film wird als gesehen markiert; Haushalt: Swipes mit Namen, ein Titel, der zwei Personen gefällt, ist ein Treffer (App, Datenpunkte, Messenger); Trailer auf dem Handy, in Lampa oder auf dem Fernseher über ioBroker.youtube-remote; wo ansehen (Streaming, Leihen, Kaufen); wöchentliche Übersicht neuer Titel; Agentenbefehle nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino überschreitet das Tageslimit eines Schlüssels nicht mehr",
-                "ru": "Плеер Lampa: состояния показывают, что играет каждое устройство Lampa, фильм, досмотренный до 90 %, отмечается просмотренным; Семья: свайпы с именем, фильм, который понравился двоим, — совпадение (приложение, состояния, мессенджер); трейлеры на телефоне, в Lampa или на ТВ через ioBroker.youtube-remote; где посмотреть (подписка, аренда, покупка); еженедельная подборка новинок; команды агента nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; ПоискКино больше не превышает дневной лимит ключа",
-                "pt": "Leitor Lampa: estados mostram o que cada dispositivo Lampa reproduz, um filme visto até 90 % é marcado como visto; Casa: swipes com um nome, um título de que duas pessoas gostam é uma correspondência (app, estados, mensageiro); trailers no telemóvel, no Lampa ou numa TV através do ioBroker.youtube-remote; onde assistir (streaming, aluguer, compra); resumo semanal de novos títulos; comandos de agente nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; o PoiskKino já não ultrapassa o limite diário de uma chave",
-                "nl": "Lampa-speler: statussen tonen wat elk Lampa-apparaat afspeelt, een film die tot 90 % is bekeken wordt als gezien gemarkeerd; Huishouden: swipes met een naam, een titel die twee mensen leuk vinden is een match (app, statussen, messenger); trailers op de telefoon, in Lampa of op een tv via ioBroker.youtube-remote; waar te kijken (streaming, huren, kopen); wekelijks overzicht van nieuwe titels; agentcommando’s nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino gaat niet meer over de daglimiet van een sleutel",
-                "fr": "Lecteur Lampa : des états montrent ce que joue chaque appareil Lampa, un film regardé à 90 % est marqué vu ; Foyer : swipes avec un nom, un titre aimé par deux personnes est une correspondance (app, états, messagerie) ; bandes-annonces sur le téléphone, dans Lampa ou sur une TV via ioBroker.youtube-remote ; où regarder (streaming, location, achat) ; résumé hebdomadaire des nouveaux titres ; commandes d’agent nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles ; PoiskKino ne dépasse plus la limite quotidienne d’une clé",
-                "it": "Lettore Lampa: gli stati mostrano cosa riproduce ogni dispositivo Lampa, un film visto al 90 % viene segnato come visto; Casa: swipe con un nome, un titolo che piace a due persone è una corrispondenza (app, stati, messenger); trailer sul telefono, in Lampa o su una TV tramite ioBroker.youtube-remote; dove guardarlo (streaming, noleggio, acquisto); riepilogo settimanale dei nuovi titoli; comandi agente nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino non supera più il limite giornaliero di una chiave",
-                "es": "Reproductor Lampa: los estados muestran qué reproduce cada dispositivo Lampa, una película vista al 90 % se marca como vista; Hogar: swipes con un nombre, un título que gusta a dos personas es una coincidencia (app, estados, mensajería); tráileres en el móvil, en Lampa o en una TV mediante ioBroker.youtube-remote; dónde ver (streaming, alquiler, compra); resumen semanal de títulos nuevos; comandos de agente nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino ya no supera el límite diario de una clave",
-                "pl": "Odtwarzacz Lampa: stany pokazują, co odtwarza każde urządzenie Lampa, film obejrzany w 90 % jest oznaczany jako obejrzany; Dom: swipe z imieniem, tytuł, który podoba się dwóm osobom, to dopasowanie (aplikacja, stany, komunikator); zwiastuny na telefonie, w Lampa lub na telewizorze przez ioBroker.youtube-remote; gdzie obejrzeć (streaming, wypożyczenie, zakup); cotygodniowe zestawienie nowych tytułów; polecenia agenta nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; PoiskKino nie przekracza już dziennego limitu klucza",
-                "uk": "Плеєр Lampa: стани показують, що грає кожен пристрій Lampa, фільм, переглянутий до 90 %, позначається переглянутим; Сім’я: свайпи з ім’ям, фільм, що сподобався двом, — збіг (застосунок, стани, месенджер); трейлери на телефоні, в Lampa або на ТБ через ioBroker.youtube-remote; де подивитися (підписка, оренда, купівля); щотижнева добірка новинок; команди агента nowPlaying, similar, tasteProfile, matches, trailer, whereToWatch, newTitles; ПоискКино більше не перевищує денний ліміт ключа",
-                "zh-cn": "Lampa 播放器：状态显示每台 Lampa 设备正在播放的内容，看到 90 % 的电影会被标记为已看；家庭：带名字的滑动，两个人都喜欢的片子即为匹配（应用、状态、消息）；预告片可在手机、Lampa 或通过 ioBroker.youtube-remote 在电视上播放；观看渠道（订阅、租借、购买）；每周新片摘要；代理命令 nowPlaying、similar、tasteProfile、matches、trailer、whereToWatch、newTitles；PoiskKino 不再超出密钥的每日限额"
             }
         },
         "titleLang": {
@@ -174,12 +174,12 @@
         },
         "dependencies": [
             {
-                "js-controller": ">=6.0.11"
+                "js-controller": ">=7.0.7"
             }
         ],
         "globalDependencies": [
             {
-                "admin": ">=7.6.20"
+                "admin": ">=8.3.6"
             }
         ],
         "tier": 3,
@@ -809,7 +809,7 @@
             "_id": "server.running",
             "type": "state",
             "common": {
-                "role": "indicator.reachable",
+                "role": "indicator.connected",
                 "name": {
                     "en": "Server running",
                     "de": "Server läuft",

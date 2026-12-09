@@ -338,15 +338,18 @@ class MovieSwipe extends utils.Adapter {
         this.subscribeStates('sync.stop');
         this.subscribeStates('lampa.syncReset');
 
-        // up to 1.9.0 sync.reloadApp was a writable button that nothing handled; it is a read-only indicator now
+        // up to 1.9.0 sync.reloadApp was a writable button that nothing handled; it is a read-only indicator now;
+        // up to 1.13.2 server.running had the deprecated role indicator.reachable
         // (an update keeps the old object of an existing instance, so it is brought in line here)
-        try {
-            const reloadApp = ioPackage.instanceObjects.find(o => o._id === 'sync.reloadApp');
-            if (reloadApp) {
-                await this.extendObjectAsync('sync.reloadApp', { common: reloadApp.common });
+        for (const id of ['sync.reloadApp', 'server.running']) {
+            try {
+                const obj = ioPackage.instanceObjects.find(o => o._id === id);
+                if (obj) {
+                    await this.extendObjectAsync(id, { common: obj.common });
+                }
+            } catch (error) {
+                this.log.debug(`${id} not updated: ${error.message}`);
             }
-        } catch (error) {
-            this.log.debug(`sync.reloadApp not updated: ${error.message}`);
         }
 
         // Automatic sync when it is switched on

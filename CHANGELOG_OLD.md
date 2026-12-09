@@ -1,5 +1,10 @@
 # Older Changelog
 
+### 1.12.0
+- (sadam6752-tech) New setting "Use watched and liked titles for suggestions" (off by default): agent commands `watchStats` (what was watched and liked in a year: genres, directors, countries, decades, hours) and `tonight` (titles for this evening that fit the taste, not alike each other, with the reasons); `tasteProfile` tells directors and countries, recent titles count more
+- (sadam6752-tech) App: switch "Use my likes for suggestions by taste" sends the likes also without a name and the favorites from before once (they count for the taste, never for matches)
+- (sadam6752-tech) App: page "My year in film" (link in Favorites) with the statistic of a year or of all time: watched, liked, hours, genres, directors, countries, decades, actors and the titles
+
 ### 1.11.1
 - (sadam6752-tech) Agents: `similar` for a title of the second database (for example a PoiskKino id while TMDB is the chosen source) answered "No title with id"; the second database now answers it
 - (sadam6752-tech) Telegram: matches and digest titles come with a button "📺 Open in Lampa" that opens the card on a Lampa device
