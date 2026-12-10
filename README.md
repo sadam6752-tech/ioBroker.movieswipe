@@ -176,9 +176,9 @@ seconds.
 In the settings (tab **General**, *Data source*) the movie database comes from one of two sources; each keeps its own database file and has a settings tab of its own:
 
 - **PoiskKino** (default): Kinopoisk data in Russian; API keys and their daily limit of 200 requests as described below.
-- **TMDB**: titles and descriptions in the chosen language (or the language of ioBroker), director, cast and countries; a free API key (v3) of your account at themoviedb.org, non-commercial use. The first sync loads the database, later runs go on where the last one stopped; once everything is loaded, a run refreshes the last two years once a day.
+- **TMDB**: titles and descriptions in the chosen language (or the language of ioBroker), director, cast and countries; a free API key (v3) of your account at themoviedb.org, non-commercial use. The first sync loads the database, later runs go on where the last one stopped; once everything is loaded, a run refreshes the last two years once a day and checks all years again once a week (titles of older years that reach the minimum of votes or rating later are found too). Further languages load the titles of the main database in their language, each with the request budget of a run.
 
-The TMDB sync can not exceed the limits of TMDB: it sends one request at a time, at most 4 per second (TMDB allows about 40), waits for `Retry-After` when TMDB answers 429 and ends the run after three of them, and stops at the budgets of the tab **Synchronization** (requests per run 50-5000, per day 100-20000, counted over all runs of the day). Values outside these ranges are clamped.
+The TMDB sync can not exceed the limits of TMDB: it sends one request at a time, at most 4 per second (TMDB allows about 40), waits for `Retry-After` when TMDB answers 429 and ends the run after three of them, and stops at the budgets of the tab **Synchronization** (requests per run 50-5000 for each language, per day 100-20000, counted over all runs of the day). Values outside these ranges are clamped.
 
 Each language has a TMDB database of its own (`movies-tmdb-de-DE.json`, `movies-tmdb-ru-RU.json` …). A changed language loads a new database in that language; the database of the old language stays and is used again, without a new sync, when its language is chosen again. With **Delete the database when the language changes** the databases of the other languages are removed at the next start. The daily request budget counts the requests of all languages together.
 
@@ -356,6 +356,11 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.14.0
+- (sadam6752-tech) TMDB: once a week a run checks all years again, not only the last two: titles an earlier pass missed (for example after a change of the minimum rating or of the main language) and titles of older years that reach the minimum of votes or rating later are found. A refresh that the request budget stops goes on in the next run
+- (sadam6752-tech) TMDB: each further language gets the request budget of a run of its own (the daily budget still holds for all together), so it catches up with the main language sooner
+- (sadam6752-tech) A TMDB run stopped by its request budget logs this and names what is left (the year of the main language, the titles a further language misses); before, the log could say "completed successfully" because the end of the script came before the last output was read
+
 ### 1.13.4
 - (sadam6752-tech) Review fix for the repository PR: the PoiskKino API keys are encrypted by js-controller (`encryptedNative` path `apiKeys.key`) instead of the settings table (`encryptedAttributes`, deprecated). Keys stored by 1.13.3, or as plain text before, are encrypted anew once at the next start, and the adapter restarts once. Needs js-controller 7.2.4 and admin 8.1.0 or newer
 
@@ -368,12 +373,6 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 
 ### 1.13.1
 - (sadam6752-tech) Review fix: an error while planning the next automatic backup to the external server is logged as a warning; before, it could end as an unhandled rejection
-
-### 1.13.0
-- (sadam6752-tech) Backup on an external server over SFTP (tab Backup (SFTP)): the databases, the agent history, the household, the Lampa sync and the digest are saved on a NAS or another server, daily, weekly or by hand, and restored from there after a new installation
-- (sadam6752-tech) The old database copy of versions up to 1.1.3 (`movies-poiskkino.backup.json`) is removed once the database is in the file storage; the agent command `help` is answered during the start too
-- (sadam6752-tech) The package carries no movie database any more (it was a 50 MB Russian PoiskKino database): a new installation starts with an empty database that the first sync fills; existing installations keep their database. The MovieSwipe app loads its catalog from the adapter only and shows how to fill an empty one
-- (sadam6752-tech) Page /backup.html: says where the access token comes from (the password chosen in the adapter settings, tab General), keeps it in the browser tab and explains a wrong token; the help of the setting says the same
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

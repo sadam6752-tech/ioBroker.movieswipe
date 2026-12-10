@@ -105,7 +105,7 @@
   "Load series too": "Carica anche le serie",
   "tmdb_info": "Chiave API gratuita su themoviedb.org (uso non commerciale). La sincronizzazione invia al massimo 4 richieste al secondo, una alla volta, e si ferma ai limiti della scheda Sincronizzazione; l’esecuzione successiva continua.",
   "TMDB requests per run": "Richieste TMDB per esecuzione",
-  "help_tmdbRequestsPerRun": "Da 50 a 5000; a 4 richieste al secondo, 2000 richiedono circa 9 minuti",
+  "help_tmdbRequestsPerRun": "Per ogni lingua, da 50 a 5000; a 4 richieste al secondo, 2000 richiedono circa 9 minuti",
   "TMDB requests per day": "Richieste TMDB al giorno",
   "help_tmdbDailyLimit": "Da 100 a 20000, contate su tutte le esecuzioni del giorno",
   "PoiskKino (Kinopoisk, Russian)": "PoiskKino (Kinopoisk, russo)",

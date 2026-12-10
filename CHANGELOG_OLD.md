@@ -1,5 +1,11 @@
 # Older Changelog
 
+### 1.13.0
+- (sadam6752-tech) Backup on an external server over SFTP (tab Backup (SFTP)): the databases, the agent history, the household, the Lampa sync and the digest are saved on a NAS or another server, daily, weekly or by hand, and restored from there after a new installation
+- (sadam6752-tech) The old database copy of versions up to 1.1.3 (`movies-poiskkino.backup.json`) is removed once the database is in the file storage; the agent command `help` is answered during the start too
+- (sadam6752-tech) The package carries no movie database any more (it was a 50 MB Russian PoiskKino database): a new installation starts with an empty database that the first sync fills; existing installations keep their database. The MovieSwipe app loads its catalog from the adapter only and shows how to fill an empty one
+- (sadam6752-tech) Page /backup.html: says where the access token comes from (the password chosen in the adapter settings, tab General), keeps it in the browser tab and explains a wrong token; the help of the setting says the same
+
 ### 1.12.1
 - (sadam6752-tech) Review fixes before the repository PR: `lampa.player.<device>.season` and `.episode` are text states as stateroles.md asks (empty for a movie), existing objects are changed at start; the Telegram button reacts only to messages the telegram adapter confirmed (ack); the trailer request to youtube-remote waits with the timeout of sendTo; the README links CHANGELOG_OLD.md again
 

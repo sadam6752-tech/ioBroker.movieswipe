@@ -105,7 +105,7 @@
   "Load series too": "同时加载剧集",
   "tmdb_info": "在 themoviedb.org 免费获取 API 密钥（非商业用途）。同步每秒最多发送 4 个请求，逐个发送，并在“同步”选项卡的限额处停止；下次运行继续。",
   "TMDB requests per run": "每次运行的 TMDB 请求数",
-  "help_tmdbRequestsPerRun": "50 至 5000；每秒 4 个请求时，2000 个约需 9 分钟",
+  "help_tmdbRequestsPerRun": "每种语言 50 至 5000；每秒 4 个请求时，2000 个约需 9 分钟",
   "TMDB requests per day": "每天的 TMDB 请求数",
   "help_tmdbDailyLimit": "100 至 20000，按当天所有运行合计",
   "PoiskKino (Kinopoisk, Russian)": "PoiskKino（Kinopoisk，俄语）",

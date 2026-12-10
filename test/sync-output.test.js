@@ -80,6 +80,23 @@ describe('sync script output', () => {
         assert.strictEqual(states['sync.requestsRemaining'], 0);
     });
 
+    it('the note of a TMDB run stopped by its budget is set before any await (the script may end right after)', () => {
+        const adapter = {
+            log: { debug() {}, info() {}, warn() {}, error() {} },
+            setStateAsync: () => new Promise(() => {}), // never answers: only the synchronous part runs
+            updateMovieCount: async () => {},
+        };
+        const manager = new SyncManager(adapter, { dataDir: '.' });
+        manager.limitNote = '';
+        void manager.parseOutput(
+            'Requests today [key tmdb]: 2000/20000\n⚠️  Request budget of this run used up: the next run goes on (de-DE at 2011, ru-RU misses 842)\n✓ Sync completed',
+        );
+        assert.strictEqual(
+            manager.limitNote,
+            'request budget of this run used up, the next run goes on (de-DE at 2011, ru-RU misses 842)',
+        );
+    });
+
     it('the script prints English and gets its key from stdin, not from the environment of the adapter', () => {
         const script = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'poiskkino-sync.cjs'), 'utf8');
         const printed = script.split('\n').filter(l => /console\.(log|error)|new Error/.test(l));

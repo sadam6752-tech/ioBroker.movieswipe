@@ -105,7 +105,7 @@
   "Load series too": "Ook series laden",
   "tmdb_info": "Gratis API-sleutel bij themoviedb.org (niet-commercieel gebruik). De synchronisatie stuurt hoogstens 4 verzoeken per seconde, één tegelijk, en stopt bij de limieten van het tabblad Synchronisatie; de volgende run gaat verder.",
   "TMDB requests per run": "TMDB-verzoeken per run",
-  "help_tmdbRequestsPerRun": "50 tot 5000; bij 4 verzoeken per seconde duren 2000 ongeveer 9 minuten",
+  "help_tmdbRequestsPerRun": "Per taal 50 tot 5000; bij 4 verzoeken per seconde duren 2000 ongeveer 9 minuten",
   "TMDB requests per day": "TMDB-verzoeken per dag",
   "help_tmdbDailyLimit": "100 tot 20000, geteld over alle runs van de dag",
   "PoiskKino (Kinopoisk, Russian)": "PoiskKino (Kinopoisk, Russisch)",

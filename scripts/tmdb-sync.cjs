@@ -11,7 +11,9 @@
  *
  * Every run goes on where the last one stopped: first the lists of popular titles year by year (discover), then
  * the details of each new title (title, description, director, cast, countries). When everything is loaded, a run
- * only refreshes the last two years, once a day.
+ * refreshes the last two years once a day, and once a week all years: titles of older years that reach the minimum
+ * of votes or rating later, and gaps of an earlier pass, are found too. A refresh that the budget stops goes on in
+ * the next run.
  */
 
 const fs = require('node:fs');
@@ -34,6 +36,8 @@ const MAX_429 = 3;
 const SAVE_EVERY = 50;
 /** the requests of today, for every language together */
 const BUDGET_FILE = '.tmdb-budget.json';
+/** all years are checked again every this many days */
+const FULL_PASS_DAYS = 7;
 
 /** TMDB language codes of the app languages */
 const LANGUAGES = {
@@ -103,6 +107,19 @@ function clamp(value, range) {
 function today(date = new Date()) {
     const p = n => String(n).padStart(2, '0');
     return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+/**
+ * Days from one day to another
+ *
+ * @param {string | undefined} from YYYY-MM-DD (none: very long ago)
+ * @param {string} to YYYY-MM-DD
+ * @returns {number} whole days
+ */
+function daysBetween(from, to) {
+    const t = Date.parse(`${to}T00:00:00Z`);
+    const f = Date.parse(`${from}T00:00:00Z`);
+    return Number.isFinite(f) && Number.isFinite(t) ? Math.round((t - f) / 86400000) : Infinity;
 }
 
 /**
@@ -230,6 +247,8 @@ function freshProgress(settings) {
         complete: false,
         refreshDay: '',
         refreshFrom: 0,
+        refreshing: false,
+        fullPassDay: '',
         requestsToday: 0,
         day: today(),
     };
@@ -284,8 +303,13 @@ async function run({ settings, progress, db, client, save, log }) {
                 // the pass is over
                 if (!progress.complete) {
                     progress.complete = true;
+                    progress.fullPassDay = today();
                     log('✓ All titles of the year range are loaded');
+                } else if (progress.refreshing && progress.refreshFrom <= settings.yearStart) {
+                    progress.fullPassDay = today();
+                    log(`✓ All years checked again (${added} new titles)`);
                 }
+                progress.refreshing = false;
                 progress.refreshDay = today();
                 break;
             }
@@ -393,9 +417,9 @@ async function runExtra({ language, main, db, client, save, log }) {
 }
 
 /**
- * A whole run: the main language, then the further languages. The budget of the run is shared: while a further
- * language misses titles, each language gets its part (what one does not use goes to the next); the daily budget
- * and the gap between two requests hold for all of them together.
+ * A whole run: the main language, then the further languages. The budget of the run holds for each language on
+ * its own, so a further language catches up with the main one at the same pace; the daily budget and the gap
+ * between two requests hold for all of them together.
  *
  * @param {object} ctx context
  * @param {string} ctx.dir data directory
@@ -431,31 +455,27 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
         return db.movies.some(m => !have.has(m.id));
     };
 
-    let left = settings.runLimit;
     let added = 0;
     let runUsed = 0;
     let mainStopped = 'done';
-    const mainDone = progress.complete && progress.refreshDay === today() && !progress.queue.length;
+    let rateLimited = false;
+    const mainDone =
+        progress.complete && !progress.refreshing && progress.refreshDay === today() && !progress.queue.length;
     if (mainDone) {
         log('✓ Everything is loaded and refreshed today');
     } else {
-        const share = extras.some(behind) ? Math.ceil(left / (1 + extras.length)) : left;
-        const c = client(share);
+        const c = client(settings.runLimit);
         const result = await run({ settings, progress, db, client: c, save: saver(dir, settings.language), log });
         added = result.added;
         mainStopped = result.stopped;
         runUsed += c.used();
-        left -= c.used();
-        if (result.stopped === 'rate') {
-            left = 0;
-        }
+        rateLimited = result.stopped === 'rate';
     }
 
     const summary = [];
-    for (const [i, e] of extras.entries()) {
-        const share = Math.floor(left / (extras.length - i));
-        if (share > 0 && behind(e) && progress.requestsToday < settings.dayLimit) {
-            const c = client(share);
+    for (const e of extras) {
+        if (!rateLimited && behind(e) && progress.requestsToday < settings.dayLimit) {
+            const c = client(settings.runLimit);
             const save = d => {
                 fs.mkdirSync(dir, { recursive: true });
                 writeJson(path.join(dir, tmdbFiles(e.language).db), d);
@@ -463,10 +483,7 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
             };
             const result = await runExtra({ language: e.language, main: db, db: e.db, client: c, save, log });
             runUsed += c.used();
-            left -= c.used();
-            if (result.stopped === 'rate') {
-                left = 0;
-            }
+            rateLimited = result.stopped === 'rate';
         }
         const have = new Set(e.db.movies.map(m => m.id));
         summary.push({
@@ -480,8 +497,10 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
         log(
             `⚠️  Daily request limit reached (${progress.requestsToday}/${settings.dayLimit}): the sync goes on tomorrow`,
         );
-    } else if (mainStopped === 'budget' || summary.some(s => s.missing > 0)) {
-        log('⚠️  Request budget of this run used up: the next run goes on');
+    } else if (mainStopped !== 'done' || summary.some(s => s.missing > 0)) {
+        const open = summary.filter(s => s.missing > 0).map(s => `${s.language} misses ${s.missing}`);
+        const main = mainStopped !== 'done' ? [`${settings.language} at ${progress.year}`] : [];
+        log(`⚠️  Request budget of this run used up: the next run goes on (${[...main, ...open].join(', ')})`);
     }
     log('✓ Sync completed');
     log(`  New movies: ${added}`);
@@ -582,12 +601,18 @@ function load(dir, settings, log) {
         progress.day = today();
         progress.requestsToday = 0;
     }
-    if (progress.complete && progress.refreshDay !== today() && !progress.queue.length) {
-        // everything is loaded: refresh the last two years once a day
+    if (progress.complete && !progress.refreshing && progress.refreshDay !== today() && !progress.queue.length) {
+        // everything is loaded: refresh the last two years once a day, all years once a week
+        const full = daysBetween(progress.fullPassDay, today()) >= FULL_PASS_DAYS;
         progress.kindIndex = 0;
         progress.year = settings.yearEnd;
         progress.page = 1;
-        progress.refreshFrom = Math.max(settings.yearStart, settings.yearEnd - 1);
+        progress.refreshFrom = full ? settings.yearStart : Math.max(settings.yearStart, settings.yearEnd - 1);
+        // a refresh that the budget stops goes on in the next run, also on another day
+        progress.refreshing = true;
+        if (full) {
+            log(`Checking all years again (${settings.yearStart}-${settings.yearEnd}), once a week`);
+        }
     }
     return { progress, db };
 }
@@ -728,6 +753,8 @@ module.exports = {
     removeOtherLanguages,
     clamp,
     freshProgress,
+    daysBetween,
+    FULL_PASS_DAYS,
     LANGUAGES,
     MIN_INTERVAL_MS,
     RUN_LIMITS,

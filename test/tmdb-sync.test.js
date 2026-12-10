@@ -18,6 +18,7 @@ const {
     MIN_INTERVAL_MS,
     RUN_LIMITS,
     DAY_LIMITS,
+    daysBetween,
 } = require('../scripts/tmdb-sync.cjs');
 
 /** A fake TMDB: `pages` discover pages per year and kind, 20 titles each, details for every id */
@@ -325,7 +326,7 @@ describe('TMDB sync', () => {
         assert.strictEqual(tmdbLanguage('de-AT'), 'de-DE');
         assert.strictEqual(tmdbLanguage('xx'), 'en-US');
     });
-    it('loads the titles of the main database in further languages and shares the budget of the run', async () => {
+    it('loads the titles of the main database in further languages, each with the budget of a run', async () => {
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tmdb-'));
         const base = fakeTmdb({ pages: 1 });
         // the answer in the asked language
@@ -357,14 +358,13 @@ describe('TMDB sync', () => {
         const go = () =>
             runAll({ dir, settings, apiKey: 'k', fetch, sleep: c.sleep, now: c.now, log: l => lines.push(l) });
 
-        // first run: the main language needs 2 lists + 40 titles, the rest of the 50 goes to Russian
+        // one run: the main language needs 2 lists + 40 titles, Russian its own 40 of another 50
         const first = await go();
         assert.strictEqual(first.total, 40);
-        assert.deepStrictEqual(first.extras, [{ language: 'ru-RU', total: 8, missing: 32 }]);
-        assert.strictEqual(base.calls.length, 50);
-        // second run: German is complete for today, Russian catches up
-        const second = await go();
-        assert.deepStrictEqual(second.extras, [{ language: 'ru-RU', total: 40, missing: 0 }]);
+        assert.deepStrictEqual(first.extras, [{ language: 'ru-RU', total: 40, missing: 0 }]);
+        assert.strictEqual(base.calls.length, 82);
+        // second run: German is complete for today, Russian too
+        await go();
         assert.strictEqual(base.calls.length, 82);
         const ru = JSON.parse(fs.readFileSync(path.join(dir, 'movies-tmdb-ru-RU.json'), 'utf8'));
         assert.strictEqual(ru.language, 'ru-RU');
@@ -375,10 +375,95 @@ describe('TMDB sync', () => {
         // the requests of today count both languages, the progress names the language
         assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dir, '.tmdb-budget.json'), 'utf8')).requestsToday, 82);
         assert.ok(lines.includes('  Language ru-RU: 40/40 titles'));
-        // third run: nothing to do, no request
-        await go();
-        assert.strictEqual(base.calls.length, 82);
         // the gap of 250 ms holds across the languages
         assert.ok(c.t >= 81 * MIN_INTERVAL_MS);
+    });
+
+    it('checks all years again once a week and finds a title an earlier pass missed', async () => {
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tmdb-'));
+        const settings = settingsOf(
+            ['--language', 'de', '--year-start', '2023', '--year-end', '2026', '--no-series'],
+            new Date(2026, 5, 1),
+        );
+        const tmdb = fakeTmdb({ pages: 1 });
+        const c = clock();
+        const go = async () => {
+            const lines = [];
+            const { progress, db } = load(dir, settings, l => lines.push(l));
+            const client = createClient({
+                apiKey: 'k',
+                progress,
+                runLimit: 1000,
+                dayLimit: 10000,
+                fetch: tmdb.fetch,
+                sleep: c.sleep,
+                now: c.now,
+            });
+            const result = await run({
+                settings,
+                progress,
+                db,
+                client,
+                save: saver(dir, settings.language),
+                log: l => lines.push(l),
+            });
+            return { result, lines };
+        };
+        await go();
+        const files = {
+            db: path.join(dir, 'movies-tmdb-de-DE.json'),
+            progress: path.join(dir, '.tmdb-progress-de-DE.json'),
+        };
+        const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+        assert.strictEqual(read(files.db).movies.length, 80);
+        // a gap of an earlier pass in 2023, the day refresh was yesterday
+        const db = read(files.db);
+        db.movies = db.movies.filter(m => m.id !== 'tmdb-2023025');
+        fs.writeFileSync(files.db, JSON.stringify(db));
+        const progress = read(files.progress);
+        progress.refreshDay = '2000-01-01';
+        fs.writeFileSync(files.progress, JSON.stringify(progress));
+        // the full check of this week is done: only 2025 and 2026 are refreshed, the gap stays
+        await go();
+        assert.strictEqual(read(files.db).movies.length, 79);
+        // a week later: all years again, the gap is closed
+        const p2 = read(files.progress);
+        p2.refreshDay = '2000-01-01';
+        p2.fullPassDay = '2000-01-01';
+        fs.writeFileSync(files.progress, JSON.stringify(p2));
+        const { lines } = await go();
+        assert.ok(lines.some(l => l.startsWith('Checking all years again (2023-2026)')));
+        assert.ok(lines.includes('✓ All years checked again (1 new titles)'));
+        assert.strictEqual(read(files.db).movies.length, 80);
+        assert.notStrictEqual(read(files.progress).fullPassDay, '2000-01-01');
+        assert.strictEqual(read(files.progress).refreshing, false);
+    });
+
+    it('a refresh stopped by the budget goes on in the next run, also on another day', () => {
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tmdb-'));
+        const progress = {
+            filters: SETTINGS.filters,
+            kinds: SETTINGS.kinds,
+            kindIndex: 0,
+            year: 2025,
+            page: 3,
+            queue: [],
+            complete: true,
+            refreshing: true,
+            refreshDay: '2000-01-01',
+            refreshFrom: 1900,
+            fullPassDay: '2000-01-01',
+        };
+        fs.writeFileSync(path.join(dir, '.tmdb-progress-de-DE.json'), JSON.stringify(progress));
+        const loaded = load(dir, SETTINGS, () => {}).progress;
+        assert.strictEqual(loaded.year, 2025);
+        assert.strictEqual(loaded.page, 3);
+        assert.strictEqual(loaded.refreshFrom, 1900);
+    });
+
+    it('counts the days between two dates', () => {
+        assert.strictEqual(daysBetween('2026-12-03', '2026-12-10'), 7);
+        assert.strictEqual(daysBetween('', '2026-12-10'), Infinity);
+        assert.strictEqual(daysBetween(undefined, '2026-12-10'), Infinity);
     });
 });
