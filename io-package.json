@@ -1,9 +1,9 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.14.0",
+        "version": "1.13.5",
         "news": {
-            "1.14.0": {
+            "1.13.5": {
                 "en": "TMDB: all years are checked again once a week, so titles an earlier pass missed or that reach the minimum of votes or rating later are found; a refresh stopped by the budget goes on in the next run. Further languages get the request budget of a run each and catch up sooner. A run stopped by its budget says so in the log and names what is left",
                 "de": "TMDB: Alle Jahre werden einmal pro Woche erneut geprüft, sodass Titel gefunden werden, die ein früherer Durchlauf übersehen hat oder die das Minimum an Stimmen oder Bewertung später erreichen; eine vom Budget gestoppte Aktualisierung geht im nächsten Lauf weiter. Weitere Sprachen erhalten jeweils das Anfragebudget eines Laufs und holen schneller auf. Ein vom Budget gestoppter Lauf meldet das im Log und nennt, was noch fehlt",
                 "ru": "TMDB: раз в неделю заново проверяются все годы, поэтому находятся фильмы, пропущенные прежним проходом или позже набравшие минимум голосов или рейтинга; обновление, остановленное лимитом, продолжается в следующем запуске. Дополнительные языки получают каждый лимит запросов одного запуска и догоняют быстрее. Запуск, остановленный лимитом, пишет об этом в журнал и называет, что осталось",

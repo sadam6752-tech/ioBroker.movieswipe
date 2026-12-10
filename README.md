@@ -356,7 +356,7 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 1.14.0
+### 1.13.5
 - (sadam6752-tech) TMDB: once a week a run checks all years again, not only the last two: titles an earlier pass missed (for example after a change of the minimum rating or of the main language) and titles of older years that reach the minimum of votes or rating later are found. A refresh that the request budget stops goes on in the next run
 - (sadam6752-tech) TMDB: each further language gets the request budget of a run of its own (the daily budget still holds for all together), so it catches up with the main language sooner
 - (sadam6752-tech) A TMDB run stopped by its request budget logs this and names what is left (the year of the main language, the titles a further language misses); before, the log could say "completed successfully" because the end of the script came before the last output was read
