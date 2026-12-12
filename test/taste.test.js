@@ -157,6 +157,10 @@ describe('Taste: statistic, profile and tonight', () => {
                     { id: 'w2', ts: now - 1 * DAY },
                 ],
                 dislikedIds: () => ['c4'],
+                dislikes: () => [
+                    { id: 'c4', ts: now - 3 * DAY },
+                    { id: 'w2', ts: now - 4 * DAY },
+                ],
             },
             lampaSync: { marks: () => [{ id: 's1', list: 'viewed', ts: now - 20 * DAY }] },
             ...extra,
@@ -199,6 +203,12 @@ describe('Taste: statistic, profile and tonight', () => {
             watched.list.map(t => t.id),
             ['w2'],
         );
+        // not wanted: disliked in the app (c4); x was skipped but is not in the database; w2 was watched
+        assert.deepStrictEqual(
+            all.dislikedList.map(t => [t.id, t.how]),
+            [['c4', 'disliked']],
+        );
+        assert.strictEqual(all.disliked, 1);
         const last = await watchStats(ctx, { year: 2025 }, ctx.now);
         assert.strictEqual(last.titles, 1, 'w1 was watched 400 days ago');
     });

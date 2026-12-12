@@ -787,7 +787,7 @@ class MovieSwipe extends utils.Adapter {
                 household: this.household,
                 lampaSync: this.lampaSync,
             },
-            { year: /^(\d{4}|all)$/.test(year) ? year : undefined, limit: 100 },
+            { year: /^(\d{4}|all)$/.test(year) ? year : undefined, limit: 500 },
         );
     }
 
