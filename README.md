@@ -359,6 +359,7 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 ### **WORK IN PROGRESS**
 - (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
 - (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
+- (sadam6752-tech) PoiskKino: the online lookups of AI agents use the API v1.5 like the sync; the API documentation lists v1.5 only
 
 ### 1.13.5
 - (sadam6752-tech) TMDB: once a week a run checks all years again, not only the last two: titles an earlier pass missed (for example after a change of the minimum rating or of the main language) and titles of older years that reach the minimum of votes or rating later are found. A refresh that the request budget stops goes on in the next run

@@ -129,7 +129,7 @@ describe('PoiskKino lookups', () => {
         );
         const movie = await o.run('get', { id: 'kp-326' });
         assert.strictEqual(movie.duration, 142);
-        assert.ok(calls[0][0].startsWith('https://api.poiskkino.dev/v1.4/movie/search?'));
+        assert.ok(calls[0][0].startsWith('https://api.poiskkino.dev/v1.5/movie/search?'));
         assert.strictEqual(calls[0][1], 'K');
         assert.strictEqual(await o.run('get', { id: 'tmdb-1' }), null);
     });
