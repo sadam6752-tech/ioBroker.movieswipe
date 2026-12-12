@@ -219,5 +219,7 @@
   "Back up now": "Nu back-up maken",
   "restore_intro": "Na een nieuwe installatie van ioBroker: vul hierboven de SFTP-instellingen in, schakel de back-up in en sla op. Kies dan een back-up op de server en herstel die. De bestanden worden eerst gedownload en gecontroleerd; daarna herstart de adapter en zet ze op hun plaats voordat hij ze leest. Een vervangen bestand blijft ernaast bewaard als <name>.before-restore. Een herstel wordt geweigerd terwijl een synchronisatie loopt.",
   "Restore the data": "Gegevens herstellen",
-  "restore_confirm": "De gegevens van de instantie (databases, geschiedenis, huishouden, Lampa-synchronisatie, digest) worden vervangen door de gekozen back-up van de server en de adapter herstart. De vervangen bestanden blijven bewaard als <name>.before-restore. Doorgaan?"
+  "restore_confirm": "De gegevens van de instantie (databases, geschiedenis, huishouden, Lampa-synchronisatie, digest) worden vervangen door de gekozen back-up van de server en de adapter herstart. De vervangen bestanden blijven bewaard als <name>.before-restore. Doorgaan?",
+  "Awards": "Prijzen",
+  "help_awards": "Winnaars en genomineerden van de Oscars, Golden Globes, BAFTA, Emmy's, Cannes, Berlijn, Venetië, Nika en Gouden Adelaar, eens per week geladen uit Wikidata (geen sleutel nodig): een filter in de catalogus van de app, de prijzen op de kaart en prijsfilters voor AI-agenten"
 }

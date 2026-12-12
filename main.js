@@ -40,6 +40,7 @@ const {
 const { connectSsh2 } = require('./lib/sftp-ssh2');
 const { autoBackupDelay } = require('./lib/backup-schedule');
 const { applyPendingRestore, preparePending, markPending } = require('./lib/pending-restore');
+const { Awards } = require('./lib/awards');
 
 /** Commands of the admin page for the backup on an external server (SFTP) */
 const REMOTE_BACKUP_COMMANDS = ['testRemoteBackup', 'remoteBackupNow', 'listRemoteBackups', 'restoreFromRemote'];
@@ -99,6 +100,7 @@ class MovieSwipe extends utils.Adapter {
         this.household = null;
         this.extras = null;
         this.digest = null;
+        this.awards = null;
         this.messenger = new Messenger(this, {
             target: () => this.config.householdNotify,
             language: () => this.config.notifyLanguage || this.systemLanguage,
@@ -269,6 +271,14 @@ class MovieSwipe extends utils.Adapter {
             }
             // the button "Open in Lampa" under the notes in Telegram
             this.messenger.watch();
+            // winners and nominees of film awards from Wikidata, for both databases (lib/awards.js)
+            if (this.config.awards !== false) {
+                this.awards = new Awards(this, dataDir, {
+                    userAgent: `ioBroker.movieswipe/${this.version} (https://github.com/sadam6752-tech/ioBroker.movieswipe)`,
+                });
+                await this.awards.init();
+                this.awards.schedule();
+            }
         } catch (error) {
             this.log.error(`Error preparing database: ${error.message}`);
             this.terminate(11);
@@ -912,6 +922,13 @@ class MovieSwipe extends utils.Adapter {
                 lampaSync: this.lampaSync,
                 tasteOn: this.config.tasteFromHistory === true,
                 languages: this.languageSearch ? this.languageSearch.languages : [],
+                awards: this.awards,
+                awardsOff:
+                    this.config.awards === false
+                        ? 'Awards are switched off: tell the user to tick "Awards" in the settings of the MovieSwipe adapter'
+                        : this.tmdbOnline
+                          ? 'Award filters need the own database; the TMDB online mode has none'
+                          : '',
             });
             this.log.debug(`Agent command ${obj.command}: ${JSON.stringify(answer).slice(0, 200)}`);
         } catch (error) {
@@ -1223,6 +1240,10 @@ class MovieSwipe extends utils.Adapter {
             }
 
             this.messenger.stop();
+            if (this.awards) {
+                this.awards.stop();
+                this.awards = null;
+            }
             if (this.digest) {
                 this.digest.stop();
                 this.digest = null;

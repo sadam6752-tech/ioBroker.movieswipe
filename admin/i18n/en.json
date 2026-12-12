@@ -219,5 +219,7 @@
   "Back up now": "Back up now",
   "restore_intro": "After a new installation of ioBroker: enter the SFTP settings above, switch the backup on and save. Then choose a backup on the server and restore it. The files are downloaded and checked first; then the adapter restarts and puts them in place before it reads them. A file that is replaced is kept next to it as <name>.before-restore. A restore is refused while a synchronization runs.",
   "Restore the data": "Restore the data",
-  "restore_confirm": "The data of the instance (databases, history, household, Lampa sync, digest) is replaced by the chosen backup from the server, and the adapter restarts. The replaced files are kept as <name>.before-restore. Continue?"
+  "restore_confirm": "The data of the instance (databases, history, household, Lampa sync, digest) is replaced by the chosen backup from the server, and the adapter restarts. The replaced files are kept as <name>.before-restore. Continue?",
+  "Awards": "Awards",
+  "help_awards": "Winners and nominees of the Oscars, Golden Globes, BAFTA, Emmys, Cannes, Berlin, Venice, Nika and Golden Eagle, loaded from Wikidata once a week (no key needed): a filter in the catalog of the app, the awards on the card, and award filters for AI agents"
 }

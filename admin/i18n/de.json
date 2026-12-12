@@ -219,5 +219,7 @@
   "Back up now": "Jetzt sichern",
   "restore_intro": "Nach einer Neuinstallation von ioBroker: oben die SFTP-Einstellungen eingeben, die Sicherung einschalten und speichern. Dann eine Sicherung auf dem Server wählen und wiederherstellen. Die Dateien werden zuerst heruntergeladen und geprüft; dann startet der Adapter neu und legt sie ab, bevor er sie liest. Eine ersetzte Datei bleibt daneben als <name>.before-restore erhalten. Während einer Synchronisation wird die Wiederherstellung abgelehnt.",
   "Restore the data": "Daten wiederherstellen",
-  "restore_confirm": "Die Daten der Instanz (Datenbanken, Verlauf, Haushalt, Lampa-Synchronisation, Digest) werden durch die gewählte Sicherung vom Server ersetzt, und der Adapter startet neu. Die ersetzten Dateien bleiben als <name>.before-restore erhalten. Fortfahren?"
+  "restore_confirm": "Die Daten der Instanz (Datenbanken, Verlauf, Haushalt, Lampa-Synchronisation, Digest) werden durch die gewählte Sicherung vom Server ersetzt, und der Adapter startet neu. Die ersetzten Dateien bleiben als <name>.before-restore erhalten. Fortfahren?",
+  "Awards": "Preise",
+  "help_awards": "Gewinner und Nominierte der Oscars, Golden Globes, BAFTA, Emmys, von Cannes, Berlin, Venedig, Nika und Goldener Adler, einmal pro Woche aus Wikidata geladen (ohne Schlüssel): ein Filter im Katalog der App, die Preise auf der Karte und Preisfilter für KI-Agenten"
 }

@@ -219,5 +219,7 @@
   "Back up now": "Hacer copia ahora",
   "restore_intro": "Tras una nueva instalación de ioBroker: introduce arriba los ajustes SFTP, activa la copia de seguridad y guarda. Después elige una copia en el servidor y restáurala. Los archivos se descargan y comprueban primero; luego el adaptador se reinicia y los coloca antes de leerlos. Un archivo sustituido se conserva al lado como <name>.before-restore. La restauración se rechaza mientras se ejecuta una sincronización.",
   "Restore the data": "Restaurar los datos",
-  "restore_confirm": "Los datos de la instancia (bases de datos, historial, hogar, sincronización de Lampa, resumen) se sustituyen por la copia elegida del servidor y el adaptador se reinicia. Los archivos sustituidos se conservan como <name>.before-restore. ¿Continuar?"
+  "restore_confirm": "Los datos de la instancia (bases de datos, historial, hogar, sincronización de Lampa, resumen) se sustituyen por la copia elegida del servidor y el adaptador se reinicia. Los archivos sustituidos se conservan como <name>.before-restore. ¿Continuar?",
+  "Awards": "Premios",
+  "help_awards": "Ganadores y nominados de los Óscar, Globos de Oro, BAFTA, Emmy, Cannes, Berlín, Venecia, Nika y Águila de Oro, cargados desde Wikidata una vez por semana (sin clave): un filtro en el catálogo de la app, los premios en la ficha y filtros de premios para agentes de IA"
 }

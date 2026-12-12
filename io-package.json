@@ -255,6 +255,7 @@
         "digestTime": "19:00",
         "youtubeRemote": "youtube-remote.0",
         "watchCountry": "",
+        "awards": true,
         "digestDays": 7,
         "digestCount": 5,
         "digestMovies": true,

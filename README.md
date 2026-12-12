@@ -26,7 +26,7 @@ This adapter integrates the MovieSwipe Progressive Web Application (PWA) into io
 ### 🎬 MovieSwipe PWA
 - Swipe-based movie discovery interface
 - Mood-based movie recommendations
-- Advanced filtering (genres, countries, content types, ratings)
+- Advanced filtering (genres, countries, content types, ratings, film awards)
 - Favorites management
 - Multi-language support (11 languages)
 - Dark theme optimized
@@ -142,8 +142,8 @@ watch from the movie database. All commands are sent with `sendTo("movieswipe.0"
 |---------|---------|--------------|
 | `help` | no | Description for the agent and the list of commands |
 | `suggest` | history | Random well rated titles of a type (`movie`, `series`, `cartoon`, `anime`, `any`) with optional genres, moods, rating, duration, years and country; leaves out what was watched, skipped or suggested in the last 30 days and logs the result as suggested. Each title has its poster URL, which the agent can send to Telegram as a photo (`type: "photo"`). Without a type it asks the agent to ask the user first |
-| `search` | no | Search by words of the title, director or actors and by the same filters, sorted by rating, year or relevance |
-| `getMovie` | no | Full card of a title (description, cast, poster) |
+| `search` | no | Search by words of the title, director or actors and by the same filters, sorted by rating, year or relevance; `suggest` and `search` also take `award`, `awardYear` and `awardWins` (see [Awards](#awards)) |
+| `getMovie` | no | Full card of a title (description, cast, poster, awards) |
 | `similar` | no | Titles like one title: shared genres and moods, director, actors, years; leaves out what was watched or skipped |
 | `tasteProfile` | no | What the household likes: genres, moods, directors, countries and actors of the titles it watched and liked, recent ones count more. `suggest` with `byTaste: true` prefers titles that fit it |
 | `watchStats` | no | What was watched and liked in a period (`year`, default this year, or `"all"`; `from`/`to`; `days`; `kind`: watched, liked, all): number of titles, types, hours of movies, average rating, the most frequent genres, directors, countries, decades and actors, the list of titles |
@@ -227,6 +227,16 @@ With a TMDB API key (tab Data sources) the card of a title in the MovieSwipe app
 - **Where to watch**: the streaming services, rent and buy offers of the country (tab Trailers and streaming, default: the country of the language) with a link to all offers on JustWatch. The data comes from TMDB, which takes it from JustWatch.
 
 The agents get the same through `trailer` and `whereToWatch`.
+
+### Awards
+
+With *Awards* (tab Trailers and streaming, on by default) the adapter loads the winners and nominees of the Academy Awards (Oscar), Golden Globes, BAFTA Film Awards, Primetime Emmys, Cannes (Palme d'Or, Grand Prix), Berlin (Golden Bear), Venice (Golden Lion), the Nika and the Russian Golden Eagle from [Wikidata](https://www.wikidata.org) once a week (no key, about a minute, the file `awards.json` of the data directory). Wikidata names the TMDB and the Kinopoisk id of each title, so both databases use the same data. How complete it is depends on Wikidata: the Oscars are almost complete, the Russian awards have few titles.
+
+- In the catalog of the MovieSwipe app the filter **Awards** shows the titles of one or more awards, with *Winners only* the winners;
+- the card of a title lists its wins and nominations (award, year of the ceremony, category);
+- the agents filter `suggest` and `search` with `award` (`oscar`, `globe`, `bafta`, `emmy`, `cannes`, `berlin`, `venice`, `nika`, `eagle` or `any`), `awardYear` (year of the ceremony) and `awardWins: true`, e.g. "which film won the Oscar in 2020?"; `getMovie` names the awards of a title.
+
+Only titles of the own database are found; the TMDB online mode has no award filter.
 
 ### Lampa player
 
@@ -359,6 +369,7 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 ### **WORK IN PROGRESS**
 - (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
 - (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
+- (sadam6752-tech) Film awards from Wikidata (Oscar, Golden Globe, BAFTA, Emmy, Cannes, Berlin, Venice, Nika, Golden Eagle): winners and nominees as a filter in the catalog of the app, on the card of a title and as filters award, awardYear and awardWins of suggest and search for AI agents; for both databases, once a week, switch Awards in the tab Trailers and streaming
 - (sadam6752-tech) PoiskKino: the online lookups of AI agents use the API v1.5 like the sync; the API documentation lists v1.5 only
 
 ### 1.13.5
