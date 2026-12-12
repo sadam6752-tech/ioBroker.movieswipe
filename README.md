@@ -54,9 +54,9 @@ This adapter integrates the MovieSwipe Progressive Web Application (PWA) into io
 3. Search for "movieswipe"
 4. Click "Install"
 
-> The adapter is not part of the official ioBroker repository yet, so it may not show up in the
-> adapter search. In that case install it by name from the ioBroker console with
-> `iobroker install iobroker.movieswipe`.
+> The adapter is in the **Latest** repository of ioBroker. If the search does not show it, switch
+> the repository to "Latest" in the system settings of the admin (or install it by name from the
+> ioBroker console with `iobroker install iobroker.movieswipe`).
 
 The adapter comes without a movie database. After the installation choose the data source, enter an API key
 (see [API Keys](#api-keys)) and start a sync (`sync.start`, or wait for the automatic one); the first sync fills the
