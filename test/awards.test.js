@@ -146,6 +146,8 @@ describe('awards (Wikidata)', () => {
         const res = await awards.load();
         assert.ok(res.failed.includes('cannes'));
         assert.strictEqual(awards.of('kp-1')[0].year, 1999);
+        // the next check loads again although the data is fresh
+        assert.ok(awards.data.failed.includes('cannes'));
     });
 
     it('filterOf checks the award keys', () => {
