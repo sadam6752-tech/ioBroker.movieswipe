@@ -371,7 +371,7 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 - (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
 - (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
 - (sadam6752-tech) Film awards from Wikidata (Oscar, Golden Globe, BAFTA, Emmy, Cannes, Berlin, Venice, Nika, Golden Eagle): winners and nominees as a filter in the catalog of the app, on the card of a title and as filters award, awardYear, awardWins and awardCategory of suggest and search for AI agents (command awardCategories); for both databases, once a week, switch Awards in the tab Trailers and streaming
-- (sadam6752-tech) My year in film: the tiles watched, liked and the new tile disliked (swiped left, nobody liked, or marked skipped) show only those titles; the statistic lists up to 500 titles
+- (sadam6752-tech) My year in film: the tiles watched, liked and the new tile disliked (swiped left, nobody liked, or marked skipped) show only those titles, a title opens its card and back returns to the same list; the statistic lists up to 500 titles
 - (sadam6752-tech) App: the swipe page no longer offers favorites, titles swiped before (on this device or with the same name on another), titles marked watched or skipped and titles in the Lampa bookmarks; the catalog no longer puts the titles others liked first
 - (sadam6752-tech) PoiskKino: the online lookups of AI agents use the API v1.5 like the sync; the API documentation lists v1.5 only
 
