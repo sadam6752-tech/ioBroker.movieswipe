@@ -367,7 +367,7 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.14.0
 - (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
 - (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
 - (sadam6752-tech) Film awards from Wikidata (Oscar, Golden Globe, BAFTA, Emmy, Cannes, Berlin, Venice, Nika, Golden Eagle): winners and nominees as a filter in the catalog of the app, on the card of a title and as filters award, awardYear, awardWins and awardCategory of suggest and search for AI agents (command awardCategories); for both databases, once a week, switch Awards in the tab Trailers and streaming
@@ -389,9 +389,6 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 
 ### 1.13.2
 - (sadam6752-tech) Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens (repository checker E5509)
-
-### 1.13.1
-- (sadam6752-tech) Review fix: an error while planning the next automatic backup to the external server is logged as a warning; before, it could end as an unhandled rejection
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
