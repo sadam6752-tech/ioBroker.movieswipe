@@ -121,6 +121,19 @@ describe('awards (Wikidata)', () => {
         assert.deepStrictEqual(app.titles['tmdb-496243'], [['Q102427', 2020, 1]]);
         assert.strictEqual(app.titles['kp-1043758'], undefined);
 
+        // categories: by id, by English or Russian words, none for another award
+        assert.deepStrictEqual(awards.categoriesFor(['oscar'], 'Q102427'), ['Q102427']);
+        assert.deepStrictEqual(awards.categoriesFor(['oscar'], 'Best Picture'), ['Q102427']);
+        assert.deepStrictEqual(awards.categoriesFor(['oscar'], 'лучший фильм'), ['Q102427']);
+        assert.deepStrictEqual(awards.categoriesFor(['globe'], 'best picture'), []);
+        assert.deepStrictEqual(awards.categoriesFor(['oscar'], 'best director'), []);
+        assert.strictEqual(awards.ids({ awards: ['oscar'], wins: true, category: 'best picture' }).length, 2);
+        assert.strictEqual(awards.ids({ awards: ['oscar'], wins: false, category: 'best director' }).length, 0);
+        assert.deepStrictEqual(awards.categories('oscar', 'ru'), [
+            { id: 'Q102427', name: 'Премия «Оскар» за лучший фильм', titles: 4 },
+        ]);
+        assert.deepStrictEqual(Awards.filterOf({ award: 'oscar', awardCategory: ' best picture ' }).category, 'best picture');
+
         // the file brings it back after a restart
         const again = new Awards(adapterMock(), dir, { fetch: () => Promise.reject(new Error('no net')) });
         await again.init();
