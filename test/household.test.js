@@ -122,6 +122,26 @@ describe('Household swipes', () => {
         );
     });
 
+    it('seen: what a name swiped (both catalogs), and titles seen elsewhere', async () => {
+        const h = new Household(fakeAdapter(), dir, { seenElsewhere: () => ['tmdb-597', 'kp-1'] });
+        await h.init();
+        await h.vote('iPad', { ...GENTLEMEN, id: '535341' }, 'dislike', 1000);
+        await h.vote(
+            'PC',
+            { id: 'tmdb-522627', title: 'The Gentlemen', originalTitle: 'The Gentlemen', year: 2020, type: 'movie' },
+            'like',
+            2000,
+        );
+        assert.deepStrictEqual(h.seen('iPad').sort(), ['535341', 'kp-1', 'tmdb-522627', 'tmdb-597']);
+        assert.deepStrictEqual(h.seen('').sort(), ['kp-1', 'tmdb-597']);
+        const broken = new Household(fakeAdapter(), dir, {
+            seenElsewhere: () => {
+                throw new Error('not ready');
+            },
+        });
+        assert.deepStrictEqual(broken.seen('nobody'), []);
+    });
+
     it('old likes make no match; clear removes a vote; bad input is refused', async () => {
         const h = new Household(fakeAdapter(), dir);
         await h.init();

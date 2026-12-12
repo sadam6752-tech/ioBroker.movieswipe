@@ -42,6 +42,9 @@ const { autoBackupDelay } = require('./lib/backup-schedule');
 const { applyPendingRestore, preparePending, markPending } = require('./lib/pending-restore');
 const { Awards } = require('./lib/awards');
 
+/** Lampa lists whose titles the swipe page does not offer again: all but the history of opened cards */
+const LAMPA_SEEN_LISTS = ['book', 'like', 'wath', 'look', 'viewed', 'scheduled', 'continued', 'thrown'];
+
 /** Commands of the admin page for the backup on an external server (SFTP) */
 const REMOTE_BACKUP_COMMANDS = ['testRemoteBackup', 'remoteBackupNow', 'listRemoteBackups', 'restoreFromRemote'];
 
@@ -239,6 +242,13 @@ class MovieSwipe extends utils.Adapter {
             this.household = new Household(this, dataDir, {
                 onMatch: match => this.notifyMatch(match),
                 tasteOn: () => this.config.tasteFromHistory === true,
+                // the swipe page leaves out what was marked watched or skipped and the Lampa bookmarks
+                seenElsewhere: () => [
+                    ...(this.history ? this.history.statuses().keys() : []),
+                    ...(this.lampaSync && this.lampaSync.bookmarksOn()
+                        ? this.lampaSync.marks(LAMPA_SEEN_LISTS).map(m => m.id)
+                        : []),
+                ],
             });
             await this.household.init();
             this.digest = new Digest(this, dataDir, {
