@@ -20,7 +20,7 @@
   "Year To": "Рік до",
   "Min Votes": "Мін. голосів",
   "Min Rating": "Мін. рейтинг",
-  "Get your API key at: https://api.poiskkino.dev/documentation": "Отримайте ваш API ключ на: https://api.poiskkino.dev/documentation",
+  "Get your API key at: https://dashboard.poiskkino.dev": "Отримайте ваш API ключ на: https://dashboard.poiskkino.dev",
   "label_useEuServer": "EU-сервер (дзеркало)",
   "help_useEuServer": "Використовувати EU-дзеркало https://eu-api.poiskkino.dev замість https://api.poiskkino.dev. Увімкніть, якщо основний сервер недоступний з вашого регіону.",
   "Synchronization": "Синхронізація",

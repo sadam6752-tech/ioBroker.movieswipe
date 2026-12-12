@@ -20,7 +20,7 @@
   "Year To": "Jaar tot",
   "Min Votes": "Min. stemmen",
   "Min Rating": "Min. beoordeling",
-  "Get your API key at: https://api.poiskkino.dev/documentation": "Verkrijg uw API-sleutel op: https://api.poiskkino.dev/documentation",
+  "Get your API key at: https://dashboard.poiskkino.dev": "Verkrijg uw API-sleutel op: https://dashboard.poiskkino.dev",
   "label_useEuServer": "EU-server (mirror)",
   "help_useEuServer": "Gebruik EU-mirror https://eu-api.poiskkino.dev in plaats van https://api.poiskkino.dev. Schakel in als de hoofdserver niet bereikbaar is vanaf uw locatie.",
   "Synchronization": "Synchronisatie",

@@ -324,7 +324,7 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 
 ## API Keys
 
-- **PoiskKino** (source PoiskKino): get a key at https://api.poiskkino.dev/documentation and add it in the settings. The free tier allows 200 requests per day per key; several keys are used in turn.
+- **PoiskKino** (source PoiskKino): get a key at https://dashboard.poiskkino.dev and add it in the settings. The free tier allows 200 requests per day per key; several keys are used in turn.
 
   A sync run goes through the rows of the key table one after the other; a key may appear in several rows (for example with different years), its 200 requests per day count for all its rows together. With **Year ranges automatically** each key is entered once and the adapter builds the rows itself: from the *Last year* (0 = this year) back to the *First year* in steps of *Years per row*, the keys taking turns (4 keys, 1990 to 2026, 2 years per row: 19 rows, key 1 for 2025-2026, key 2 for 2023-2024 ...). Minimum votes and rating come from the row of the key. A run uses every key that still has requests left today; the count starts again at midnight UTC.
 - **TMDB**: create a free account at [themoviedb.org](https://www.themoviedb.org/), request an API key under *Settings → API* and enter the **API key (v3)**, not the read access token. It is needed for the source TMDB and optional with PoiskKino: then the app shows titles and descriptions in the language of the user and AI agents also look in TMDB for titles the database does not have. The key is set in the adapter only; the app needs no key of its own.
@@ -356,6 +356,10 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
+- (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
+
 ### 1.13.5
 - (sadam6752-tech) TMDB: once a week a run checks all years again, not only the last two: titles an earlier pass missed (for example after a change of the minimum rating or of the main language) and titles of older years that reach the minimum of votes or rating later are found. A refresh that the request budget stops goes on in the next run
 - (sadam6752-tech) TMDB: each further language gets the request budget of a run of its own (the daily budget still holds for all together), so it catches up with the main language sooner

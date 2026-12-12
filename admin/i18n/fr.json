@@ -20,7 +20,7 @@
   "Year To": "Année à",
   "Min Votes": "Votes min.",
   "Min Rating": "Note min.",
-  "Get your API key at: https://api.poiskkino.dev/documentation": "Obtenez votre clé API sur : https://api.poiskkino.dev/documentation",
+  "Get your API key at: https://dashboard.poiskkino.dev": "Obtenez votre clé API sur : https://dashboard.poiskkino.dev",
   "label_useEuServer": "Serveur UE (miroir)",
   "help_useEuServer": "Utiliser le miroir UE https://eu-api.poiskkino.dev au lieu de https://api.poiskkino.dev. Activez si le serveur principal n’est pas accessible depuis votre emplacement.",
   "Synchronization": "Synchronisation",

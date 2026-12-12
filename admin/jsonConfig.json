@@ -251,7 +251,7 @@
         },
         "_info": {
           "type": "staticText",
-          "text": "Get your API key at: https://api.poiskkino.dev/documentation",
+          "text": "Get your API key at: https://dashboard.poiskkino.dev",
           "style": {
             "fontSize": "12px",
             "fontStyle": "italic",
