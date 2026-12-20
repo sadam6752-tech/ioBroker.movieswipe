@@ -501,6 +501,56 @@
             "native": {}
         },
         {
+            "_id": "sync.totalMoviesPoiskkino",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "Movies in the PoiskKino database",
+                    "de": "Filme in der PoiskKino-Datenbank",
+                    "ru": "Фильмов в базе ПоискКино",
+                    "pt": "Filmes na base de dados PoiskKino",
+                    "nl": "Films in de PoiskKino-database",
+                    "fr": "Films dans la base de données PoiskKino",
+                    "it": "Film nel database PoiskKino",
+                    "es": "Películas en la base de datos PoiskKino",
+                    "pl": "Filmy w bazie danych PoiskKino",
+                    "uk": "Фільмів у базі PoiskKino",
+                    "zh-cn": "PoiskKino 数据库中的电影"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
+            "_id": "sync.totalMoviesTmdb",
+            "type": "state",
+            "common": {
+                "role": "value",
+                "name": {
+                    "en": "Movies in the TMDB database",
+                    "de": "Filme in der TMDB-Datenbank",
+                    "ru": "Фильмов в базе TMDB",
+                    "pt": "Filmes na base de dados TMDB",
+                    "nl": "Films in de TMDB-database",
+                    "fr": "Films dans la base de données TMDB",
+                    "it": "Film nel database TMDB",
+                    "es": "Películas en la base de datos TMDB",
+                    "pl": "Filmy w bazie danych TMDB",
+                    "uk": "Фільмів у базі TMDB",
+                    "zh-cn": "TMDB 数据库中的电影"
+                },
+                "type": "number",
+                "read": true,
+                "write": false,
+                "def": 0
+            },
+            "native": {}
+        },
+        {
             "_id": "sync.newMovies",
             "type": "state",
             "common": {

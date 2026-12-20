@@ -7,6 +7,7 @@ const os = require('node:os');
 const WebServer = require('./lib/web-server');
 const SyncManager = require('./lib/sync-manager');
 const DbStore = require('./lib/db-store');
+const { movieCountState } = DbStore;
 const { findLanAddress } = require('./lib/net-utils');
 const { MovieSearch } = require('./lib/movie-search');
 const { TmdbOnline } = require('./lib/tmdb-online');
@@ -792,30 +793,32 @@ class MovieSwipe extends utils.Adapter {
     }
 
     /**
-     * Updates the number of movies in the database
+     * Updates the number of movies: sync.totalMovies counts the chosen source, sync.totalMoviesPoiskkino and
+     * sync.totalMoviesTmdb count each database (0 for a database that is not kept)
      */
     async updateMovieCount() {
-        if (this.tmdbOnline) {
-            await this.setStateAsync('sync.totalMovies', 0, true);
-            return;
-        }
-        try {
-            const dbPath = this.dbStore.dbFile;
-
-            if (fs.existsSync(dbPath)) {
-                const data = await fs.promises.readFile(dbPath, 'utf8');
-                const json = JSON.parse(data);
-                const movieCount = json.movies ? json.movies.length : 0;
-
-                await this.setStateAsync('sync.totalMovies', movieCount, true);
-                this.log.debug(`Database contains ${movieCount} movies`);
-            } else {
-                await this.setStateAsync('sync.totalMovies', 0, true);
-                this.log.warn('Database file not found');
+        for (const source of ['poiskkino', 'tmdb']) {
+            const store = this.stores && this.stores[source];
+            const isMain = !!store && store === this.dbStore;
+            let movieCount = 0;
+            // TMDB online mode keeps no own database
+            if (store && !(isMain && this.tmdbOnline)) {
+                try {
+                    if (fs.existsSync(store.dbFile)) {
+                        const json = JSON.parse(await fs.promises.readFile(store.dbFile, 'utf8'));
+                        movieCount = Array.isArray(json.movies) ? json.movies.length : 0;
+                        this.log.debug(`Database ${source} contains ${movieCount} movies`);
+                    } else if (isMain) {
+                        this.log.warn('Database file not found');
+                    }
+                } catch (error) {
+                    this.log.error(`Error reading database ${source}: ${error.message}`);
+                }
             }
-        } catch (error) {
-            this.log.error(`Error reading database: ${error.message}`);
-            await this.setStateAsync('sync.totalMovies', 0, true);
+            await this.setStateAsync(movieCountState(source), movieCount, true);
+            if (isMain) {
+                await this.setStateAsync('sync.totalMovies', movieCount, true);
+            }
         }
     }
 
@@ -953,10 +956,14 @@ class MovieSwipe extends utils.Adapter {
     // ── Backup on an external server (SFTP) ─────────────────────────────────
 
     /**
-     * Creates the states of the backup for an instance made before 1.13.0 (the update keeps its objects)
+     * Creates the states of the backup for an instance made before 1.13.0 and the movie counters per database for one
+     * made before 1.14.1 (the update keeps its objects)
      */
     async prepareBackupObjects() {
-        for (const obj of ioPackage.instanceObjects.filter(o => o._id === 'backup' || o._id.startsWith('backup.'))) {
+        const added = ['sync.totalMoviesPoiskkino', 'sync.totalMoviesTmdb'];
+        for (const obj of ioPackage.instanceObjects.filter(
+            o => o._id === 'backup' || o._id.startsWith('backup.') || added.includes(o._id),
+        )) {
             try {
                 await this.setObjectNotExistsAsync(obj._id, obj);
             } catch (error) {

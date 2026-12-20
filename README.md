@@ -131,6 +131,7 @@ Monitor synchronization progress through the following states:
 - `sync.foundMovies` - Number of movies found in current sync
 - `sync.newMovies` - Number of new movies added to database
 - `sync.totalMovies` - Total movies in database
+- `sync.totalMoviesPoiskkino` / `sync.totalMoviesTmdb` - Movies in the database of each source (0 for a database that is not kept)
 
 ## AI agents
 
@@ -293,6 +294,8 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 | `sync.progress` | number | R | Progress percentage (0-100) |
 | `sync.currentStep` | string | R | Current synchronization step |
 | `sync.totalMovies` | number | R | Total movies in database |
+| `sync.totalMoviesPoiskkino` | number | R | Movies in the PoiskKino database |
+| `sync.totalMoviesTmdb` | number | R | Movies in the TMDB database (main language) |
 | `sync.newMovies` | number | R | New movies added in last sync |
 | `sync.requestsUsed` | number | R | API requests used |
 | `sync.requestsRemaining` | number | R | API requests remaining today |
@@ -367,6 +370,9 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (sadam6752-tech) New states `sync.totalMoviesPoiskkino` and `sync.totalMoviesTmdb` count the movies of each database; `sync.totalMovies` still counts the chosen source. The README says the adapter is in the Latest repository
+
 ### 1.14.0
 - (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
 - (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
