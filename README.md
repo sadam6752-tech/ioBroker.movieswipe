@@ -370,7 +370,7 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.14.1
 - (sadam6752-tech) New states `sync.totalMoviesPoiskkino` and `sync.totalMoviesTmdb` count the movies of each database; `sync.totalMovies` still counts the chosen source. The README says the adapter is in the Latest repository
 
 ### 1.14.0
@@ -392,9 +392,6 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
 ### 1.13.3
 - (sadam6752-tech) Review fixes for the repository PR: the PoiskKino API keys (table in the tab PoiskKino) are stored encrypted with the system secret, as the admin does it for an encrypted table column; keys saved before are encrypted once at the next start, and the adapter restarts once. Needs admin 8.3.6 and js-controller 7.0.7 or newer (repository checker W5062)
 - (sadam6752-tech) The state `server.running` has the role `indicator.connected` instead of the deprecated `indicator.reachable`; existing objects are changed at start. The README lists `sync.totalMovies` and `sync.newMovies` once
-
-### 1.13.2
-- (sadam6752-tech) Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens (repository checker E5509)
 
 Older changes are in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

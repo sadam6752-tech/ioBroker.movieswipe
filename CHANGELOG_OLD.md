@@ -1,5 +1,8 @@
 # Older Changelog
 
+### 1.13.2
+- (sadam6752-tech) Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens (repository checker E5509)
+
 ### 1.13.1
 - (sadam6752-tech) Review fix: an error while planning the next automatic backup to the external server is logged as a warning; before, it could end as an unhandled rejection
 
