@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "movieswipe",
-        "version": "1.14.1",
+        "version": "1.14.2",
         "news": {
+            "1.14.2": {
+                "en": "Sync: a connection that breaks or stalls is tried again after 5, 15 and 30 seconds; if that does not help, a warning is logged and the next run goes on, instead of ending with an error",
+                "de": "Synchronisierung: Eine abgebrochene oder hängende Verbindung wird nach 5, 15 und 30 Sekunden erneut versucht; hilft das nicht, wird eine Warnung protokolliert und der nächste Lauf macht weiter, statt mit einem Fehler zu enden",
+                "ru": "Синхронизация: при обрыве или зависании соединения запрос повторяется через 5, 15 и 30 секунд; если это не помогло, в журнал пишется предупреждение и работа продолжается при следующем запуске, а не завершается ошибкой",
+                "pt": "Sincronização: uma ligação interrompida ou parada é tentada de novo após 5, 15 e 30 segundos; se não ajudar, é registado um aviso e a próxima execução continua, em vez de terminar com um erro",
+                "nl": "Synchronisatie: een verbroken of vastgelopen verbinding wordt na 5, 15 en 30 seconden opnieuw geprobeerd; helpt dat niet, dan wordt een waarschuwing gelogd en gaat de volgende run verder, in plaats van met een fout te eindigen",
+                "fr": "Synchronisation : une connexion interrompue ou bloquée est réessayée après 5, 15 et 30 secondes ; si cela ne suffit pas, un avertissement est journalisé et la prochaine exécution continue, au lieu de se terminer par une erreur",
+                "it": "Sincronizzazione: una connessione interrotta o bloccata viene ritentata dopo 5, 15 e 30 secondi; se non basta, viene registrato un avviso e l'esecuzione successiva continua, invece di terminare con un errore",
+                "es": "Sincronización: una conexión interrumpida o bloqueada se vuelve a intentar tras 5, 15 y 30 segundos; si no ayuda, se registra una advertencia y la siguiente ejecución continúa, en lugar de terminar con un error",
+                "pl": "Synchronizacja: przerwane lub zawieszone połączenie jest ponawiane po 5, 15 i 30 sekundach; jeśli to nie pomoże, zapisywane jest ostrzeżenie, a następne uruchomienie kontynuuje pracę, zamiast kończyć się błędem",
+                "uk": "Синхронізація: у разі обриву або зависання з'єднання запит повторюється через 5, 15 і 30 секунд; якщо це не допомогло, до журналу записується попередження і робота продовжується під час наступного запуску, а не завершується помилкою",
+                "zh-cn": "同步：连接中断或停滞时，会在 5、15 和 30 秒后重试；如果仍然失败，则记录警告并在下次运行时继续，而不是以错误结束"
+            },
             "1.14.1": {
                 "en": "New states sync.totalMoviesPoiskkino and sync.totalMoviesTmdb count the movies of each database; sync.totalMovies still counts the chosen source",
                 "de": "Neue Datenpunkte sync.totalMoviesPoiskkino und sync.totalMoviesTmdb zählen die Filme jeder Datenbank; sync.totalMovies zählt weiter die gewählte Quelle",
@@ -80,19 +93,6 @@
                 "pl": "Ustawienia, karta Backup (SFTP): pole odcisku serwera ma tę samą szerokość na średnich i dużych ekranach",
                 "uk": "Налаштування, вкладка Backup (SFTP): поле відбитка сервера однакової ширини на середніх і великих екранах",
                 "zh-cn": "设置，Backup (SFTP) 选项卡：服务器指纹字段在中等和大屏幕上宽度相同"
-            },
-            "1.13.1": {
-                "en": "Review fix: an error while planning the next automatic backup to the external server is logged as a warning instead of ending as an unhandled rejection",
-                "de": "Review-Korrektur: Ein Fehler beim Planen der nächsten automatischen Sicherung auf den externen Server wird als Warnung protokolliert, statt als unbehandelte Ablehnung zu enden",
-                "ru": "Исправление по ревью: ошибка при планировании следующей автоматической резервной копии на внешний сервер записывается в журнал как предупреждение, а не завершается необработанным отклонением",
-                "pt": "Correção da revisão: um erro ao planear a próxima cópia de segurança automática no servidor externo é registado como aviso em vez de terminar como rejeição não tratada",
-                "nl": "Reviewcorrectie: een fout bij het plannen van de volgende automatische back-up naar de externe server wordt als waarschuwing gelogd in plaats van als onafgehandelde afwijzing te eindigen",
-                "fr": "Correctif de revue : une erreur lors de la planification de la prochaine sauvegarde automatique sur le serveur externe est consignée comme avertissement au lieu de finir en rejet non géré",
-                "it": "Correzione della revisione: un errore nella pianificazione del prossimo backup automatico sul server esterno viene registrato come avviso invece di finire come rifiuto non gestito",
-                "es": "Corrección de la revisión: un error al planificar la próxima copia de seguridad automática en el servidor externo se registra como advertencia en lugar de terminar como rechazo no gestionado",
-                "pl": "Poprawka z przeglądu: błąd przy planowaniu następnej automatycznej kopii zapasowej na serwer zewnętrzny jest zapisywany jako ostrzeżenie zamiast kończyć się nieobsłużonym odrzuceniem",
-                "uk": "Виправлення за рев'ю: помилка під час планування наступної автоматичної резервної копії на зовнішній сервер записується в журнал як попередження, а не завершується необробленим відхиленням",
-                "zh-cn": "审查修复：计划下一次外部服务器自动备份时出现的错误会记录为警告，而不再成为未处理的拒绝"
             }
         },
         "titleLang": {
