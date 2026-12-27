@@ -458,7 +458,7 @@ describe('automatic sync timing (AI pre-check)', () => {
             assert.match(warn[0], /years 2022-2022 have more than 2500 movies/);
             // every early end of the script prints the counts
             const script = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'poiskkino-sync.cjs'), 'utf8');
-            const handler = script.slice(script.indexOf('if (error.isPageLimit)'));
+            const handler = script.slice(script.indexOf('if (error.isNetworkError ||'));
             assert.strictEqual((handler.match(/printCounts\(\);/g) || []).length, 4);
         });
 

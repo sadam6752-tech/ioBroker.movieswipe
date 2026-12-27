@@ -370,6 +370,9 @@ Each backup is a directory of its own, `movieswipe-auto-<date and time>` or `mov
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (sadam6752-tech) Sync: a connection that breaks or stalls while an answer is loading ("terminated") and a failure of the server (5xx) are tried again after 5, 15 and 30 seconds, for PoiskKino and TMDB. If that does not help, a warning is logged and PoiskKino goes on with the next row; before, the whole run ended with "Synchronization failed with code 1"
+
 ### 1.14.1
 - (sadam6752-tech) New states `sync.totalMoviesPoiskkino` and `sync.totalMoviesTmdb` count the movies of each database; `sync.totalMovies` still counts the chosen source. The README says the adapter is in the Latest repository
 

@@ -7,7 +7,8 @@
  * it and below the budgets of the settings, whatever they say:
  * - one request at a time, at least 250 ms apart (at most 4 per second);
  * - a budget per run and a budget per day (both clamped to safe ranges), counted in the progress file;
- * - an answer 429 waits for Retry-After; three 429 in a row end the run (the progress is kept).
+ * - an answer 429 waits for Retry-After; three 429 in a row end the run (the progress is kept);
+ * - a lost connection is tried again after 5, 15 and 30 s, then the run ends (the progress is kept).
  *
  * Every run goes on where the last one stopped: first the lists of popular titles year by year (discover), then
  * the details of each new title (title, description, director, cast, countries). When everything is loaded, a run
@@ -21,6 +22,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { countryCodes } = require('../lib/countries');
 const { mapGenresToMoods } = require('./poiskkino-sync.cjs');
+const { RETRY_DELAYS, isNetworkError } = require('./net-error.cjs');
 
 const API = 'https://api.themoviedb.org/3';
 const IMAGE = 'https://image.tmdb.org/t/p';
@@ -178,9 +180,20 @@ function convert(item, kind) {
  * @param {(ms: number) => Promise<void>} options.sleep waits
  * @param {() => number} options.now clock
  * @param {{ last: number }} [options.pace] time of the last request, shared by the clients of one run
+ * @param {number[]} [options.retryDelays] waits before further attempts after a lost connection (none by default)
  * @returns {{ get: (path: string, params: Record<string, string>) => Promise<unknown>, used: () => number, left: () => number }} client
  */
-function createClient({ apiKey, progress, runLimit, dayLimit, fetch, sleep, now, pace = { last: 0 } }) {
+function createClient({
+    apiKey,
+    progress,
+    runLimit,
+    dayLimit,
+    fetch,
+    sleep,
+    now,
+    pace = { last: 0 },
+    retryDelays = [],
+}) {
     let used = 0;
     // clients of one run share the time of the last request: the gap holds across the languages too
     const state = pace;
@@ -189,7 +202,8 @@ function createClient({ apiKey, progress, runLimit, dayLimit, fetch, sleep, now,
         used: () => used,
         left,
         async get(apiPath, params) {
-            for (let attempt = 0; ; attempt++) {
+            let lost = 0;
+            for (let attempt = 0; ;) {
                 if (left() <= 0) {
                     throw Object.assign(new Error('request budget used up'), { budget: true });
                 }
@@ -205,9 +219,27 @@ function createClient({ apiKey, progress, runLimit, dayLimit, fetch, sleep, now,
                 for (const [k, v] of Object.entries(params)) {
                     url.searchParams.set(k, v);
                 }
-                const res = await fetch(url.toString());
+                let res;
+                let body;
+                try {
+                    res = await fetch(url.toString());
+                    if (res.status >= 500) {
+                        throw new Error(`TMDB answered ${res.status}`);
+                    }
+                    // the connection can also break while the answer is loading
+                    body = res.status >= 200 && res.status < 300 ? await res.json() : null;
+                } catch (error) {
+                    if (!isNetworkError(error)) {
+                        throw error;
+                    }
+                    if (lost >= retryDelays.length) {
+                        throw Object.assign(error, { network: true });
+                    }
+                    await sleep(retryDelays[lost++]);
+                    continue;
+                }
                 if (res.status === 429) {
-                    if (attempt + 1 >= MAX_429) {
+                    if (++attempt >= MAX_429) {
                         throw Object.assign(new Error('TMDB rate limit answered three times'), { rateLimit: true });
                     }
                     const retry = Number(res.headers.get('retry-after')) || 10;
@@ -223,7 +255,7 @@ function createClient({ apiKey, progress, runLimit, dayLimit, fetch, sleep, now,
                 if (res.status < 200 || res.status >= 300) {
                     throw new Error(`TMDB answered ${res.status}`);
                 }
-                return res.json();
+                return body;
             }
         },
     };
@@ -352,6 +384,9 @@ async function run({ settings, progress, db, client, save, log }) {
         } else if (e.rateLimit) {
             stopped = 'rate';
             log(`⚠️  ${e.message}: the next run goes on`);
+        } else if (e.network) {
+            stopped = 'network';
+            log(`⚠️  Connection to TMDB lost (${e.message}): the next run goes on`);
         } else {
             save(progress, db, true);
             throw e;
@@ -407,6 +442,9 @@ async function runExtra({ language, main, db, client, save, log }) {
         } else if (e.rateLimit) {
             stopped = 'rate';
             log(`⚠️  ${e.message}: the next run goes on`);
+        } else if (e.network) {
+            stopped = 'network';
+            log(`⚠️  Connection to TMDB lost (${e.message}): the next run goes on`);
         } else {
             save(db);
             throw e;
@@ -437,7 +475,18 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
     log(`  Requests today [key tmdb]: ${progress.requestsToday}/${settings.dayLimit}`);
     const pace = { last: 0 };
     const client = runLimit =>
-        createClient({ apiKey, progress, runLimit, dayLimit: settings.dayLimit, fetch, sleep, now, pace });
+        createClient({
+            apiKey,
+            progress,
+            runLimit,
+            dayLimit: settings.dayLimit,
+            fetch,
+            sleep,
+            now,
+            pace,
+            retryDelays: RETRY_DELAYS,
+        });
+    const haltOf = stopped => (stopped === 'rate' || stopped === 'network' ? stopped : '');
     const readDb = language => {
         try {
             const d = JSON.parse(fs.readFileSync(path.join(dir, tmdbFiles(language).db), 'utf8'));
@@ -458,7 +507,8 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
     let added = 0;
     let runUsed = 0;
     let mainStopped = 'done';
-    let rateLimited = false;
+    // TMDB does not answer (rate limit, lost connection): no further language in this run
+    let halted = '';
     const mainDone =
         progress.complete && !progress.refreshing && progress.refreshDay === today() && !progress.queue.length;
     if (mainDone) {
@@ -469,12 +519,12 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
         added = result.added;
         mainStopped = result.stopped;
         runUsed += c.used();
-        rateLimited = result.stopped === 'rate';
+        halted = haltOf(result.stopped);
     }
 
     const summary = [];
     for (const e of extras) {
-        if (!rateLimited && behind(e) && progress.requestsToday < settings.dayLimit) {
+        if (!halted && behind(e) && progress.requestsToday < settings.dayLimit) {
             const c = client(settings.runLimit);
             const save = d => {
                 fs.mkdirSync(dir, { recursive: true });
@@ -483,7 +533,7 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
             };
             const result = await runExtra({ language: e.language, main: db, db: e.db, client: c, save, log });
             runUsed += c.used();
-            rateLimited = result.stopped === 'rate';
+            halted = haltOf(result.stopped);
         }
         const have = new Set(e.db.movies.map(m => m.id));
         summary.push({
@@ -497,7 +547,7 @@ async function runAll({ dir, settings, apiKey, fetch, sleep, now, log }) {
         log(
             `⚠️  Daily request limit reached (${progress.requestsToday}/${settings.dayLimit}): the sync goes on tomorrow`,
         );
-    } else if (mainStopped !== 'done' || summary.some(s => s.missing > 0)) {
+    } else if (halted !== 'network' && (mainStopped !== 'done' || summary.some(s => s.missing > 0))) {
         const open = summary.filter(s => s.missing > 0).map(s => `${s.language} misses ${s.missing}`);
         const main = mainStopped !== 'done' ? [`${settings.language} at ${progress.year}`] : [];
         log(`⚠️  Request budget of this run used up: the next run goes on (${[...main, ...open].join(', ')})`);

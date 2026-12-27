@@ -22,6 +22,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { countryCodes } = require('../lib/countries');
+const { RETRY_DELAYS, isNetworkError: isTemporary } = require('./net-error.cjs');
+
+/** longest time of one request, from the start to the last byte of the answer */
+const REQUEST_TIMEOUT = 60000;
 
 /**
  * Atomic write: a temporary file and rename, so an interruption never damages the target
@@ -456,26 +460,18 @@ async function fetchMovies(apiKey, progress) {
     console.log(`\nRequest: ${url.pathname}${url.search.substring(0, 100)}...`);
 
     // retries on network errors
-    const MAX_RETRIES = 3;
-    const RETRY_DELAYS = [5000, 15000, 30000]; // 5 s, 15 s, 30 s
+    const MAX_RETRIES = RETRY_DELAYS.length;
 
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
         try {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 30000); // 30 s timeout
-
-            let response;
-            try {
-                response = await fetch(url.toString(), {
-                    headers: {
-                        'X-API-KEY': apiKey,
-                        Accept: 'application/json',
-                    },
-                    signal: controller.signal,
-                });
-            } finally {
-                clearTimeout(timeout);
-            }
+            // the signal also covers the loading of the answer: a connection that stalls there is given up too
+            const response = await fetch(url.toString(), {
+                headers: {
+                    'X-API-KEY': apiKey,
+                    Accept: 'application/json',
+                },
+                signal: AbortSignal.timeout(REQUEST_TIMEOUT),
+            });
 
             if (!response.ok) {
                 const errorText = await response.text();
@@ -490,14 +486,16 @@ async function fetchMovies(apiKey, progress) {
                 total: data.total || 0,
             };
         } catch (error) {
-            const isNetworkError =
-                error.name === 'AbortError' ||
-                error.message.includes('fetch failed') ||
-                error.message.includes('ECONNRESET') ||
-                error.message.includes('ETIMEDOUT') ||
-                error.message.includes('ENOTFOUND') ||
-                error.message.includes('network') ||
-                error.message.includes('socket');
+            if (isTemporary(error)) {
+                if (attempt < MAX_RETRIES) {
+                    const delay = RETRY_DELAYS[attempt];
+                    console.log(`⚠️  Network error (attempt ${attempt + 1}/${MAX_RETRIES}): ${error.message}`);
+                    console.log(`   Retrying in ${delay / 1000} s...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    continue;
+                }
+                throw Object.assign(error, { isNetworkError: true });
+            }
 
             const isRateLimit =
                 error.message.includes('403') || error.message.includes('429') || error.message.includes('Forbidden');
@@ -525,6 +523,7 @@ async function fetchMovies(apiKey, progress) {
                 // the request again without the cursor
                 const retryResult = await fetch(url.toString().replace(/[&?]next=[^&]+/, ''), {
                     headers: { 'X-API-KEY': apiKey, Accept: 'application/json' },
+                    signal: AbortSignal.timeout(REQUEST_TIMEOUT),
                 });
                 if (retryResult.ok) {
                     const data = await retryResult.json();
@@ -542,15 +541,7 @@ async function fetchMovies(apiKey, progress) {
                 throw error;
             }
 
-            if (isNetworkError && attempt < MAX_RETRIES) {
-                const delay = RETRY_DELAYS[attempt];
-                console.log(`⚠️  Network error (attempt ${attempt + 1}/${MAX_RETRIES}): ${error.message}`);
-                console.log(`   Retrying in ${delay / 1000} s...`);
-                await new Promise(resolve => setTimeout(resolve, delay));
-                continue;
-            }
-
-            // no attempts left, or not a network error
+            // not a network error
             throw error;
         }
     }
@@ -778,17 +769,14 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
             errorMessage.includes('лимит по запросам') ||
             errorMessage.includes('Forbidden');
 
-        // a network error?
-        const isNetworkError =
-            error.name === 'AbortError' ||
-            errorMessage.includes('fetch failed') ||
-            errorMessage.includes('ECONNRESET') ||
-            errorMessage.includes('ETIMEDOUT') ||
-            errorMessage.includes('ENOTFOUND') ||
-            errorMessage.includes('network') ||
-            errorMessage.includes('socket');
-
-        if (error.isPageLimit) {
+        if (error.isNetworkError || isTemporary(error)) {
+            // on the output, not as an error: the adapter warns and switches to the next row
+            console.log(`\n⚠️  Network error after all attempts: ${errorMessage.slice(0, 300)}`);
+            console.log('Progress saved. The sync goes on at the next run.\n');
+            printCounts();
+            saveProgress(progress);
+            process.exit(0); // code 0: a temporary network failure, not an adapter error
+        } else if (error.isPageLimit) {
             // the votes cannot be split further (2500 movies with the same votes): the rest stays out of reach
             console.log(
                 `\n⚠️  Page limit of the demo plan reached: years ${progress.yearRange.start}-${progress.yearRange.end} have more than 2500 movies with minVotes ${CONFIG.MIN_VOTES} and minRating ${CONFIG.MIN_RATING}`,
@@ -808,12 +796,6 @@ async function sync(apiKey, maxRequests = null, yearOverride = {}, useEuServer =
             printCounts();
             saveProgress(progress);
             process.exit(0); // code 0 (success)
-        } else if (isNetworkError) {
-            console.error('\n⚠️  Network error after all attempts:', error.message);
-            console.error('Progress saved. The sync goes on at the next run.\n');
-            printCounts();
-            saveProgress(progress);
-            process.exit(0); // code 0: a temporary network failure, not an adapter error
         } else {
             console.error('\n❌ Sync error:', error.message);
             console.error('Progress saved. Run the script again to go on.\n');
